@@ -26,16 +26,16 @@ def main():
     sources = read_jsonl(ROOT / 'data/submission/paper_sources.jsonl')
     input_schema = json.loads((ROOT / 'schemas/claim_input.schema.json').read_text(encoding='utf-8'))
     paper_schema = json.loads((ROOT / 'schemas/paper.schema.json').read_text(encoding='utf-8'))
-    assert len(inputs) == 30
-    assert len(sources) == 5
+    assert inputs and sources
     assert len({s['paper_id'] for s in sources}) == len(sources)
     assert len({s['source'] for s in sources}) == len(sources)
     assert len({s['title'] for s in sources}) == len(sources)
-    assert [r['instance_id'] for r in inputs] == [f'claim_{i:03d}' for i in range(1, 31)]
-    assert len({r['claim']['text'] for r in inputs}) == 30
+    assert len({r['instance_id'] for r in inputs}) == len(inputs)
+    assert len({r['claim']['text'] for r in inputs}) == len(inputs)
     expected_sources = {s['paper_id']: s for s in json.loads((ROOT / 'sources.json').read_text(encoding='utf-8'))}
     counts = collections.Counter(r['paper_id'] for r in inputs)
-    assert counts == {f'P{i:02d}': 6 for i in range(1, 6)}
+    assert counts == {paper_id: 6 for paper_id in expected_sources}
+    assert {s['paper_id'] for s in sources} == set(expected_sources)
     papers = {}
     for source in sources:
         assert set(source) == {'paper_id', 'title', 'source', 'authors', 'year', 'version'}

@@ -15,8 +15,8 @@
 | code/run.py | Режимы baseline и verification; полного agent пока нет |
 | code/scripts/score.py | Метрики после появления final_annotations |
 | code/data/ | Исходные inputs, метаданные и полные JSON статей; подготовлены участником 1 |
-| data/submission/ | 12 manual, 12 llm_raw, 12 llm_corrected участника 2 для объединения с командными файлами |
-| logs/baseline_p2_qwen_bm25_v1/ | 12 исходных журналов фактического baseline |
+| data/submission/ | 6 manual, 6 llm_raw, 6 llm_corrected участника 2 для объединения с командными файлами |
+| logs/baseline_p2_qwen_bm25_v1/ | 6 исходных журналов фактического baseline |
 | reports/ | Текст для общего отчёта, статистика, вклад и тесты |
 
 Не заменяйте чужой существующий src целиком. Сначала сравните одноимённые файлы. Если общего кода ещё нет, папку code можно использовать как стартовую рабочую папку; добавить retrieval и self-check и объединить run.py. В комплекте сохраняется прежний импорт src.*.
@@ -102,7 +102,7 @@ $env:NO_PROXY="localhost,127.0.0.1,::1"
 $env:LLM_BASE_URL="http://127.0.0.1:11434/v1"
 $env:LLM_MODEL="qwen3-claims"
 $env:LLM_API_KEY="ollama"
-python run.py --method verification --input data/submission/inputs.jsonl --candidates outputs/retrieval_candidates.jsonl --output outputs/verification_preliminary.jsonl --paper P02 P03 --structured-output --reasoning-effort none --temperature 0 --max-context-chars 12000 --max-output-tokens 1500 --timeout-seconds 1800 --logs-dir logs/verification_integration
+python run.py --method verification --input data/submission/inputs.jsonl --candidates outputs/retrieval_candidates.jsonl --output outputs/verification_preliminary.jsonl --paper P02 --structured-output --reasoning-effort none --temperature 0 --max-context-chars 12000 --max-output-tokens 1500 --timeout-seconds 1800 --logs-dir logs/verification_integration
 ```
 
 Предварительно можно добавить --dry-run. Имена outputs должны быть новыми: программа не перезаписывает существующие raw. Это запуск только verification, не полный агент и не новая версия baseline.
@@ -120,7 +120,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-В актуальной сборке прошли 15 синтетических тестов. Реальный baseline подтверждён 12 пользовательскими логами. Общий агент пока не тестировался, и оценок его качества нет.
+В актуальной сборке прошли 15 синтетических тестов. Реальный baseline подтверждён 6 пользовательскими логами. Общий агент пока не тестировался, и оценок его качества нет.
 
 Температура 0 не является обещанием абсолютной воспроизводимости между разными версиями сервера или моделями. Перед общим экспериментом сохраните ollama --version, ollama list, параметры модели и commit кода. Системный промпт и сообщения уже фиксируются в trace. Конфигурация num_ctx=32768 относится к стороне Ollama, а не к символьному бюджету контекста Python-кода.
 
@@ -138,4 +138,4 @@ P05 оставлена для контрольной оценки и не исп
 
 ## 8. Что вернуть участнику 2
 
-Работающий общий код/commit, команду запуска и фактические настройки; agent_raw и промежуточные логи для его 12 claims. После этого участник 2 проверит ответы, запишет изменения и реальное время, подготовит agent_corrected и сравнение с baseline. Предварительные выходы verification не заменяют эти материалы.
+Работающий общий код/commit, команду запуска и фактические настройки; agent_raw и промежуточные логи для его 6 claims. После этого участник 2 проверит ответы, запишет изменения и реальное время, подготовит agent_corrected и сравнение с baseline. Предварительные выходы verification не заменяют эти материалы.

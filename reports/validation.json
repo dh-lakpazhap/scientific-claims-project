@@ -20,15 +20,6 @@
       "status": "PASS"
     },
     {
-      "paper_id": "P03",
-      "pages": 21,
-      "blocks": 226,
-      "table_blocks": 14,
-      "unique_tables": 9,
-      "captions": 18,
-      "status": "PASS"
-    },
-    {
       "paper_id": "P04",
       "pages": 37,
       "blocks": 653,

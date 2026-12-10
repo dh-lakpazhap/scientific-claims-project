@@ -1,12 +1,12 @@
 {
   "status": "passed",
   "packaged_code_tests": 15,
-  "input_records_validated": 30,
-  "participant_manual_records": 12,
-  "participant_llm_raw_records": 12,
-  "participant_llm_corrected_records": 12,
-  "original_baseline_logs": 12,
+  "input_records_validated": 24,
+  "participant_manual_records": 6,
+  "participant_llm_raw_records": 6,
+  "participant_llm_corrected_records": 6,
+  "original_baseline_logs": 6,
   "model_calls_during_packaging": 0,
-  "agent_integration_status": "Awaiting teammate retrieval and separate self-check",
+  "agent_integration_status": "Integrated code included; live agent outputs pending in this package",
   "test_scope": "Synthetic unit and integration tests plus existing user-run baseline logs. No new model experiment."
 }

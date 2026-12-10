@@ -1,6 +1,6 @@
 # Актуальный код участника 2
 
-Baseline и verification готовы. Сохранённый baseline на 12 claims находится на уровень выше, в data/submission и logs. Повторять его для получения этих результатов не требуется. Общий агент пока не реализован: --method agent отсутствует.
+Baseline и verification готовы. Сохранённый baseline на 6 claims находится на уровень выше, в data/submission и logs. Повторять его для получения этих результатов не требуется. Общий агент пока не реализован: --method agent отсутствует.
 
 Python 3.10+. Открой терминал в этой папке:
 
@@ -8,7 +8,7 @@ Python 3.10+. Открой терминал в этой папке:
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python scripts/validate.py --kind input --path data/submission/inputs.jsonl
-python run.py --method baseline --input data/submission/inputs.jsonl --output outputs/unused_preflight.jsonl --paper P02 P03 --context-strategy bm25 --top-k 8 --max-context-chars 12000 --dry-run
+python run.py --method baseline --input data/submission/inputs.jsonl --output outputs/unused_preflight.jsonl --paper P02 --context-strategy bm25 --top-k 8 --max-context-chars 12000 --dry-run
 ```
 
 Тесты и dry-run не используют реальную модель. Синтетические ответы тестов не являются экспериментальными predictions. Нужные настройки реального запуска и контракт интеграции описаны в ../docs/integration_participant3.md. Модель конфигурируется файлом configs/Modelfile.qwen3 и окружением:

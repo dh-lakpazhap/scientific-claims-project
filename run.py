@@ -19,7 +19,7 @@ def main():
     parser.add_argument('--input', required=True)
     parser.add_argument('--output', required=True)
     parser.add_argument('--root', type=Path, default=ROOT)
-    parser.add_argument('--paper', nargs='+', help='Explicit subset, e.g. P02 P03; keep P05 held out during development')
+    parser.add_argument('--paper', nargs='+', help='Explicit subset, e.g. P02; keep P05 held out during development')
     parser.add_argument('--instance-id', help='Run one exact claim, e.g. claim_003')
     parser.add_argument('--reasoning-effort', default=None, help='For Ollama Qwen3 use none; provider-specific')
     parser.add_argument('--candidates', help='JSONL: instance_id and candidate_bids, from retrieval')
