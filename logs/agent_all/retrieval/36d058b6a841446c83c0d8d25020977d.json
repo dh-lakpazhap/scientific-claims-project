@@ -1,0 +1,994 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T17:25:25.433301+00:00",
+  "instance_id": "claim_005",
+  "paper_id": "P03",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "if-rlvr",
+    "tülu-3-8b",
+    "ifeval",
+    "82.4",
+    "92.2",
+    "result",
+    "model"
+  ],
+  "article_blocks_scanned": 226,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b019",
+    "b107",
+    "b027",
+    "b124",
+    "b105",
+    "b122",
+    "b065",
+    "b123"
+  ],
+  "selected_context_chars": 4117,
+  "ranking": [
+    {
+      "bid": "b019",
+      "score": 24.94666
+    },
+    {
+      "bid": "b107",
+      "score": 20.366952
+    },
+    {
+      "bid": "b027",
+      "score": 13.261154
+    },
+    {
+      "bid": "b124",
+      "score": 13.053027
+    },
+    {
+      "bid": "b105",
+      "score": 11.762978
+    },
+    {
+      "bid": "b122",
+      "score": 7.13603
+    },
+    {
+      "bid": "b065",
+      "score": 6.817279
+    },
+    {
+      "bid": "b123",
+      "score": 6.173339
+    },
+    {
+      "bid": "b083",
+      "score": 4.937443
+    },
+    {
+      "bid": "b104",
+      "score": 4.725757
+    },
+    {
+      "bid": "b214",
+      "score": 4.646965
+    },
+    {
+      "bid": "b143",
+      "score": 4.57248
+    },
+    {
+      "bid": "b102",
+      "score": 4.504958
+    },
+    {
+      "bid": "b095",
+      "score": 4.254203
+    },
+    {
+      "bid": "b110",
+      "score": 3.859695
+    },
+    {
+      "bid": "b108",
+      "score": 3.795198
+    },
+    {
+      "bid": "b024",
+      "score": 3.626846
+    },
+    {
+      "bid": "b072",
+      "score": 3.626846
+    },
+    {
+      "bid": "b222",
+      "score": 3.575472
+    },
+    {
+      "bid": "b082",
+      "score": 3.558018
+    },
+    {
+      "bid": "b088",
+      "score": 3.558018
+    },
+    {
+      "bid": "b119",
+      "score": 3.452078
+    },
+    {
+      "bid": "b064",
+      "score": 3.292912
+    },
+    {
+      "bid": "b063",
+      "score": 3.257429
+    },
+    {
+      "bid": "b226",
+      "score": 3.194304
+    },
+    {
+      "bid": "b121",
+      "score": 3.157814
+    },
+    {
+      "bid": "b010",
+      "score": 3.118297
+    },
+    {
+      "bid": "b076",
+      "score": 3.089046
+    },
+    {
+      "bid": "b106",
+      "score": 2.912695
+    },
+    {
+      "bid": "b094",
+      "score": 2.869335
+    },
+    {
+      "bid": "b116",
+      "score": 2.804629
+    },
+    {
+      "bid": "b136",
+      "score": 2.769621
+    },
+    {
+      "bid": "b074",
+      "score": 2.701881
+    },
+    {
+      "bid": "b089",
+      "score": 2.690143
+    },
+    {
+      "bid": "b135",
+      "score": 2.633945
+    },
+    {
+      "bid": "b097",
+      "score": 2.631222
+    },
+    {
+      "bid": "b221",
+      "score": 2.552518
+    },
+    {
+      "bid": "b022",
+      "score": 2.547041
+    },
+    {
+      "bid": "b009",
+      "score": 2.477489
+    },
+    {
+      "bid": "b125",
+      "score": 2.442454
+    },
+    {
+      "bid": "b220",
+      "score": 2.335881
+    },
+    {
+      "bid": "b117",
+      "score": 2.309882
+    },
+    {
+      "bid": "b147",
+      "score": 2.171987
+    },
+    {
+      "bid": "b212",
+      "score": 2.154961
+    },
+    {
+      "bid": "b219",
+      "score": 2.153139
+    },
+    {
+      "bid": "b098",
+      "score": 2.142798
+    },
+    {
+      "bid": "b068",
+      "score": 2.137168
+    },
+    {
+      "bid": "b162",
+      "score": 2.098418
+    },
+    {
+      "bid": "b073",
+      "score": 2.067251
+    },
+    {
+      "bid": "b069",
+      "score": 2.046409
+    },
+    {
+      "bid": "b085",
+      "score": 2.009879
+    },
+    {
+      "bid": "b146",
+      "score": 1.979598
+    },
+    {
+      "bid": "b080",
+      "score": 1.938976
+    },
+    {
+      "bid": "b185",
+      "score": 1.88306
+    },
+    {
+      "bid": "b168",
+      "score": 1.841072
+    },
+    {
+      "bid": "b016",
+      "score": 1.811159
+    },
+    {
+      "bid": "b210",
+      "score": 1.60666
+    },
+    {
+      "bid": "b140",
+      "score": 1.572819
+    },
+    {
+      "bid": "b101",
+      "score": 1.551817
+    },
+    {
+      "bid": "b070",
+      "score": 1.478444
+    },
+    {
+      "bid": "b066",
+      "score": 1.45873
+    },
+    {
+      "bid": "b225",
+      "score": 1.335016
+    },
+    {
+      "bid": "b071",
+      "score": 1.283148
+    },
+    {
+      "bid": "b092",
+      "score": 1.152554
+    },
+    {
+      "bid": "b081",
+      "score": 1.093332
+    },
+    {
+      "bid": "b118",
+      "score": 0.741528
+    },
+    {
+      "bid": "b001",
+      "score": 0.0
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b003",
+      "score": 0.0
+    },
+    {
+      "bid": "b004",
+      "score": 0.0
+    },
+    {
+      "bid": "b005",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b007",
+      "score": 0.0
+    },
+    {
+      "bid": "b008",
+      "score": 0.0
+    },
+    {
+      "bid": "b011",
+      "score": 0.0
+    },
+    {
+      "bid": "b012",
+      "score": 0.0
+    },
+    {
+      "bid": "b013",
+      "score": 0.0
+    },
+    {
+      "bid": "b014",
+      "score": 0.0
+    },
+    {
+      "bid": "b015",
+      "score": 0.0
+    },
+    {
+      "bid": "b017",
+      "score": 0.0
+    },
+    {
+      "bid": "b018",
+      "score": 0.0
+    },
+    {
+      "bid": "b020",
+      "score": 0.0
+    },
+    {
+      "bid": "b021",
+      "score": 0.0
+    },
+    {
+      "bid": "b023",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b026",
+      "score": 0.0
+    },
+    {
+      "bid": "b028",
+      "score": 0.0
+    },
+    {
+      "bid": "b029",
+      "score": 0.0
+    },
+    {
+      "bid": "b030",
+      "score": 0.0
+    },
+    {
+      "bid": "b031",
+      "score": 0.0
+    },
+    {
+      "bid": "b032",
+      "score": 0.0
+    },
+    {
+      "bid": "b033",
+      "score": 0.0
+    },
+    {
+      "bid": "b034",
+      "score": 0.0
+    },
+    {
+      "bid": "b035",
+      "score": 0.0
+    },
+    {
+      "bid": "b036",
+      "score": 0.0
+    },
+    {
+      "bid": "b037",
+      "score": 0.0
+    },
+    {
+      "bid": "b038",
+      "score": 0.0
+    },
+    {
+      "bid": "b039",
+      "score": 0.0
+    },
+    {
+      "bid": "b040",
+      "score": 0.0
+    },
+    {
+      "bid": "b041",
+      "score": 0.0
+    },
+    {
+      "bid": "b042",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b046",
+      "score": 0.0
+    },
+    {
+      "bid": "b047",
+      "score": 0.0
+    },
+    {
+      "bid": "b048",
+      "score": 0.0
+    },
+    {
+      "bid": "b049",
+      "score": 0.0
+    },
+    {
+      "bid": "b050",
+      "score": 0.0
+    },
+    {
+      "bid": "b051",
+      "score": 0.0
+    },
+    {
+      "bid": "b052",
+      "score": 0.0
+    },
+    {
+      "bid": "b053",
+      "score": 0.0
+    },
+    {
+      "bid": "b054",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b056",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b058",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b060",
+      "score": 0.0
+    },
+    {
+      "bid": "b061",
+      "score": 0.0
+    },
+    {
+      "bid": "b062",
+      "score": 0.0
+    },
+    {
+      "bid": "b067",
+      "score": 0.0
+    },
+    {
+      "bid": "b075",
+      "score": 0.0
+    },
+    {
+      "bid": "b077",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b079",
+      "score": 0.0
+    },
+    {
+      "bid": "b084",
+      "score": 0.0
+    },
+    {
+      "bid": "b086",
+      "score": 0.0
+    },
+    {
+      "bid": "b087",
+      "score": 0.0
+    },
+    {
+      "bid": "b090",
+      "score": 0.0
+    },
+    {
+      "bid": "b091",
+      "score": 0.0
+    },
+    {
+      "bid": "b093",
+      "score": 0.0
+    },
+    {
+      "bid": "b096",
+      "score": 0.0
+    },
+    {
+      "bid": "b099",
+      "score": 0.0
+    },
+    {
+      "bid": "b100",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b109",
+      "score": 0.0
+    },
+    {
+      "bid": "b111",
+      "score": 0.0
+    },
+    {
+      "bid": "b112",
+      "score": 0.0
+    },
+    {
+      "bid": "b113",
+      "score": 0.0
+    },
+    {
+      "bid": "b114",
+      "score": 0.0
+    },
+    {
+      "bid": "b115",
+      "score": 0.0
+    },
+    {
+      "bid": "b120",
+      "score": 0.0
+    },
+    {
+      "bid": "b126",
+      "score": 0.0
+    },
+    {
+      "bid": "b127",
+      "score": 0.0
+    },
+    {
+      "bid": "b128",
+      "score": 0.0
+    },
+    {
+      "bid": "b129",
+      "score": 0.0
+    },
+    {
+      "bid": "b130",
+      "score": 0.0
+    },
+    {
+      "bid": "b131",
+      "score": 0.0
+    },
+    {
+      "bid": "b132",
+      "score": 0.0
+    },
+    {
+      "bid": "b133",
+      "score": 0.0
+    },
+    {
+      "bid": "b134",
+      "score": 0.0
+    },
+    {
+      "bid": "b137",
+      "score": 0.0
+    },
+    {
+      "bid": "b138",
+      "score": 0.0
+    },
+    {
+      "bid": "b139",
+      "score": 0.0
+    },
+    {
+      "bid": "b141",
+      "score": 0.0
+    },
+    {
+      "bid": "b142",
+      "score": 0.0
+    },
+    {
+      "bid": "b144",
+      "score": 0.0
+    },
+    {
+      "bid": "b145",
+      "score": 0.0
+    },
+    {
+      "bid": "b148",
+      "score": 0.0
+    },
+    {
+      "bid": "b149",
+      "score": 0.0
+    },
+    {
+      "bid": "b150",
+      "score": 0.0
+    },
+    {
+      "bid": "b151",
+      "score": 0.0
+    },
+    {
+      "bid": "b152",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b155",
+      "score": 0.0
+    },
+    {
+      "bid": "b156",
+      "score": 0.0
+    },
+    {
+      "bid": "b157",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b160",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b163",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b165",
+      "score": 0.0
+    },
+    {
+      "bid": "b166",
+      "score": 0.0
+    },
+    {
+      "bid": "b167",
+      "score": 0.0
+    },
+    {
+      "bid": "b169",
+      "score": 0.0
+    },
+    {
+      "bid": "b170",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b172",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b176",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b178",
+      "score": 0.0
+    },
+    {
+      "bid": "b179",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b181",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b183",
+      "score": 0.0
+    },
+    {
+      "bid": "b184",
+      "score": 0.0
+    },
+    {
+      "bid": "b186",
+      "score": 0.0
+    },
+    {
+      "bid": "b187",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b189",
+      "score": 0.0
+    },
+    {
+      "bid": "b190",
+      "score": 0.0
+    },
+    {
+      "bid": "b191",
+      "score": 0.0
+    },
+    {
+      "bid": "b192",
+      "score": 0.0
+    },
+    {
+      "bid": "b193",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b195",
+      "score": 0.0
+    },
+    {
+      "bid": "b196",
+      "score": 0.0
+    },
+    {
+      "bid": "b197",
+      "score": 0.0
+    },
+    {
+      "bid": "b198",
+      "score": 0.0
+    },
+    {
+      "bid": "b199",
+      "score": 0.0
+    },
+    {
+      "bid": "b200",
+      "score": 0.0
+    },
+    {
+      "bid": "b201",
+      "score": 0.0
+    },
+    {
+      "bid": "b202",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b204",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b215",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b217",
+      "score": 0.0
+    },
+    {
+      "bid": "b218",
+      "score": 0.0
+    },
+    {
+      "bid": "b223",
+      "score": 0.0
+    },
+    {
+      "bid": "b224",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b019",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "3. New methods of RLVR training for precise instruction following (IF-RLVR) by interleaving\nmultiple constraints per prompt or mixing verifiable and preference rewards. With our new\ntraining techniques we improve the IFeval scores of a TÜLU-3-8B model from 82.4 to 92.2, and\nthe IFBENCH scores from 28.9 to 45.9. Similarly, IF-RLVR increases a Qwen-2.5-7B base model\nto scores of 87.8 (IFEval) and 54.7 (IFBENCH), and we also show that our approach is effective\nfor models from the OLMo family."
+    },
+    {
+      "bid": "b107",
+      "kind": "table",
+      "section": "4.5 Teaching the basic units of precise IF",
+      "page": 7,
+      "text": "                                          IFEval        IFBench          Alpaca         GSM8K            MMLU            BBH\nTÜLU-sft                                  72.8          20.7             12.4           76.2             65.9            69.7\nTÜLU-DPO                                  81.1          25.5             33.5           84.3             68.7            68.7\nTÜLU                                      82.4          28.9             34.5           87.6             68.2            69.0\nIF-RLVR TÜLU-DPO 8b                       92.2          44.6             21.3           83.2             66.4            68.9\nIF-RLVR qwen2.5 7b                        87.8          53.7             1.1            15.3             59.4            26.0"
+    },
+    {
+      "bid": "b027",
+      "kind": "text",
+      "section": "2 IFBENCH & IFTRAIN: Measuring and Training Precise IF",
+      "page": 3,
+      "text": "92.2"
+    },
+    {
+      "bid": "b124",
+      "kind": "table",
+      "section": "4.7 RLVR for IF from Base",
+      "page": 8,
+      "text": "                                              from base                                       instruct\n                                              llama3.1         qwen2.5          olmo2         tulu3-dpo          qwen2.5          olmo2\n                             IFEval           na               na               na            81.1               74.7             61.7\nbefore IF-RLVR\n                             IFBench          na               na               na            25.2               31.3             16.7\n                             IFEval           88.2             87.8             70.4          92.2               89.1             74.5\nafter IF-RLVR\n                             IFBench          54.1             53.7             46.6          44.6               45.9             44.6"
+    },
+    {
+      "bid": "b105",
+      "kind": "table",
+      "section": "4.5 Teaching the basic units of precise IF",
+      "page": 7,
+      "text": "                      IFEval         IFB.       case       detect.       keywo.          length        count        format          words        sent.\ntulu3DPO              81.1          25.5        82.9       94.2          79.3           68.6           45.3         35.2           7.0           13.3\nIF-RLVR\n                      92.2          44.6        92.0       99.2          95.4           89.3           53.1         64.3           48.1          36.7\n(tulu3DPO)\nIF-RLVR\n                      87.8          53.7        93.3       94.4          93.2           90.9           67.7         68.1           67.0          71.1\n(qwen2.5)"
+    },
+    {
+      "bid": "b122",
+      "kind": "text",
+      "section": "4.7 RLVR for IF from Base",
+      "page": 8,
+      "text": "In Table 6, we find that IF-RLVR training a base model leads to nearly the same IFEval performance\nas when using an instruct policy. IF-RLVR training from base, with a reasoning chat template, results"
+    },
+    {
+      "bid": "b065",
+      "kind": "caption",
+      "section": "2 IFBENCH & IFTRAIN: Measuring and Training Precise IF",
+      "page": 3,
+      "text": "Figure 1: Model performance on IFEval and IFBENCH (single-turn). Left Models: out-of-the-box\nperformance. Right Models: after IF-RLVR training. IFBENCH has either 1 or 2 constraints per\ninstruction."
+    },
+    {
+      "bid": "b123",
+      "kind": "caption",
+      "section": "4.7 RLVR for IF from Base",
+      "page": 8,
+      "text": "Table 6: Comparing model performance on IFEval and IFBENCH, before and after IF-RLVR training,\nfor base and instruct models. (Base models before RLVR training cannot be evaluated as they don’t\nhave a chat template.)"
+    }
+  ]
+}

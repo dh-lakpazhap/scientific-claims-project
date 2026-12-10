@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T18:55:58.037615+00:00",
+  "instance_id": "claim_030_paraphrase",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b099\", \"kind\": \"text\", \"section\": \"5.2 Effect of data scale on SFT performance\", \"page\": 7, \"text\": \"Following Lin et al. [2025], we study how supervised fine-tuning (SFT) scales with demonstration\\ncount. We train OpenVLA to convergence on datasets ranging from a few hundred to 64k expert\\ntrajectories (∼1.26M transitions) and report average scores over three random seeds in-distribution\\nand on unseen objects/tables (Fig. 6a and 6b). We observe that performance plateaus at roughly\\n16k trajectories in both settings, so we adopt the 16k-trajectory SFT checkpoint as the baseline for\\ncomparing RL fine-tuning methods.\"}, {\"bid\": \"b035\", \"kind\": \"text\", \"section\": \"3.1 Problem formulation\", \"page\": 4, \"text\": \"Supervised fine-tuning (SFT).\\nSFT learns from an expert-collected demonstration dataset DT =\\n{(τ (i), l(i))}N\\ni=1, where each trajectory is τ (i) = (o(i)\\n0 , a(i)\\n0 , . . . , o(i)\\nKi−1, a(i)\\nKi−1) and N is the total\\nnumber of trajectories. The VLA policy πθ minimizes:\"}, {\"bid\": \"b017\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"Specifically, we empirically investigate: What unique benefits can RL bring to VLA\\ngeneralization compared to supervised fine-tuning?\"}, {\"bid\": \"b430\", \"kind\": \"text\", \"section\": \"A.1 Implementation of different fine-tuning algorithm\", \"page\": 24, \"text\": \"LoRA finetuning\\nInstead of fine-tuning the entire OpenVLA model, we use Low-Rank Adaptation\\n(LoRA) [Hu et al., 2022] to reduce computational costs for all fine-tuning methods in this paper,\\nincluding both RL and SFT. Specifically, we apply LoRA modules with rank r = 32 to all linear\\nlayers in the OpenVLA model, while fully fine-tuning the value head.\"}, {\"bid\": \"b457\", \"kind\": \"text\", \"section\": \"A.2 Details of motion planner and SFT dataset\", \"page\": 24, \"text\": \"However, data collected by the motion planner contains a fraction of idling actions. When trained\\nwith SFT on such data, the fine-tuned OpenVLA model often gets stuck during task execution. To\"}, {\"bid\": \"b050\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 4, \"text\": \"OpenVLA\"}, {\"bid\": \"b087\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 6, \"text\": \"VLA warm-up.\\nWe run all experiments with the official OpenVLA checkpoint [Kim et al., 2024]\\npretrained on the OXE dataset [Collaboration et al., 2023]. Due to the poor performance of this check-\\npoint on our benchmark, we warm it up with 140 demonstration trajectories gathered by Octo-Small\\n[Team et al., 2024] and a motion planner (see Sec. A.2). As shown in Fig. 5a, the warm-up model\\nreaches convergence with roughly 50 % fewer environment steps, while both initialisations attain\\ncomparable asymptotic returns given sufficient interaction. Unless stated otherwise, all subsequent\\nexperiments use the warmed-up OpenVLA model for initialization.\"}, {\"bid\": \"b013\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"Despite this promise, VLA model training predominantly relies on supervised fine-tuning (SFT)\\nthrough behavioral cloning of demonstration labels [Kim et al., 2025]. This approach, whether in\\npretraining or few-shot adaptation, is inherently susceptible to compounding errors under distribution\\nshift: minor deviations from expert trajectories can accumulate, steering the policy into unfamiliar\\nstates and undermining robust performance [Ross and Bagnell, 2010, De Haan et al., 2019, Belkhale\\net al., 2023, Foster et al., 2024]. This mismatch between training and testing distributions fundamen-\\ntally limits robustness, with research highlighting issues like quadratic regret growth relative to the\\ntask horizon under such conditions [Ross and Bagnell, 2010].\"}], \"paper_id\": \"P05\", \"claim\": \"В экспериментах с масштабированием демонстрационных данных для supervised fine-tuning OpenVLA дальнейшее увеличение выборки после примерно 16000 траекторий не дает существенного прироста качества ни на обучающем распределении, ни на новых объектах и столах.\", \"preliminary_prediction\": {\"instance_id\": \"claim_030_paraphrase\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b099\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b099 указано, что производительность SFT OpenVLA достигает плато при ~16k траекториях, что соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества на обучающем распределении и новых объектах/столах.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_030_paraphrase\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b099\\\", \\\"b035\\\", \\\"b017\\\", \\\"b430\\\", \\\"b457\\\", \\\"b050\\\", \\\"b087\\\", \\\"b013\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_030_paraphrase",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b099"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b099 указано, что производительность SFT OpenVLA достигает плато при ~16k траекториях, что соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества на обучающем распределении и новых объектах/столах."
+  },
+  "candidate_bids": [
+    "b099",
+    "b035",
+    "b017",
+    "b430",
+    "b457",
+    "b050",
+    "b087",
+    "b013"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"Блок b099 утверждает, что производительность SFT OpenVLA достигает плато при ~16k траекториях в обучающем распределении и на новых объектах/столах. В блоке b099 указано, что 'performance plateaus at roughly 16k trajectories in both settings', что точно соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества. Блок b099 также уточняет, что это было проверено на трёх случайных семенах и на 64k траекториях, что подтверждает обоснованность утверждения. Дополнительно, блок b087 уточняет, что эксперименты проводились с использованием warmed-up OpenVLA модели, но это не влияет на вывод о плато при 16k траекториях.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_030_paraphrase\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b099\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b099 указано, что производительность SFT OpenVLA достигает плато при ~16k траекториях, что соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества на обучающем распределении и новых объектах/столах.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-323533BKMZE2ZSUZ76GFE5MQZN",
+      "object": "chat.completion",
+      "created": 1796928982,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"Блок b099 утверждает, что производительность SFT OpenVLA достигает плато при ~16k траекториях в обучающем распределении и на новых объектах/столах. В блоке b099 указано, что 'performance plateaus at roughly 16k trajectories in both settings', что точно соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества. Блок b099 также уточняет, что это было проверено на трёх случайных семенах и на 64k траекториях, что подтверждает обоснованность утверждения. Дополнительно, блок b087 уточняет, что эксперименты проводились с использованием warmed-up OpenVLA модели, но это не влияет на вывод о плато при 16k траекториях.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_030_paraphrase\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b099\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b099 указано, что производительность SFT OpenVLA достигает плато при ~16k траекториях, что соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества на обучающем распределении и новых объектах/столах.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1863,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 404,
+        "total_tokens": 2267
+      }
+    },
+    "elapsed_seconds": 24.40599999999904,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1863,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 404,
+      "total_tokens": 2267
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "Блок b099 утверждает, что производительность SFT OpenVLA достигает плато при ~16k траекториях в обучающем распределении и на новых объектах/столах. В блоке b099 указано, что 'performance plateaus at roughly 16k trajectories in both settings', что точно соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества. Блок b099 также уточняет, что это было проверено на трёх случайных семенах и на 64k траекториях, что подтверждает обоснованность утверждения. Дополнительно, блок b087 уточняет, что эксперименты проводились с использованием warmed-up OpenVLA модели, но это не влияет на вывод о плато при 16k траекториях.",
+    "prediction": {
+      "instance_id": "claim_030_paraphrase",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b099"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b099 указано, что производительность SFT OpenVLA достигает плато при ~16k траекториях, что соответствует утверждению о том, что дальнейшее увеличение выборки после 16000 траекторий не дает существенного прироста качества на обучающем распределении и новых объектах/столах."
+    }
+  },
+  "changes": {}
+}

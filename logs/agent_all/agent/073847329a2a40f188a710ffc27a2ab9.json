@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_011",
+  "paper_id": "P02",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b050",
+        "b016",
+        "b075",
+        "b087",
+        "b011",
+        "b051",
+        "b186",
+        "b069"
+      ],
+      "preliminary": {
+        "instance_id": "claim_011",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b069"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that increasing the volume of pre-training data or using unsupervised pre-training methods does not significantly improve the ability of detectors to generalize on out-of-distribution data. Block b069 explicitly states that increasing pre-training data size or using self-supervised pre-training methods does not yield significant improvements in generalization, which directly supports the claim. The claim is about detectors (object detectors), and block b069 specifically addresses object detectors in the context of OOD generalization, matching the claim's scope. The metric mentioned in the claim (generalization ability) aligns with the mAP metric discussed in b069. The block b069 also notes that advanced training methodologies (not just data size or unsupervised methods) can improve performance, but the claim focuses on the lack of improvement from data size or unsupervised methods, which is confirmed by b069.",
+        "prediction": {
+          "instance_id": "claim_011",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b069"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_011",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b069"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение."
+  }
+}

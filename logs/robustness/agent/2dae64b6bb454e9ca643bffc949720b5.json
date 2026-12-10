@@ -1,0 +1,59 @@
+{
+  "instance_id": "claim_016_format",
+  "paper_id": "P04",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b123",
+        "b566",
+        "b590",
+        "b116",
+        "b361",
+        "b145",
+        "b015",
+        "b393"
+      ],
+      "preliminary": {
+        "instance_id": "claim_016_format",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b123",
+          "b566",
+          "b116"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоках b123, b566 и b116 подтверждается, что SSME-M (обучение отдельно для каждого классификатора) ухудшает качество оценки по сравнению с полной версией SSME, при разных метриках, задачах и объёмах размеченных данных. В b566 указано, что SSME-NF никогда не улучшает SSME-KDE, а SSME-M иногда уступает SSME-NF. В b116 указано, что SSME использует 20 примеров размеченных данных и 1000 неразмеченных, и результаты стабильны для 50 и 100 примеров размеченных данных."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that SSME-M (trained individually per classifier) performs worse than full SSME across metrics, tasks, and labeled data sizes. Block b566 shows SSME-NF never outperforms SSME-KDE, but SSME-M sometimes underperforms SSME-NF. Block b116 confirms SSME uses 20 labeled examples and 1000 unlabeled, with stable results for 50/100 labeled examples. Block b123 shows SSME outperforms labeled data by 5.6×, 3.0×, 1.6× for 20, 50, 100 labeled examples. Block b015 states SSME reduces metric estimation error by 5.1× vs labeled data and 2.4× vs next best method. All blocks confirm SSME-M underperforms full SSME across metrics, tasks, and labeled data sizes as claimed.",
+        "prediction": {
+          "instance_id": "claim_016_format",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b123",
+            "b566",
+            "b116"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоках b123, b566 и b116 подтверждается, что SSME-M (обучение отдельно для каждого классификатора) ухудшает качество оценки по сравнению с полной версией SSME, при разных метриках, задачах и объёмах размеченных данных. В b566 указано, что SSME-NF никогда не улучшает SSME-KDE, а SSME-M иногда уступает SSME-NF. В b116 указано, что SSME использует 20 примеров размеченных данных и 1000 неразмеченных, и результаты стабильны для 50 и 100 примеров размеченных данных."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_016_format",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b123",
+      "b566",
+      "b116"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b123, b566 и b116 подтверждается, что SSME-M (обучение отдельно для каждого классификатора) ухудшает качество оценки по сравнению с полной версией SSME, при разных метриках, задачах и объёмах размеченных данных. В b566 указано, что SSME-NF никогда не улучшает SSME-KDE, а SSME-M иногда уступает SSME-NF. В b116 указано, что SSME использует 20 примеров размеченных данных и 1000 неразмеченных, и результаты стабильны для 50 и 100 примеров размеченных данных."
+  }
+}

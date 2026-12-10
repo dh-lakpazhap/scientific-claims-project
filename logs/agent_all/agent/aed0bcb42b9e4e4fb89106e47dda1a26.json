@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_012",
+  "paper_id": "P02",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b074",
+        "b069",
+        "b065",
+        "b185",
+        "b202",
+        "b050",
+        "b033",
+        "b051"
+      ],
+      "preliminary": {
+        "instance_id": "claim_012",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b074"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице b074 указано, что Sup_timm на ImageNet-1k для Faster R-CNN даёт mAP 0.167, а стандартное обучение на ImageNet-1k — 0.141. Числа соответствуют утверждению без дополнительных условий."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "Проверка блока b074 показывает, что для Faster R-CNN с предварительным обучением Sup_timm на ImageNet-1k средняя mAP на COUNTS составляет 0.167, а стандартное обучение на ImageNet-1k — 0.141. Эти числа точно соответствуют утверждению. В блоке b069 подтверждается улучшение производительности Sup_timm по сравнению с ImageNet-1k, что согласуется с утверждением. Данные из блока b074 и b069 подтверждают утверждение без дополнительных условий.",
+        "prediction": {
+          "instance_id": "claim_012",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b074"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В таблице b074 указано, что Sup_timm на ImageNet-1k для Faster R-CNN даёт mAP 0.167, а стандартное обучение на ImageNet-1k — 0.141. Числа соответствуют утверждению без дополнительных условий."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_012",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b074"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице b074 указано, что Sup_timm на ImageNet-1k для Faster R-CNN даёт mAP 0.167, а стандартное обучение на ImageNet-1k — 0.141. Числа соответствуют утверждению без дополнительных условий."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "instance_id": "claim_015_paraphrase",
+  "paper_id": "P04",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b120",
+        "b530",
+        "b565",
+        "b135",
+        "b127",
+        "b555",
+        "b124",
+        "b116"
+      ],
+      "preliminary": {
+        "instance_id": "claim_015_paraphrase",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b120",
+          "b565",
+          "b124"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b120 указано, что с 20 размеченными и 1000 неразмеченными примерами SSME оценивает accuracy с ошибкой 1.5 пп (среднее по задачам), а ближайший базовый метод — 3.4 пп. Блок b565 подтверждает точность SSME (0.67 ± 0.13) для критического результата при nl=20, nu=1000, что согласуется с утверждением. Блок b124 уточняет ESS для ECE (539 против 110 для ближайшего метода), но утверждение касается accuracy, а не ECE, поэтому не влияет на вывод."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that with 20 labeled and 1000 unlabeled examples, SSME estimates accuracy with a task-average absolute error of 1.5 percentage points, while the closest baseline has an error of 3.4 percentage points. Block b120 explicitly states this: 'SSME estimates accuracy within 1.5 percentage points (averaging across tasks). The closest baseline estimates accuracy within 3.4 percentage points.' Block b565 provides specific metric values for SSME (0.67 ± 0.13 for Critical Outcome) but this is for a specific dataset and metric (not accuracy). The claim specifies accuracy, while b565 reports values for other metrics (ECE, AUC, AUPRC). Block b124 discusses ESS for ECE (not accuracy), so it does not directly support the claim. However, the claim is about accuracy, and b120 directly addresses accuracy with the stated numbers. The preliminary prediction correctly identifies b120 as the primary evidence for the claim, and b565 is noted as supporting but not directly relevant to accuracy. The claim is fully supported by b120, which explicitly states the 1.5 vs 3.4 percentage point errors for accuracy.",
+        "prediction": {
+          "instance_id": "claim_015_paraphrase",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b120",
+            "b565",
+            "b124"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b120 указано, что с 20 размеченными и 1000 неразмеченными примерами SSME оценивает accuracy с ошибкой 1.5 пп (среднее по задачам), а ближайший базовый метод — 3.4 пп. Блок b565 подтверждает точность SSME (0.67 ± 0.13) для критического результата при nl=20, nu=1000, что согласуется с утверждением. Блок b124 уточняет ESS для ECE (539 против 110 для ближайшего метода), но утверждение касается accuracy, а не ECE, поэтому не влияет на вывод."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_015_paraphrase",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b120",
+      "b565",
+      "b124"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b120 указано, что с 20 размеченными и 1000 неразмеченными примерами SSME оценивает accuracy с ошибкой 1.5 пп (среднее по задачам), а ближайший базовый метод — 3.4 пп. Блок b565 подтверждает точность SSME (0.67 ± 0.13) для критического результата при nl=20, nu=1000, что согласуется с утверждением. Блок b124 уточняет ESS для ECE (539 против 110 для ближайшего метода), но утверждение касается accuracy, а не ECE, поэтому не влияет на вывод."
+  }
+}

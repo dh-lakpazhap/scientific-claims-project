@@ -1,0 +1,124 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:36:38.655625+00:00",
+  "instance_id": "claim_022",
+  "paper_id": "P02",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b086\", \"kind\": \"text\", \"section\": \"5.2. OOD in Grounding\", \"page\": 8, \"text\": \"ICL under Covariate / Concept / Spurious Correlation\\nShifts.\\nIntroducing distribution shifts, such as covariate\\nand label shifts, into the ICE leads to a notable degrada-\\ntion in Gemini’s performance compared to zero-shot learn-\\ning. In the Visual Grounding task, average accuracy drops\\nfrom a maximum of 57.0% to 28.0%, representing a rela-\\ntive decrease of 50.88%. While GPT-4o also experiences\\na performance decline, it is less severe, with a maximum\\ndecrease of 12.1%.\"}, {\"bid\": \"b083\", \"kind\": \"table\", \"section\": \"5.2. OOD in Grounding\", \"page\": 8, \"text\": \"                                                   Occlusion                        Dim                        Handmake\\nSetting           Model             ICE                                                                                               Overall\\n                                              S         M         L         S         M         L         S         M         L\\n                 GPT-4o              0      0.108     0.099     0.112     0.108     0.099     0.112     0.108     0.099     0.112      0.106\\n1\\n            Gemini-1.5-Flash         0      0.083     0.091     0.090     0.101     0.099     0.083     0.100     0.002     0.089      0.082\\n                                     1      0.113     0.068     0.101     0.079     0.101     0.086     0.099     0.071     0.100      0.091\\n                 GPT-4o\\n                                     2      0.108     0.059     0.099     0.083     0.098     0.083     0.099     0.068     0.101      0.089\\n2\\n                                     1      0.107     0.058     0.099     0.068     0.106     0.097     0.068     0.054     0.093      0.083\\n            Gemini-1.5-Flash\\n                                     2      0.101     0.048     0.088     0.079     0.101     0.086     0.099     0.079     0.081      0.085\\n                                     1      0.041     0.035     0.016     0.008     0.001     0.072     0.000     0.019     0.053      0.027\\n                 GPT-4o\\n                                     2      0.040     0.015     0.032     0.006     0.004     0.065     0.000     0.011     0.038      0.023\\n3\\n                                     1      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000\\n            Gemini-1.5-Flash\\n                                     2      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000\\n                                     1      0.036     0.020     0.101     0.009     0.014     0.003     0.100     0.018     0.101      0.045\\n                 GPT-4o\\n                                     2      0.029     0.018     0.029     0.019     0.010     0.013     0.049     0.058     0.017      0.027\\n4\\n                                     1      0.008     0.074     0.036     0.019     0.006     0.018     0.071     0.028     0.011      0.030\\n            Gemini-1.5-Flash\\n                                     2      0.002     0.101     0.019     0.008     0.038     0.009     0.101     0.020     0.099      0.044\\n                                     4      0.019     0.028     0.013     0.025     0.010     0.009     0.053     0.091     0.008      0.028\\n                 GPT-4o\\n                                     8      0.002     0.104     0.016     0.018     0.010     0.029     0.084     0.016     0.009      0.032\\n5\\n                                     4      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000\\n            Gemini-1.5-Flash\\n                                     8      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000\"}, {\"bid\": \"b077\", \"kind\": \"caption\", \"section\": \"5.2. OOD in Grounding\", \"page\": 7, \"text\": \"Table 4. Results of Visual Grounding. The selection accuracy of MLLMs is reported. S, M, and L indicate small, medium, and large\"}, {\"bid\": \"b017\", \"kind\": \"text\", \"section\": \"1. Introduction\", \"page\": 2, \"text\": \"We propose five settings in OODG:\\n1. Zero-shot capability assesses the MLLM’s zero-shot\\ngrounding ability across diverse domains.\"}, {\"bid\": \"b080\", \"kind\": \"text\", \"section\": \"5.2. OOD in Grounding\", \"page\": 7, \"text\": \"Zero-shot Generalization.\\nWe show the main results of\\nVisual Grounding and Recognition and Localization in Ta-\\nble 4 and 5, respectively. While current MLLMs demon-\\nstrate strong performance on image-level tasks, their per-\\nformance on fine-grained grounding tasks remains subopti-\"}, {\"bid\": \"b058\", \"kind\": \"text\", \"section\": \"4.2. OOD in Grounding (OODG)\", \"page\": 5, \"text\": \"1. Zero-shot Generalization. This setting investigates\\nthe ability of MLLMs to recognize visual concepts across\\nvarious domains without any prior examples.\\n2.\\nI.I.D.\\nICL. This setting examines the i.i.d. generalization capa-\\nbility of MLLMs when provided with examples drawn from\\nthe same distribution as the test data. 3. ICL with Co-\\nvariate Shifts. This setting explores the impact of covari-\\nate shifts between in-context examples and test samples on\\nmodel performance. It aligns with existing OOD general-\\nization research, where examples and test samples originate\\nfrom different domains, to assess the model’s ability to gen-\\neralize to unseen sample distributions. 4. ICL with Label\\nShifts. This setting investigates the generalization capabil-\\nity of MLLMs when label shifts exist between in-context\\nexamples and test samples. It aims to determine whether the\\ndistribution of labels in the examples significantly affects\\nmodel performance when the distribution of visual concepts\\nin the test data is unknown. 5. ICL with Spurious Corre-\\nlation Shifts. This setting examines whether MLLMs are\\nmisled by spurious correlations between image features and\\ndescriptions in the in-context examples, causing them to\\noverlook more fundamental relationships. Specifically, due\\nto sampling bias, providing ICL samples may introduce sta-\\ntistical associations between irrelevant features and descrip-\\ntions. For instance, if the concept cat frequently appears\\nin darker indoor settings while dog appears predominantly\\noutdoors in the ICL samples, a spurious correlation may\\narise between dim lighting and the concept cat or between\\noutdoor environments and the concept dog. This could lead\\nto erroneous predictions when the model encounters a cat in\\nan outdoor setting.\"}, {\"bid\": \"b073\", \"kind\": \"text\", \"section\": \"5.2. OOD in Grounding\", \"page\": 6, \"text\": \"• Visual Grounding.\\nIn order to study the ability of\\nmultimodal large models to perform grounding within\\ngiven regions, we implemented a methodology involv-\\ning the use of highlighted bounding boxes to delin-\\neate objects or backgrounds within images. We then\\nassessed the accuracy of the models’ returned visual\\nconcepts. To ensure a thorough evaluation of visual\\nrecognition across a wide range of region types, we in-\\ncluded all categories and domains as potential visual\\nconcepts, reporting accuracy rates for small (<32×32),\\nmedium (from 32×32 to 96×96), and large (>96×96)\\nbounding boxes. A multiple-choice approach was em-\\nployed, wherein all possible answers were presented in\\nthe prompt, and the accuracy of the model’s selected\\nvisual concept was verified. Further details regarding\\nprompt design and experimental specifics can be found\\nin Appendix B.\"}, {\"bid\": \"b076\", \"kind\": \"table\", \"section\": \"5.2. OOD in Grounding\", \"page\": 7, \"text\": \"                                                 Sky                    Occlusion                    Water                      Dim                    Handmake\\nSetting         Model           ICE                                                                                                                                         Overall\\n                                         S       M         L        S       M        L        S        M        L        S       M        L        S        M        L\\n               GPT-4o            0     0.434    0.727    0.889   0.362    0.891    0.805    0.554    0.797    0.860    0.626    0.727   0.737    0.353    0.595    0.535     0.659\\n1         Gemini-1.5-Flash       0     0.444    0.667    0.778   0.355    0.674    0.628    0.533    0.783    0.858    0.347    0.716   0.570    0.333    0.608    0.575     0.591\\n            GLaMM [67]           0     0.333    0.667    1.000   0.387    0.714    0.444    0.554    0.857    1.000    0.429    0.857   0.857    0.333    0.429    0.513     0.625\\n           Qwen2-VL [80]         0     0.286    0.667    0.889   0.333    0.667    0.355    0.533    0.667    0.750    0.385    0.625   0.714    0.286    0.444    0.555     0.544\\n                                 1     0.445    0.778    0.778   0.571    1.000    1.000    0.143    0.429    1.000    0.333    0.771   0.750    0.000    0.680    1.000     0.646\\n               GPT-4o\\n                                 2     0.445    0.667    0.778   0.143    0.857    1.000    0.554    0.797    0.860    0.333    0.778   0.778    0.000    0.825    1.000     0.654\\n2\\n                                 1     0.444    0.714    1.000   0.143    1.000    0.857    0.286    0.857    1.000    0.222    1.000   0.889    0.000    0.637    1.000     0.670\\n          Gemini-1.5-Flash\\n                                 2     0.444    0.857    1.000   0.143    1.000    1.000    0.143    0.857    1.000    0.333    1.000   0.889    0.000    0.671    1.000     0.689\\n                                 1     0.143    0.357    0.857   0.357    0.786    0.929    0.143    0.429    0.786    0.222    0.722   0.667    0.000    0.889    1.000     0.552\\n               GPT-4o\\n                                 2     0.429    0.556    0.492   0.385    1.000    0.929    0.143    0.429    0.929    0.278    0.778   0.778    0.000    0.714    1.000     0.589\\n3\\n                                 1     0.222    0.143    0.143   0.143    0.143    0.143    0.286    0.714    0.857    0.111    0.444   0.444    0.000    0.571    1.000     0.358\\n          Gemini-1.5-Flash\\n                                 2     0.000    0.000    0.222   0.143    0.143    0.143    0.286    0.714    0.857    0.222    0.444   0.444    0.000    0.571    1.000     0.346\\n                                 1     0.133    0.286    1.000   0.429    0.857    0.857    0.286    0.429    0.857    0.000    0.556   0.667    0.342    0.432    1.000     0.533\\n               GPT-4o\\n                                 2     0.143    0.286    1.000   0.286    0.571    0.857    0.286    0.429    0.857    0.111    0.667   0.778    0.000    0.424    1.000     0.503\\n4\\n                                 1     0.000    0.111    0.143   0.111    0.133    0.127    0.286    0.857    0.857    0.111    0.222   0.222    0.000    0.714    1.000     0.317\\n          Gemini-1.5-Flash\\n                                 2     0.111    0.111    0.143   0.111    0.137    0.111    0.286    1.000    0.714    0.000    0.222   0.222    0.000    0.424    1.000     0.297\\n                                 4     0.286    0.500    0.917   0.308    0.444    0.833    0.375    0.556    0.750    0.333    0.588   0.769    0.133    0.352    0.462     0.507\\n               GPT-4o\\n                                 8     0.714    0.875    0.833   0.311    0.556    0.833    0.313    0.778    0.750    0.143    0.800   0.923    0.266    0.412    0.625     0.609\\n5\\n                                 4     0.500    0.875    0.888   0.534    0.473    0.500    0.375    0.556    0.750    0.347    0.716   0.570    0.400    0.313    0.769     0.571\\n          Gemini-1.5-Flash\\n                                 8     0.467    0.889    0.875   0.690    0.544    0.812    0.313    0.778    0.750    0.347    0.716   0.570    0.467    0.353    0.462     0.602\"}], \"paper_id\": \"P02\", \"claim\": \"На задаче visual grounding добавление двух примеров в контекст из того же распределения, что и тестовые данные, повышает общую точность Gemini-1.5-Flash с 59,1% в режиме zero-shot до 68,9%.\", \"preliminary_prediction\": {\"instance_id\": \"claim_022\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b086\", \"b083\", \"b076\"], \"issue_tags\": [], \"rationale_short\": \"В таблице 4 (b083) и описании эксперимента (b076) указано, что в режиме zero-shot Gemini-1.5-Flash показывает 59,1% точности, а при добавлении двух примеров из того же распределения (ICL) точность растёт до 68,9%. Данные соответствуют утверждению.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_022\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b086\\\", \\\"b083\\\", \\\"b077\\\", \\\"b017\\\", \\\"b080\\\", \\\"b058\\\", \\\"b073\\\", \\\"b076\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_022",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b086",
+      "b083",
+      "b076"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице 4 (b083) и описании эксперимента (b076) указано, что в режиме zero-shot Gemini-1.5-Flash показывает 59,1% точности, а при добавлении двух примеров из того же распределения (ICL) точность растёт до 68,9%. Данные соответствуют утверждению."
+  },
+  "candidate_bids": [
+    "b086",
+    "b083",
+    "b077",
+    "b017",
+    "b080",
+    "b058",
+    "b073",
+    "b076"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that adding two examples from the same distribution as test data (ICL) increases Gemini-1.5-Flash's accuracy from 59.1% (zero-shot) to 68.9%. Block b086 states that in Visual Grounding task, average accuracy drops from 57.0% (zero-shot) to 28.0% (ICL with shifts) for Gemini-1.5-Flash. Block b083 shows that for Gemini-1.5-Flash, the 'Overall' accuracy is 0.082 (8.2%) in the table, which doesn't match the claim's 59.1% and 68.9%. Block b076 shows that in the 'Overall' column for Gemini-1.5-Flash, the accuracy is 0.591 (59.1%) in the first row (setting 1), which matches the zero-shot accuracy. However, the claim states that adding two examples (ICL) increases accuracy to 68.9%, but block b086 indicates that ICL with shifts leads to a drop from 57.0% to 28.0% for Gemini-1.5-Flash, which contradicts the claim. The claim's 68.9% figure is not found in the provided blocks. The table in b076 shows that for setting 1 (which is ICL with no shifts), Gemini-1.5-Flash has 59.1% accuracy, but the claim mentions adding two examples (ICL) which would be setting 2 or higher, and the accuracy for setting 2 is 0.591 (59.1%) for Gemini-1.5-Flash as well, not 68.9%. The claim's 68.9% figure is not supported by the provided blocks. The claim is overclaimed because the data shows that ICL with shifts (not the same distribution) leads to a drop in accuracy, not an increase.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_022\",\n    \"verdict\": \"overclaimed\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b086\", \"b083\", \"b076\"],\n    \"issue_tags\": [\"condition_mismatch\"],\n    \"rationale_short\": \"The claim states that adding two examples from the same distribution (ICL) increases accuracy from 59.1% to 68.9%, but block b086 shows that ICL with shifts (different distribution) causes a drop from 57.0% to 28.0% for Gemini-1.5-Flash, contradicting the claim's assertion of an increase. The 68.9% figure is not found in the provided blocks.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-XG2IQEWWBK3WPKSHDD6KEP5WME",
+      "object": "chat.completion",
+      "created": 1796924247,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that adding two examples from the same distribution as test data (ICL) increases Gemini-1.5-Flash's accuracy from 59.1% (zero-shot) to 68.9%. Block b086 states that in Visual Grounding task, average accuracy drops from 57.0% (zero-shot) to 28.0% (ICL with shifts) for Gemini-1.5-Flash. Block b083 shows that for Gemini-1.5-Flash, the 'Overall' accuracy is 0.082 (8.2%) in the table, which doesn't match the claim's 59.1% and 68.9%. Block b076 shows that in the 'Overall' column for Gemini-1.5-Flash, the accuracy is 0.591 (59.1%) in the first row (setting 1), which matches the zero-shot accuracy. However, the claim states that adding two examples (ICL) increases accuracy to 68.9%, but block b086 indicates that ICL with shifts leads to a drop from 57.0% to 28.0% for Gemini-1.5-Flash, which contradicts the claim. The claim's 68.9% figure is not found in the provided blocks. The table in b076 shows that for setting 1 (which is ICL with no shifts), Gemini-1.5-Flash has 59.1% accuracy, but the claim mentions adding two examples (ICL) which would be setting 2 or higher, and the accuracy for setting 2 is 0.591 (59.1%) for Gemini-1.5-Flash as well, not 68.9%. The claim's 68.9% figure is not supported by the provided blocks. The claim is overclaimed because the data shows that ICL with shifts (not the same distribution) leads to a drop in accuracy, not an increase.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_022\",\n    \"verdict\": \"overclaimed\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b086\", \"b083\", \"b076\"],\n    \"issue_tags\": [\"condition_mismatch\"],\n    \"rationale_short\": \"The claim states that adding two examples from the same distribution (ICL) increases accuracy from 59.1% to 68.9%, but block b086 shows that ICL with shifts (different distribution) causes a drop from 57.0% to 28.0% for Gemini-1.5-Flash, contradicting the claim's assertion of an increase. The 68.9% figure is not found in the provided blocks.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 5903,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 630,
+        "total_tokens": 6533
+      }
+    },
+    "elapsed_seconds": 49.266000000000076,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 5903,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 630,
+      "total_tokens": 6533
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that adding two examples from the same distribution as test data (ICL) increases Gemini-1.5-Flash's accuracy from 59.1% (zero-shot) to 68.9%. Block b086 states that in Visual Grounding task, average accuracy drops from 57.0% (zero-shot) to 28.0% (ICL with shifts) for Gemini-1.5-Flash. Block b083 shows that for Gemini-1.5-Flash, the 'Overall' accuracy is 0.082 (8.2%) in the table, which doesn't match the claim's 59.1% and 68.9%. Block b076 shows that in the 'Overall' column for Gemini-1.5-Flash, the accuracy is 0.591 (59.1%) in the first row (setting 1), which matches the zero-shot accuracy. However, the claim states that adding two examples (ICL) increases accuracy to 68.9%, but block b086 indicates that ICL with shifts leads to a drop from 57.0% to 28.0% for Gemini-1.5-Flash, which contradicts the claim. The claim's 68.9% figure is not found in the provided blocks. The table in b076 shows that for setting 1 (which is ICL with no shifts), Gemini-1.5-Flash has 59.1% accuracy, but the claim mentions adding two examples (ICL) which would be setting 2 or higher, and the accuracy for setting 2 is 0.591 (59.1%) for Gemini-1.5-Flash as well, not 68.9%. The claim's 68.9% figure is not supported by the provided blocks. The claim is overclaimed because the data shows that ICL with shifts (not the same distribution) leads to a drop in accuracy, not an increase.",
+    "prediction": {
+      "instance_id": "claim_022",
+      "verdict": "overclaimed",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b086",
+        "b083",
+        "b076"
+      ],
+      "issue_tags": [
+        "condition_mismatch"
+      ],
+      "rationale_short": "The claim states that adding two examples from the same distribution (ICL) increases accuracy from 59.1% to 68.9%, but block b086 shows that ICL with shifts (different distribution) causes a drop from 57.0% to 28.0% for Gemini-1.5-Flash, contradicting the claim's assertion of an increase. The 68.9% figure is not found in the provided blocks."
+    }
+  },
+  "changes": {
+    "verdict": {
+      "before": "warranted",
+      "after": "overclaimed"
+    },
+    "issue_tags": {
+      "before": [],
+      "after": [
+        "condition_mismatch"
+      ]
+    },
+    "rationale_short": {
+      "before": "В таблице 4 (b083) и описании эксперимента (b076) указано, что в режиме zero-shot Gemini-1.5-Flash показывает 59,1% точности, а при добавлении двух примеров из того же распределения (ICL) точность растёт до 68,9%. Данные соответствуют утверждению.",
+      "after": "The claim states that adding two examples from the same distribution (ICL) increases accuracy from 59.1% to 68.9%, but block b086 shows that ICL with shifts (different distribution) causes a drop from 57.0% to 28.0% for Gemini-1.5-Flash, contradicting the claim's assertion of an increase. The 68.9% figure is not found in the provided blocks."
+    }
+  }
+}

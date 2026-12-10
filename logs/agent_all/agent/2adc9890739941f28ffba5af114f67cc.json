@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_018",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b087",
+        "b454",
+        "b050",
+        "b077",
+        "b445",
+        "b080",
+        "b099",
+        "b446"
+      ],
+      "preliminary": {
+        "instance_id": "claim_018",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b087"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that pre-warming OpenVLA on 140 demo trajectories allows RL training to converge with ~50% fewer environment steps than without pre-warming, and both achieve comparable asymptotic returns with sufficient interaction. Block b087 explicitly states: 'the warm-up model reaches convergence with roughly 50 % fewer environment steps, while both initialisations attain comparable asymptotic returns given sufficient interaction.' This directly supports the claim's two conditions: (1) 50% fewer steps for warm-up model, (2) comparable asymptotic returns with sufficient interaction. No other blocks contradict this, and the claim's wording matches the block's precise language. The preliminary prediction correctly identifies b087 as the sole supporting block with 95% confidence.",
+        "prediction": {
+          "instance_id": "claim_018",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b087"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_018",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b087"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий."
+  }
+}

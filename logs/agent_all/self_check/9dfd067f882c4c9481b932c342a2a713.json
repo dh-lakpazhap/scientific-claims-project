@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:42:57.850115+00:00",
+  "instance_id": "claim_029",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b023\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 3, \"text\": \"• Develop an efficient PPO-based VLA fine-tuning recipe, enabled by a shared actor-critic\\nbackbone, VLA model warm-up, and minimal PPO training epochs.\"}, {\"bid\": \"b488\", \"kind\": \"caption\", \"section\": \"B.2 PPO performance on LoRA rank\", \"page\": 27, \"text\": \"Figure 10: PPO performance on generation temperature during training.\"}, {\"bid\": \"b457\", \"kind\": \"text\", \"section\": \"A.2 Details of motion planner and SFT dataset\", \"page\": 24, \"text\": \"However, data collected by the motion planner contains a fraction of idling actions. When trained\\nwith SFT on such data, the fine-tuned OpenVLA model often gets stuck during task execution. To\"}, {\"bid\": \"b069\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Data\\nCollector\\nEnvironment\\n1.0\\nInterac\\u0001on\\nData Batch\\nData Batch\\nDataset\\nSuccess Rate\\nQuality\\nPPO\\nPPO (ORZ)\\n0.65\\nGRPO\\nGroup Rela\\u0001ve\\nGeneralized\\nDPO-iter1\\nAdvantage\\nAdvantage Es\\u0001mator\\nDPO-iter2\\nPolicy\\nPolicy\\nPolicy\\nPolicy\\nCri\\u0001c\\n0.3\\n0\\n250k\\n500k\\n750k\\n1M\\nSFT\\nDPO\\nGRPO\\nPPO\\nEnv. Steps\\n(a) Overview of different fine-tuning methods\\n(b) Performance comparison\"}, {\"bid\": \"b050\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 4, \"text\": \"OpenVLA\"}, {\"bid\": \"b484\", \"kind\": \"text\", \"section\": \"B.1 PPO performance on generation temperature\", \"page\": 26, \"text\": \"We evaluate the performance of PPO with different generation temperatures during training, as shown\\nin Fig. 10. The results show that a very large temperature hinders the training process, while a\\nmoderate or small temperature leads to good performance. Therefore, we use a temperature of 1.0 in\\nPPO.\"}, {\"bid\": \"b088\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 6, \"text\": \"Minimal PPO epoch.\\nWe show that the update–to–data ratio is a key factor for efficient fine-tuning.\\nIn PPO this ratio is set by the epoch hyper-parameter, which specifies how many gradient passes\\neach batch receives. Fig. 5b and Fig. 5c reveal that increasing the PPO epoch beyond one yields\\nno gains in return or sample efficiency, yet lengthens wall-clock time almost linearly. Accordingly,\\nwe fix epoch = 1 in all remaining experiments, achieving the fastest training without sacrificing\\nperformance.\"}, {\"bid\": \"b101\", \"kind\": \"text\", \"section\": \"5.3 Performance comparison between RL and SFT\", \"page\": 7, \"text\": \"Building on preceding analyses, we plot success rates during RL training for both the training\\ndistribution and the OOD object/table split in Fig. 6c and 6d, alongside SFT scores at various data\"}], \"paper_id\": \"P05\", \"claim\": \"В исследованной конфигурации дообучения OpenVLA увеличение числа эпох PPO на одном пакете собранных данных с одной до двух или пяти не улучшает итоговое вознаграждение и эффективность использования взаимодействий со средой, но увеличивает фактическое время обучения почти линейно.\", \"preliminary_prediction\": {\"instance_id\": \"claim_029\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b088\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_029\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b023\\\", \\\"b488\\\", \\\"b457\\\", \\\"b069\\\", \\\"b050\\\", \\\"b484\\\", \\\"b088\\\", \\\"b101\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_029",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b088"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно."
+  },
+  "candidate_bids": [
+    "b023",
+    "b488",
+    "b457",
+    "b069",
+    "b050",
+    "b484",
+    "b088",
+    "b101"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that increasing PPO epochs from 1 to 2 or 5 does not improve reward or interaction efficiency but increases training time linearly. Block b088 states that increasing PPO epoch beyond 1 yields no gains in return or sample efficiency but lengthens wall-clock time almost linearly. This matches the claim's description of no improvement in reward/efficiency and linear time increase. The claim specifies 'from one to two or five', while b088 mentions 'beyond one' (i.e., ≥2), so the range is consistent. The claim uses 'вознаграждение' (reward) and 'эффективность использования взаимодействий' (interaction efficiency), which align with 'return' and 'sample efficiency' in b088. The claim's 'практическое время обучения' (training time) matches 'wall-clock time' in b088. The preliminary prediction correctly identifies b088 as evidence and the rationale is accurate.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_029\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b088\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-K6FGNTTRGJILBIGGORHG3LVBFI",
+      "object": "chat.completion",
+      "created": 1796924598,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that increasing PPO epochs from 1 to 2 or 5 does not improve reward or interaction efficiency but increases training time linearly. Block b088 states that increasing PPO epoch beyond 1 yields no gains in return or sample efficiency but lengthens wall-clock time almost linearly. This matches the claim's description of no improvement in reward/efficiency and linear time increase. The claim specifies 'from one to two or five', while b088 mentions 'beyond one' (i.e., ≥2), so the range is consistent. The claim uses 'вознаграждение' (reward) and 'эффективность использования взаимодействий' (interaction efficiency), which align with 'return' and 'sample efficiency' in b088. The claim's 'практическое время обучения' (training time) matches 'wall-clock time' in b088. The preliminary prediction correctly identifies b088 as evidence and the rationale is accurate.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_029\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b088\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1582,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 348,
+        "total_tokens": 1930
+      }
+    },
+    "elapsed_seconds": 20.64100000000053,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1582,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 348,
+      "total_tokens": 1930
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that increasing PPO epochs from 1 to 2 or 5 does not improve reward or interaction efficiency but increases training time linearly. Block b088 states that increasing PPO epoch beyond 1 yields no gains in return or sample efficiency but lengthens wall-clock time almost linearly. This matches the claim's description of no improvement in reward/efficiency and linear time increase. The claim specifies 'from one to two or five', while b088 mentions 'beyond one' (i.e., ≥2), so the range is consistent. The claim uses 'вознаграждение' (reward) and 'эффективность использования взаимодействий' (interaction efficiency), which align with 'return' and 'sample efficiency' in b088. The claim's 'практическое время обучения' (training time) matches 'wall-clock time' in b088. The preliminary prediction correctly identifies b088 as evidence and the rationale is accurate.",
+    "prediction": {
+      "instance_id": "claim_029",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b088"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно."
+    }
+  },
+  "changes": {}
+}

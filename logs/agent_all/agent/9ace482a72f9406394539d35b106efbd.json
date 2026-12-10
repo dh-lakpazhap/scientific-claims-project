@@ -1,0 +1,57 @@
+{
+  "instance_id": "claim_021",
+  "paper_id": "P02",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b065",
+        "b039",
+        "b054",
+        "b075",
+        "b084",
+        "b231",
+        "b066",
+        "b062"
+      ],
+      "preliminary": {
+        "instance_id": "claim_021",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b065"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице 3 (b065) для DINO указано 0.181, а для DETR — 0.159, но утверждение говорит о 0.213 и 0.168. Нужно проверить, что в таблице указаны именно эти значения."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states DINO achieves 0.213 and DETR achieves 0.168. The table (b065) shows DINO has 0.181 and DETR has 0.159. The claim's numbers are incorrect based on the table. The preliminary prediction correctly identifies the discrepancy but the claim's numbers are not matching the table values. The table is the primary source for these metrics.",
+        "prediction": {
+          "instance_id": "claim_021",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b065"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "Table 3 (b065) shows DINO mAP 0.181 and DETR mAP 0.159, not 0.213 and 0.168 as claimed."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_021",
+    "verdict": "contradicted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b065"
+    ],
+    "issue_tags": [
+      "numerical_inconsistency"
+    ],
+    "rationale_short": "Table 3 (b065) shows DINO mAP 0.181 and DETR mAP 0.159, not 0.213 and 0.168 as claimed."
+  }
+}

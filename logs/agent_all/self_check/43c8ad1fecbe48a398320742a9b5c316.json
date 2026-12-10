@@ -1,0 +1,107 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:23:47.637451+00:00",
+  "instance_id": "claim_002",
+  "paper_id": "P01",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b124\", \"kind\": \"text\", \"section\": \"4.3. Active Evaluation for LVLMs\", \"page\": 7, \"text\": \"0.26\\nRandom\\nActive\\nOracle\\n0.24\\nRMSE\\n0.22\\n0.20\\n0\\n10\\n20\\n30\\n40\\n50\\n60\\nPercentage of Extra Data\\n(A)\\n0.4\\nMean Absolute Error\\n0.3\\n0.2\\n0.1\\n0.0\\n0.05\\n0.10\\n0.15\\n0.20\\n0.25\\nUncertainty\\n(B)\"}, {\"bid\": \"b127\", \"kind\": \"text\", \"section\": \"4.3. Active Evaluation for LVLMs\", \"page\": 7, \"text\": \"Results. As shown in Fig. 4, our uncertainty-aware method\\nconsistently outperforms the random baseline for a fixed\\nbudget of evaluations, especially when the amount of extra\\ndata is lower than 30%. Besides, uncertainties from MCMC\\nare correlated with the actual absolute errors.\"}, {\"bid\": \"b307\", \"kind\": \"text\", \"section\": \"C.2. Detailed Performance Evaluations of PMF and PTF\", \"page\": 15, \"text\": \"“Unc 50%” and “Unc 30%” mean keeping the 50% or 30%\\nmost confident predictions based on our estimated uncer-\\ntainty, which further improve the estimation accuracy. But\\nnote that this may lead to fewer predicted results.\"}, {\"bid\": \"b145\", \"kind\": \"caption\", \"section\": \"5.5. Which Models or Benchmarks are Most Informative to Performance Prediction?\", \"page\": 8, \"text\": \"Figure 6. Which Models and Datasets Are Informative for Performance Estimation. Given a PMF model train on 20% data of the\\nperformance matrix, We measure the improvement in RMSE of PMF when adding the entire results of a model (A) or a dataset (B).\"}, {\"bid\": \"b142\", \"kind\": \"caption\", \"section\": \"4.4. Enhancing PMF\", \"page\": 8, \"text\": \"Figure 5. Performance of Enhanced PTF. (A) BPTF shows minimal improvement over standard PTF when data is sufficient but proves\\nparticularly beneficial under sparse conditions. (B) Custom profiles improve performance when data is limited, though a gap remains\\ncompared to oracle profiles. (C) Ablation study on model and dataset profiles. “A | B” represents using A for the model profile and B for\\nthe dataset profile. Custom model profiles lead to significant performance gains, while dataset profiles contribute only marginally. BPTF,\"}, {\"bid\": \"b340\", \"kind\": \"table\", \"section\": \"C.2. Detailed Performance Evaluations of PMF and PTF\", \"page\": 24, \"text\": \"Method                 Spearman↑      Kendall↑    Precision@1↑     Precision@3↑     Precision@5↑      Recall@1↑     Recall@3↑     Recall@5↑\\nGlobal Mean                0.86         0.76           0.75             0.96             1.00            0.75           0.79          0.80\\nMean Of Means              0.90         0.80           0.75             0.97             1.00            0.75           0.79          0.80\\nPMF                        0.95         0.87           0.69             0.87             0.91            0.69           0.82          0.87\\nBCPMF                      0.95         0.87           0.69             0.87             0.90            0.69           0.81          0.87\\nBCPMF (Unc 50%)            0.96         0.89           0.76             0.92             0.95            0.76           0.86          0.90\\nBCPMF (Unc 30%)            0.97         0.91           0.87             0.98             0.99            0.87           0.91          0.93\\nGlobal Mean                0.27         0.19           0.20             0.48             0.66            0.20           0.21          0.21\\nMean Of Means              0.65         0.48           0.20             0.49             0.66            0.20           0.21          0.22\\nPMF                        0.73         0.55           0.19             0.44             0.60            0.19           0.29          0.40\\nBCPMF                      0.75         0.57           0.21             0.47             0.62            0.21           0.36          0.46\\nBCPMF (Unc 50%)            0.75         0.61           0.40             0.64             0.75            0.40           0.50          0.58\\nBCPMF (Unc 30%)            0.82         0.71           0.60             0.78             0.86            0.60           0.67          0.73\"}, {\"bid\": \"b126\", \"kind\": \"text\", \"section\": \"4.3. Active Evaluation for LVLMs\", \"page\": 7, \"text\": \"the improvement in performance prediction on the test data.\\nThe experiment is repeated with 10 different random seeds,\\nand we report the average improvement.\"}, {\"bid\": \"b061\", \"kind\": \"text\", \"section\": \"3.2. Active Evaluation\", \"page\": 4, \"text\": \"In our method, we begin by applying PMF to model a sparse\\nperformance matrix. Using MCMC, we get hundreds of\\nestimations of each unknown score and calculate the stan-\\ndard deviation of estimations as a measure of uncertainty.\\nThe unobserved scores are ranked by their uncertainties.\\nHigh-uncertainty scores are replaced with ground truth, sim-\\nulating evaluation process in practice. We rerun PMF with\\nupdated observed data, calculate uncertainty, and determine\\nthe next set of evaluations. This process is repeated until\\nour resource budget is exhausted or all scores are observed.\"}], \"paper_id\": \"P01\", \"claim\": \"При одинаковом бюджете дополнительных оцениваний выбор пар «модель — датасет» по неопределённости прогноза позволяет точнее предсказывать неизвестные результаты, чем случайный выбор; преимущество особенно выражено, когда объём дополнительно открытых данных составляет менее 30% исходной матрицы.\", \"preliminary_prediction\": {\"instance_id\": \"claim_002\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b127\", \"b307\", \"b340\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_002\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b124\\\", \\\"b127\\\", \\\"b307\\\", \\\"b145\\\", \\\"b142\\\", \\\"b340\\\", \\\"b126\\\", \\\"b061\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_002",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b127",
+      "b307",
+      "b340"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных."
+  },
+  "candidate_bids": [
+    "b124",
+    "b127",
+    "b307",
+    "b145",
+    "b142",
+    "b340",
+    "b126",
+    "b061"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that uncertainty-based selection of model-dataset pairs improves prediction accuracy over random selection when the volume of additional data is less than 30% of the original matrix. Block b127 confirms the method outperforms random baseline for fixed budgets, especially below 30% extra data. Block b307 explains that keeping top 50% or 30% confident predictions improves accuracy. Table b340 shows BCPMF (Unc 30%) has higher Spearman (0.97) and Kendall (0.91) than other methods, supporting the claim. The preliminary rationale correctly identifies these blocks and their relevance. All evidence aligns with the claim without contradictions or missing information.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_002\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b127\", \"b307\", \"b340\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-HIRM5G3527P3FGAICEAMTRHZZR",
+      "object": "chat.completion",
+      "created": 1796923450,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that uncertainty-based selection of model-dataset pairs improves prediction accuracy over random selection when the volume of additional data is less than 30% of the original matrix. Block b127 confirms the method outperforms random baseline for fixed budgets, especially below 30% extra data. Block b307 explains that keeping top 50% or 30% confident predictions improves accuracy. Table b340 shows BCPMF (Unc 30%) has higher Spearman (0.97) and Kendall (0.91) than other methods, supporting the claim. The preliminary rationale correctly identifies these blocks and their relevance. All evidence aligns with the claim without contradictions or missing information.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_002\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b127\", \"b307\", \"b340\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2466,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 398,
+        "total_tokens": 2864
+      }
+    },
+    "elapsed_seconds": 22.40599999999995,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2466,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 398,
+      "total_tokens": 2864
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that uncertainty-based selection of model-dataset pairs improves prediction accuracy over random selection when the volume of additional data is less than 30% of the original matrix. Block b127 confirms the method outperforms random baseline for fixed budgets, especially below 30% extra data. Block b307 explains that keeping top 50% or 30% confident predictions improves accuracy. Table b340 shows BCPMF (Unc 30%) has higher Spearman (0.97) and Kendall (0.91) than other methods, supporting the claim. The preliminary rationale correctly identifies these blocks and their relevance. All evidence aligns with the claim without contradictions or missing information.",
+    "prediction": {
+      "instance_id": "claim_002",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b127",
+        "b307",
+        "b340"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных."
+    }
+  },
+  "changes": {}
+}

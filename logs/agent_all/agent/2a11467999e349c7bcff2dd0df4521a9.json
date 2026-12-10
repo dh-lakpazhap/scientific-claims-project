@@ -1,0 +1,62 @@
+{
+  "instance_id": "claim_005",
+  "paper_id": "P03",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b019",
+        "b107",
+        "b027",
+        "b124",
+        "b105",
+        "b122",
+        "b065",
+        "b123"
+      ],
+      "preliminary": {
+        "instance_id": "claim_005",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b019",
+          "b107",
+          "b124",
+          "b105"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that IF-RLVR improves TÜLU-3-8B's IFEval score from 82.4 to 92.2. Block b019 explicitly states: 'improve the IFeval scores of a TÜLU-3-8B model from 82.4 to 92.2'. Block b107 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. Block b105 (Table) shows 'IF-RLVR' for TÜLU3DPO with IFEval 92.2. Block b124 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. All blocks consistently report the same numerical improvement for TÜLU-3-8B (or TÜLU-DPO 8b, which is the 8B variant of TÜLU) on IFEval from 82.4 to 92.2. The preliminary prediction correctly identifies the evidence blocks and the verdict.",
+        "prediction": {
+          "instance_id": "claim_005",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b019",
+            "b107",
+            "b124",
+            "b105"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_005",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b019",
+      "b107",
+      "b124",
+      "b105"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением."
+  }
+}

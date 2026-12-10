@@ -1,0 +1,59 @@
+{
+  "instance_id": "claim_001",
+  "paper_id": "P01",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b336",
+        "b132",
+        "b116",
+        "b141",
+        "b121",
+        "b155",
+        "b340",
+        "b111"
+      ],
+      "preliminary": {
+        "instance_id": "claim_001",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b336",
+          "b121",
+          "b116"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице b336 показано, что PMF имеет меньшую RMSE и MAE, чем Global Mean и Mean of Means для всех тестовых соотношений до 90%. В тексте b121 упоминается, что при тестовом соотношении выше 90% PMF может ухудшать результаты. В тексте b116 описаны базовые методы сравнения."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states PMF has smaller error than Global Mean and Mean of Means when hidden values <90%. Table b336 shows PMF has lower RMSE/MAE than baselines for all test ratios <90% (20%-80%), but at 90% test ratio, PMF's RMSE (0.313) is higher than Global Mean (0.381) and Mean of Means (0.339). Table b121 confirms PMF worsens at >90% test ratio. The claim's condition 'less than 90%' is satisfied by all test ratios in b336 except 90% (which is excluded by 'less than 90%'). The preliminary prediction correctly identifies b336, b121, b116 as evidence. The claim's metric (error) matches RMSE/MAE in b336. The claim specifies 'less than 90%' which aligns with test ratios 20%-80% in b336 (all PMF outperforms baselines) and excludes 90% where PMF underperforms. The preliminary rationale correctly cites b336 for RMSE/MAE comparison, b121 for >90% warning, and b116 for baseline definitions.",
+        "prediction": {
+          "instance_id": "claim_001",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b336",
+            "b121",
+            "b116"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В таблице b336 показано, что PMF имеет меньшую RMSE и MAE, чем Global Mean и Mean of Means для всех тестовых соотношений до 90%. В тексте b121 упоминается, что при тестовом соотношении выше 90% PMF может ухудшать результаты. В тексте b116 описаны базовые методы сравнения."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_001",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b336",
+      "b121",
+      "b116"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице b336 показано, что PMF имеет меньшую RMSE и MAE, чем Global Mean и Mean of Means для всех тестовых соотношений до 90%. В тексте b121 упоминается, что при тестовом соотношении выше 90% PMF может ухудшать результаты. В тексте b116 описаны базовые методы сравнения."
+  }
+}

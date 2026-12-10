@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:33:49.676308+00:00",
+  "instance_id": "claim_018",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b087\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 6, \"text\": \"VLA warm-up.\\nWe run all experiments with the official OpenVLA checkpoint [Kim et al., 2024]\\npretrained on the OXE dataset [Collaboration et al., 2023]. Due to the poor performance of this check-\\npoint on our benchmark, we warm it up with 140 demonstration trajectories gathered by Octo-Small\\n[Team et al., 2024] and a motion planner (see Sec. A.2). As shown in Fig. 5a, the warm-up model\\nreaches convergence with roughly 50 % fewer environment steps, while both initialisations attain\\ncomparable asymptotic returns given sufficient interaction. Unless stated otherwise, all subsequent\\nexperiments use the warmed-up OpenVLA model for initialization.\"}, {\"bid\": \"b454\", \"kind\": \"text\", \"section\": \"A.1 Implementation of different fine-tuning algorithm\", \"page\": 24, \"text\": \"In the original TPO paper [Zhang et al., 2024b], the total reward consists of a task success reward,\\na self-evaluated score, and an LLM-generated dense reward. In our task, only a sparse reward is\\navailable, as described in Sec. 5.1. Therefore, we use only this sparse reward for simplicity.\"}, {\"bid\": \"b050\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 4, \"text\": \"OpenVLA\"}, {\"bid\": \"b077\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 5, \"text\": \"• DPO exploits offline datasets annotated with pairwise preferences. In robotic tasks, however,\\nobtaining contrastive trajectories from the same initial state is difficult. Following [Zhang\\net al., 2024b], we infer trajectory-level preferences from reward signals. To ensure a fair\\ncomparison, we employ only the stage-based sparse reward described in Sec. 5.1, rather\\nthan the richer reward scheme used in the original implementation by [Zhang et al., 2024b].\"}, {\"bid\": \"b445\", \"kind\": \"text\", \"section\": \"A.1 Implementation of different fine-tuning algorithm\", \"page\": 24, \"text\": \"where ri is the outcome reward for trajectory i, and G denotes the number of trajectories in a group.\"}, {\"bid\": \"b080\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 6, \"text\": \"Ac\\u0001on Tokens\\n...\\n1.0\\nValue Head\\n0.75\\nLast Transformer Block\\nSuccess Rate\\n0.5\\nOpenVLA\\nh-0\\nh-n\\n0.25\\nh-all\\n...\\nSep. AC\\n0\\n0\\n250k\\n500k\\n750k\\n1M\\nImage Tokens\\nLanguage Tokens\\nEnv. Steps\\n(a) Model architecture of actor-critic OpenVLA\\n(b) Performance comparison\"}, {\"bid\": \"b099\", \"kind\": \"text\", \"section\": \"5.2 Effect of data scale on SFT performance\", \"page\": 7, \"text\": \"Following Lin et al. [2025], we study how supervised fine-tuning (SFT) scales with demonstration\\ncount. We train OpenVLA to convergence on datasets ranging from a few hundred to 64k expert\\ntrajectories (∼1.26M transitions) and report average scores over three random seeds in-distribution\\nand on unseen objects/tables (Fig. 6a and 6b). We observe that performance plateaus at roughly\\n16k trajectories in both settings, so we adopt the 16k-trajectory SFT checkpoint as the baseline for\\ncomparing RL fine-tuning methods.\"}, {\"bid\": \"b446\", \"kind\": \"text\", \"section\": \"A.1 Implementation of different fine-tuning algorithm\", \"page\": 24, \"text\": \"To stabilize training, we use a total of 32 groups, each containing 8 trajectories. For successful\\nplacement episodes, the trajectory is truncated immediately after the first successful step. In contrast,\\nunsuccessful episodes remain untruncated. The outcome reward is given only at the final step of each\\nepisode and is defined as the sum of the grasping, holding, and placement rewards.\"}], \"paper_id\": \"P05\", \"claim\": \"Предварительная адаптация OpenVLA на 140 демонстрационных траекториях позволяет последующему обучению с подкреплением достичь сходимости примерно на 50% меньшим числом шагов взаимодействия со средой, чем обучение без такой адаптации; при достаточном числе взаимодействий оба варианта достигают сопоставимого итогового вознаграждения.\", \"preliminary_prediction\": {\"instance_id\": \"claim_018\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b087\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_018\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b087\\\", \\\"b454\\\", \\\"b050\\\", \\\"b077\\\", \\\"b445\\\", \\\"b080\\\", \\\"b099\\\", \\\"b446\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_018",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b087"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий."
+  },
+  "candidate_bids": [
+    "b087",
+    "b454",
+    "b050",
+    "b077",
+    "b445",
+    "b080",
+    "b099",
+    "b446"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that pre-warming OpenVLA on 140 demo trajectories allows RL training to converge with ~50% fewer environment steps than without pre-warming, and both achieve comparable asymptotic returns with sufficient interaction. Block b087 explicitly states: 'the warm-up model reaches convergence with roughly 50 % fewer environment steps, while both initialisations attain comparable asymptotic returns given sufficient interaction.' This directly supports the claim's two conditions: (1) 50% fewer steps for warm-up model, (2) comparable asymptotic returns with sufficient interaction. No other blocks contradict this, and the claim's wording matches the block's precise language. The preliminary prediction correctly identifies b087 as the sole supporting block with 95% confidence.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_018\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b087\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-YXT5B5HM7SJYA67ZHDGQBQYIL6",
+      "object": "chat.completion",
+      "created": 1796924052,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that pre-warming OpenVLA on 140 demo trajectories allows RL training to converge with ~50% fewer environment steps than without pre-warming, and both achieve comparable asymptotic returns with sufficient interaction. Block b087 explicitly states: 'the warm-up model reaches convergence with roughly 50 % fewer environment steps, while both initialisations attain comparable asymptotic returns given sufficient interaction.' This directly supports the claim's two conditions: (1) 50% fewer steps for warm-up model, (2) comparable asymptotic returns with sufficient interaction. No other blocks contradict this, and the claim's wording matches the block's precise language. The preliminary prediction correctly identifies b087 as the sole supporting block with 95% confidence.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_018\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b087\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1892,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 355,
+        "total_tokens": 2247
+      }
+    },
+    "elapsed_seconds": 23.235000000000127,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1892,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 355,
+      "total_tokens": 2247
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that pre-warming OpenVLA on 140 demo trajectories allows RL training to converge with ~50% fewer environment steps than without pre-warming, and both achieve comparable asymptotic returns with sufficient interaction. Block b087 explicitly states: 'the warm-up model reaches convergence with roughly 50 % fewer environment steps, while both initialisations attain comparable asymptotic returns given sufficient interaction.' This directly supports the claim's two conditions: (1) 50% fewer steps for warm-up model, (2) comparable asymptotic returns with sufficient interaction. No other blocks contradict this, and the claim's wording matches the block's precise language. The preliminary prediction correctly identifies b087 as the sole supporting block with 95% confidence.",
+    "prediction": {
+      "instance_id": "claim_018",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b087"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b087 указано, что после предварительной адаптации OpenVLA на 140 демонстрационных траекториях модель достигает сходимости за примерно 50% меньшее количество шагов взаимодействия, при этом оба варианта (с предварительной адаптацией и без) обеспечивают сопоставимые асимптотические результаты при достаточном количестве взаимодействий."
+    }
+  },
+  "changes": {}
+}

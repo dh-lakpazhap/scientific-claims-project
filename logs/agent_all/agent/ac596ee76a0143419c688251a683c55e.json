@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_020",
+  "paper_id": "P01",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b132",
+        "b340",
+        "b124",
+        "b336",
+        "b343",
+        "b307",
+        "b338",
+        "b131"
+      ],
+      "preliminary": {
+        "instance_id": "claim_020",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b132"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице b132 для 50% результатов новых моделей и датасетов указано RMSE 0.228 для BCPMF, 0.265 для PMF и 0.311 для Mean of Means (базовый метод)."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that for 50% results of new models and datasets, BCPMF has RMSE 0.228, PMF has 0.265, and Mean of Means has 0.311. Block b132 shows for 50% results: Global Mean 0.389, Mean of Means 0.311, PMF 0.265, BCPMF 0.228. The numbers match exactly with the claim. The claim specifies 'new models and new datasets' which corresponds to the 'Both New' column in b132. The metric is RMSE (as per the table's context), and the values align with the claim. The preliminary rationale correctly identifies block b132 as the source and matches the numbers.",
+        "prediction": {
+          "instance_id": "claim_020",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b132"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В таблице b132 для 50% результатов новых моделей и датасетов указано RMSE 0.228 для BCPMF, 0.265 для PMF и 0.311 для Mean of Means (базовый метод)."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_020",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b132"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице b132 для 50% результатов новых моделей и датасетов указано RMSE 0.228 для BCPMF, 0.265 для PMF и 0.311 для Mean of Means (базовый метод)."
+  }
+}

@@ -1,0 +1,992 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T17:31:42.176356+00:00",
+  "instance_id": "claim_014",
+  "paper_id": "P03",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "ifeval",
+    "constraints",
+    "training",
+    "results",
+    "performance"
+  ],
+  "article_blocks_scanned": 226,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b122",
+    "b065",
+    "b095",
+    "b092",
+    "b119",
+    "b102",
+    "b094",
+    "b018"
+  ],
+  "selected_context_chars": 3604,
+  "ranking": [
+    {
+      "bid": "b122",
+      "score": 10.556277
+    },
+    {
+      "bid": "b065",
+      "score": 9.558988
+    },
+    {
+      "bid": "b095",
+      "score": 9.103105
+    },
+    {
+      "bid": "b092",
+      "score": 8.892058
+    },
+    {
+      "bid": "b119",
+      "score": 8.451894
+    },
+    {
+      "bid": "b102",
+      "score": 8.183479
+    },
+    {
+      "bid": "b094",
+      "score": 8.109345
+    },
+    {
+      "bid": "b018",
+      "score": 7.080053
+    },
+    {
+      "bid": "b015",
+      "score": 7.004914
+    },
+    {
+      "bid": "b125",
+      "score": 6.983107
+    },
+    {
+      "bid": "b097",
+      "score": 6.857333
+    },
+    {
+      "bid": "b123",
+      "score": 6.801842
+    },
+    {
+      "bid": "b091",
+      "score": 6.642988
+    },
+    {
+      "bid": "b147",
+      "score": 6.264194
+    },
+    {
+      "bid": "b066",
+      "score": 6.254857
+    },
+    {
+      "bid": "b110",
+      "score": 5.927905
+    },
+    {
+      "bid": "b074",
+      "score": 5.872591
+    },
+    {
+      "bid": "b082",
+      "score": 5.847104
+    },
+    {
+      "bid": "b108",
+      "score": 5.7592
+    },
+    {
+      "bid": "b101",
+      "score": 5.677694
+    },
+    {
+      "bid": "b014",
+      "score": 5.289953
+    },
+    {
+      "bid": "b022",
+      "score": 5.260597
+    },
+    {
+      "bid": "b116",
+      "score": 5.07183
+    },
+    {
+      "bid": "b104",
+      "score": 5.062193
+    },
+    {
+      "bid": "b090",
+      "score": 4.998785
+    },
+    {
+      "bid": "b138",
+      "score": 4.883747
+    },
+    {
+      "bid": "b019",
+      "score": 4.790227
+    },
+    {
+      "bid": "b084",
+      "score": 4.769653
+    },
+    {
+      "bid": "b098",
+      "score": 4.721537
+    },
+    {
+      "bid": "b073",
+      "score": 4.517881
+    },
+    {
+      "bid": "b212",
+      "score": 4.513946
+    },
+    {
+      "bid": "b086",
+      "score": 4.431613
+    },
+    {
+      "bid": "b067",
+      "score": 3.950927
+    },
+    {
+      "bid": "b010",
+      "score": 3.858086
+    },
+    {
+      "bid": "b112",
+      "score": 3.855492
+    },
+    {
+      "bid": "b150",
+      "score": 3.607157
+    },
+    {
+      "bid": "b121",
+      "score": 3.318509
+    },
+    {
+      "bid": "b143",
+      "score": 3.310233
+    },
+    {
+      "bid": "b064",
+      "score": 3.292912
+    },
+    {
+      "bid": "b068",
+      "score": 3.006981
+    },
+    {
+      "bid": "b007",
+      "score": 2.952437
+    },
+    {
+      "bid": "b009",
+      "score": 2.832635
+    },
+    {
+      "bid": "b149",
+      "score": 2.800204
+    },
+    {
+      "bid": "b124",
+      "score": 2.684186
+    },
+    {
+      "bid": "b202",
+      "score": 2.615655
+    },
+    {
+      "bid": "b145",
+      "score": 2.59222
+    },
+    {
+      "bid": "b192",
+      "score": 2.529113
+    },
+    {
+      "bid": "b198",
+      "score": 2.529113
+    },
+    {
+      "bid": "b093",
+      "score": 2.482872
+    },
+    {
+      "bid": "b197",
+      "score": 2.45046
+    },
+    {
+      "bid": "b178",
+      "score": 2.428369
+    },
+    {
+      "bid": "b020",
+      "score": 2.385091
+    },
+    {
+      "bid": "b226",
+      "score": 2.344455
+    },
+    {
+      "bid": "b117",
+      "score": 2.309882
+    },
+    {
+      "bid": "b109",
+      "score": 2.305181
+    },
+    {
+      "bid": "b071",
+      "score": 2.290827
+    },
+    {
+      "bid": "b114",
+      "score": 2.237427
+    },
+    {
+      "bid": "b087",
+      "score": 2.194876
+    },
+    {
+      "bid": "b135",
+      "score": 2.166052
+    },
+    {
+      "bid": "b183",
+      "score": 2.160417
+    },
+    {
+      "bid": "b221",
+      "score": 2.127023
+    },
+    {
+      "bid": "b118",
+      "score": 2.019817
+    },
+    {
+      "bid": "b085",
+      "score": 2.009879
+    },
+    {
+      "bid": "b081",
+      "score": 1.977159
+    },
+    {
+      "bid": "b089",
+      "score": 1.974427
+    },
+    {
+      "bid": "b017",
+      "score": 1.94227
+    },
+    {
+      "bid": "b157",
+      "score": 1.892945
+    },
+    {
+      "bid": "b105",
+      "score": 1.79763
+    },
+    {
+      "bid": "b107",
+      "score": 1.79763
+    },
+    {
+      "bid": "b069",
+      "score": 1.682886
+    },
+    {
+      "bid": "b163",
+      "score": 1.664038
+    },
+    {
+      "bid": "b165",
+      "score": 1.603405
+    },
+    {
+      "bid": "b141",
+      "score": 1.584695
+    },
+    {
+      "bid": "b113",
+      "score": 1.553452
+    },
+    {
+      "bid": "b184",
+      "score": 1.534172
+    },
+    {
+      "bid": "b214",
+      "score": 1.456658
+    },
+    {
+      "bid": "b080",
+      "score": 1.423109
+    },
+    {
+      "bid": "b204",
+      "score": 1.39399
+    },
+    {
+      "bid": "b075",
+      "score": 1.339963
+    },
+    {
+      "bid": "b222",
+      "score": 1.227344
+    },
+    {
+      "bid": "b016",
+      "score": 0.706784
+    },
+    {
+      "bid": "b140",
+      "score": 0.55955
+    },
+    {
+      "bid": "b001",
+      "score": 0.0
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b003",
+      "score": 0.0
+    },
+    {
+      "bid": "b004",
+      "score": 0.0
+    },
+    {
+      "bid": "b005",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b008",
+      "score": 0.0
+    },
+    {
+      "bid": "b011",
+      "score": 0.0
+    },
+    {
+      "bid": "b012",
+      "score": 0.0
+    },
+    {
+      "bid": "b013",
+      "score": 0.0
+    },
+    {
+      "bid": "b021",
+      "score": 0.0
+    },
+    {
+      "bid": "b023",
+      "score": 0.0
+    },
+    {
+      "bid": "b024",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b026",
+      "score": 0.0
+    },
+    {
+      "bid": "b027",
+      "score": 0.0
+    },
+    {
+      "bid": "b028",
+      "score": 0.0
+    },
+    {
+      "bid": "b029",
+      "score": 0.0
+    },
+    {
+      "bid": "b030",
+      "score": 0.0
+    },
+    {
+      "bid": "b031",
+      "score": 0.0
+    },
+    {
+      "bid": "b032",
+      "score": 0.0
+    },
+    {
+      "bid": "b033",
+      "score": 0.0
+    },
+    {
+      "bid": "b034",
+      "score": 0.0
+    },
+    {
+      "bid": "b035",
+      "score": 0.0
+    },
+    {
+      "bid": "b036",
+      "score": 0.0
+    },
+    {
+      "bid": "b037",
+      "score": 0.0
+    },
+    {
+      "bid": "b038",
+      "score": 0.0
+    },
+    {
+      "bid": "b039",
+      "score": 0.0
+    },
+    {
+      "bid": "b040",
+      "score": 0.0
+    },
+    {
+      "bid": "b041",
+      "score": 0.0
+    },
+    {
+      "bid": "b042",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b046",
+      "score": 0.0
+    },
+    {
+      "bid": "b047",
+      "score": 0.0
+    },
+    {
+      "bid": "b048",
+      "score": 0.0
+    },
+    {
+      "bid": "b049",
+      "score": 0.0
+    },
+    {
+      "bid": "b050",
+      "score": 0.0
+    },
+    {
+      "bid": "b051",
+      "score": 0.0
+    },
+    {
+      "bid": "b052",
+      "score": 0.0
+    },
+    {
+      "bid": "b053",
+      "score": 0.0
+    },
+    {
+      "bid": "b054",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b056",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b058",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b060",
+      "score": 0.0
+    },
+    {
+      "bid": "b061",
+      "score": 0.0
+    },
+    {
+      "bid": "b062",
+      "score": 0.0
+    },
+    {
+      "bid": "b063",
+      "score": 0.0
+    },
+    {
+      "bid": "b070",
+      "score": 0.0
+    },
+    {
+      "bid": "b072",
+      "score": 0.0
+    },
+    {
+      "bid": "b076",
+      "score": 0.0
+    },
+    {
+      "bid": "b077",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b079",
+      "score": 0.0
+    },
+    {
+      "bid": "b083",
+      "score": 0.0
+    },
+    {
+      "bid": "b088",
+      "score": 0.0
+    },
+    {
+      "bid": "b096",
+      "score": 0.0
+    },
+    {
+      "bid": "b099",
+      "score": 0.0
+    },
+    {
+      "bid": "b100",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b106",
+      "score": 0.0
+    },
+    {
+      "bid": "b111",
+      "score": 0.0
+    },
+    {
+      "bid": "b115",
+      "score": 0.0
+    },
+    {
+      "bid": "b120",
+      "score": 0.0
+    },
+    {
+      "bid": "b126",
+      "score": 0.0
+    },
+    {
+      "bid": "b127",
+      "score": 0.0
+    },
+    {
+      "bid": "b128",
+      "score": 0.0
+    },
+    {
+      "bid": "b129",
+      "score": 0.0
+    },
+    {
+      "bid": "b130",
+      "score": 0.0
+    },
+    {
+      "bid": "b131",
+      "score": 0.0
+    },
+    {
+      "bid": "b132",
+      "score": 0.0
+    },
+    {
+      "bid": "b133",
+      "score": 0.0
+    },
+    {
+      "bid": "b134",
+      "score": 0.0
+    },
+    {
+      "bid": "b136",
+      "score": 0.0
+    },
+    {
+      "bid": "b137",
+      "score": 0.0
+    },
+    {
+      "bid": "b139",
+      "score": 0.0
+    },
+    {
+      "bid": "b142",
+      "score": 0.0
+    },
+    {
+      "bid": "b144",
+      "score": 0.0
+    },
+    {
+      "bid": "b146",
+      "score": 0.0
+    },
+    {
+      "bid": "b148",
+      "score": 0.0
+    },
+    {
+      "bid": "b151",
+      "score": 0.0
+    },
+    {
+      "bid": "b152",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b155",
+      "score": 0.0
+    },
+    {
+      "bid": "b156",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b160",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b162",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b166",
+      "score": 0.0
+    },
+    {
+      "bid": "b167",
+      "score": 0.0
+    },
+    {
+      "bid": "b168",
+      "score": 0.0
+    },
+    {
+      "bid": "b169",
+      "score": 0.0
+    },
+    {
+      "bid": "b170",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b172",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b176",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b179",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b181",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b185",
+      "score": 0.0
+    },
+    {
+      "bid": "b186",
+      "score": 0.0
+    },
+    {
+      "bid": "b187",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b189",
+      "score": 0.0
+    },
+    {
+      "bid": "b190",
+      "score": 0.0
+    },
+    {
+      "bid": "b191",
+      "score": 0.0
+    },
+    {
+      "bid": "b193",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b195",
+      "score": 0.0
+    },
+    {
+      "bid": "b196",
+      "score": 0.0
+    },
+    {
+      "bid": "b199",
+      "score": 0.0
+    },
+    {
+      "bid": "b200",
+      "score": 0.0
+    },
+    {
+      "bid": "b201",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b210",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b215",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b217",
+      "score": 0.0
+    },
+    {
+      "bid": "b218",
+      "score": 0.0
+    },
+    {
+      "bid": "b219",
+      "score": 0.0
+    },
+    {
+      "bid": "b220",
+      "score": 0.0
+    },
+    {
+      "bid": "b223",
+      "score": 0.0
+    },
+    {
+      "bid": "b224",
+      "score": 0.0
+    },
+    {
+      "bid": "b225",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b122",
+      "kind": "text",
+      "section": "4.7 RLVR for IF from Base",
+      "page": 8,
+      "text": "In Table 6, we find that IF-RLVR training a base model leads to nearly the same IFEval performance\nas when using an instruct policy. IF-RLVR training from base, with a reasoning chat template, results"
+    },
+    {
+      "bid": "b065",
+      "kind": "caption",
+      "section": "2 IFBENCH & IFTRAIN: Measuring and Training Precise IF",
+      "page": 3,
+      "text": "Figure 1: Model performance on IFEval and IFBENCH (single-turn). Left Models: out-of-the-box\nperformance. Right Models: after IF-RLVR training. IFBENCH has either 1 or 2 constraints per\ninstruction."
+    },
+    {
+      "bid": "b095",
+      "kind": "text",
+      "section": "4.2 Seen vs. Unseen Constraints",
+      "page": 5,
+      "text": "A combination of the full IFTRAIN and IFEval constraints leads to the highest in-domain performance\non IFEval (see Fig. 4). On the out-of-domain benchmark IFBENCH, on the other hand, performance\nis less affected by the number of IFEval constraints the model is trained on. Nevertheless, we see that\ntraining on a larger set and larger variety of constraints is beneficial for generalization."
+    },
+    {
+      "bid": "b092",
+      "kind": "text",
+      "section": "4.1 Training on Multiple Constraints",
+      "page": 5,
+      "text": "We find that training on a combination of constraints improves both in-domain and out-of-\ndomain performance. As displayed in Figure 2, training on a bigger combination of constraints leads\nto better performance, compared to training on only up to 3 constraints per instance. Interestingly,\ninstructions in IFEval have up to 3 constraints and up to 2 constraints in IFBENCH, but training\non up to 5 or 6 constraints still leads to better generalization on these benchmarks. Also on the\nout-of-domain benchmark IFBENCH, the best performance is achieved when training on more than\none constraint per instance (Table 1)."
+    },
+    {
+      "bid": "b119",
+      "kind": "text",
+      "section": "4.6 DPO",
+      "page": 8,
+      "text": "Experiments and Results\nGiven the strict training data, we train models using either GRPO or\nDPO, starting from either a model that has been instruction tuned (TÜLU-3-8b-SFT) or one that has\nbeen instruction tuned and DPO trained (TÜLU-3-8b-DPO). The hyperparameters for DPO training\nare a learning rate of 5.0e-7, dpo beta of 5, and a batch size of 16. The results in Tab. 5 show that\ndespite training on the same prompts and starting from the same model, GRPO training with IF\nverifiable rewards consistently outperforms the model trained with DPO on IFEval and IFBENCH.\nFurther, starting with a model that has gone through both SFT and DPO training results in higher\nfinal IF performance."
+    },
+    {
+      "bid": "b102",
+      "kind": "text",
+      "section": "4.4 Removing Categories",
+      "page": 6,
+      "text": "Removing the constraints from the LENGTH and the KEYWORDS categories harms IFEval performance\nthe most, while removing constraints from the CHANGE CASES and DETECTABLE FORMAT categories\nbarely affect performance with the model achieving an IFEval accuracy of 89.65 (see Fig. 6)."
+    },
+    {
+      "bid": "b094",
+      "kind": "text",
+      "section": "4.2 Seen vs. Unseen Constraints",
+      "page": 5,
+      "text": "Training on the 25 constraint templates from IFEval directly translates to good performance on IFEval.\nWe perform multiple GRPO training runs where we take the 29 ‘unseen’ constraint templates from\nIFTRAIN, which do not overlap with any of the test constraints, and add n ‘seen’ constraint templates\n(from IFEval), with n ∈{5, 10, 15, 20, 25}."
+    },
+    {
+      "bid": "b018",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 2,
+      "text": "2. 29 new training constraints and verification functions, IFTRAIN, to enable simple data creation\nthat improves instruction following performance."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T18:56:32.059341+00:00",
+  "instance_id": "claim_030_format",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b425\", \"kind\": \"text\", \"section\": \"16. Declaration of LLM usage\", \"page\": 22, \"text\": \"16. Declaration of LLM usage\"}, {\"bid\": \"b519\", \"kind\": \"text\", \"section\": \"B.6 Extended performance comparison on opening articulated objects\", \"page\": 29, \"text\": \"• Semantics: 16 re-phrased language instructions,\"}, {\"bid\": \"b457\", \"kind\": \"text\", \"section\": \"A.2 Details of motion planner and SFT dataset\", \"page\": 24, \"text\": \"However, data collected by the motion planner contains a fraction of idling actions. When trained with SFT on such data, the fine-tuned OpenVLA model often gets stuck during task execution. To\"}, {\"bid\": \"b098\", \"kind\": \"text\", \"section\": \"5.2 Effect of data scale on SFT performance\", \"page\": 7, \"text\": \"5.2 Effect of data scale on SFT performance\"}, {\"bid\": \"b099\", \"kind\": \"text\", \"section\": \"5.2 Effect of data scale on SFT performance\", \"page\": 7, \"text\": \"Following Lin et al. [2025], we study how supervised fine-tuning (SFT) scales with demonstration count. We train OpenVLA to convergence on datasets ranging from a few hundred to 64k expert trajectories (∼1.26M transitions) and report average scores over three random seeds in-distribution and on unseen objects/tables (Fig. 6a and 6b). We observe that performance plateaus at roughly 16k trajectories in both settings, so we adopt the 16k-trajectory SFT checkpoint as the baseline for comparing RL fine-tuning methods.\"}, {\"bid\": \"b087\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 6, \"text\": \"VLA warm-up. We run all experiments with the official OpenVLA checkpoint [Kim et al., 2024] pretrained on the OXE dataset [Collaboration et al., 2023]. Due to the poor performance of this check- point on our benchmark, we warm it up with 140 demonstration trajectories gathered by Octo-Small [Team et al., 2024] and a motion planner (see Sec. A.2). As shown in Fig. 5a, the warm-up model reaches convergence with roughly 50 % fewer environment steps, while both initialisations attain comparable asymptotic returns given sufficient interaction. Unless stated otherwise, all subsequent experiments use the warmed-up OpenVLA model for initialization.\"}, {\"bid\": \"b463\", \"kind\": \"text\", \"section\": \"A.4 Details of tasks for generalization evaluation\", \"page\": 25, \"text\": \"• Training: At the start of each episode, one object from the 16 training objects and one of the 16 training table appearances is selected. The object and the receptacle (yellow plate) are placed on the table, with their positions randomized within a rectangular area on the table.\"}, {\"bid\": \"b080\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 6, \"text\": \"Ac\\u0001on Tokens ... 1.0 Value Head 0.75 Last Transformer Block Success Rate 0.5 OpenVLA h-0 h-n 0.25 h-all ... Sep. AC 0 0 250k 500k 750k 1M Image Tokens Language Tokens Env. Steps (a) Model architecture of actor-critic OpenVLA (b) Performance comparison\"}], \"paper_id\": \"P05\", \"claim\": \"При увеличении объёма демонстрационных данных для SFT модели OpenVLA качество выходит на плато примерно при 16 тысячах траекторий как на обучающем распределении, так и при проверке на ранее не встречавшихся объектах и столах.\", \"preliminary_prediction\": {\"instance_id\": \"claim_030_format\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b099\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint).\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_030_format\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b425\\\", \\\"b519\\\", \\\"b457\\\", \\\"b098\\\", \\\"b099\\\", \\\"b087\\\", \\\"b463\\\", \\\"b080\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_030_format",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b099"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint)."
+  },
+  "candidate_bids": [
+    "b425",
+    "b519",
+    "b457",
+    "b098",
+    "b099",
+    "b087",
+    "b463",
+    "b080"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that OpenVLA SFT performance plateaus at ~16k trajectories on both training distribution and unseen objects/tables. Block b099 explicitly states: 'We observe that performance plateaus at roughly 16k trajectories in both settings' (training distribution and unseen objects/tables). The block specifies the exact metric (average scores over three random seeds) and the dataset scale (from hundreds to 64k trajectories). The claim matches the block's description of the plateau at 16k trajectories for both in-distribution and unseen objects/tables. The preliminary prediction correctly identifies b099 as the supporting evidence and accurately describes the plateau at 16k trajectories for both settings.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_030_format\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b099\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint).\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-LG6QEODBFH5KN3GKIBLA6LP6IX",
+      "object": "chat.completion",
+      "created": 1796929008,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that OpenVLA SFT performance plateaus at ~16k trajectories on both training distribution and unseen objects/tables. Block b099 explicitly states: 'We observe that performance plateaus at roughly 16k trajectories in both settings' (training distribution and unseen objects/tables). The block specifies the exact metric (average scores over three random seeds) and the dataset scale (from hundreds to 64k trajectories). The claim matches the block's description of the plateau at 16k trajectories for both in-distribution and unseen objects/tables. The preliminary prediction correctly identifies b099 as the supporting evidence and accurately describes the plateau at 16k trajectories for both settings.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_030_format\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b099\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint).\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1629,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 310,
+        "total_tokens": 1939
+      }
+    },
+    "elapsed_seconds": 16.34399999999914,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1629,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 310,
+      "total_tokens": 1939
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that OpenVLA SFT performance plateaus at ~16k trajectories on both training distribution and unseen objects/tables. Block b099 explicitly states: 'We observe that performance plateaus at roughly 16k trajectories in both settings' (training distribution and unseen objects/tables). The block specifies the exact metric (average scores over three random seeds) and the dataset scale (from hundreds to 64k trajectories). The claim matches the block's description of the plateau at 16k trajectories for both in-distribution and unseen objects/tables. The preliminary prediction correctly identifies b099 as the supporting evidence and accurately describes the plateau at 16k trajectories for both settings.",
+    "prediction": {
+      "instance_id": "claim_030_format",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b099"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint)."
+    }
+  },
+  "changes": {}
+}

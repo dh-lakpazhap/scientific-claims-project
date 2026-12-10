@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_003",
+  "paper_id": "P02",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b081",
+        "b083",
+        "b086",
+        "b076",
+        "b077",
+        "b017",
+        "b080",
+        "b008"
+      ],
+      "preliminary": {
+        "instance_id": "claim_003",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b081"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В тексте b081 указано, что в задаче visual grounding для маленьких bounding boxes в домене handmake GPT достигает 35.3% точности, а Gemini-1.5 — 33.3%."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that in the Handmake domain, GPT-4o achieves 35.3% accuracy on small bounding boxes in zero-shot visual grounding. Block b081 explicitly states: 'in the visual grounding task, GPT and Gemini achieve recognition accuracies of 35.3% and 33.3%, respectively, on small-sized bounding boxes within the handmake domain'. The claim matches the numbers (35.3% for GPT-4o, 33.3% for Gemini-1.5-Flash) and the context (Handmake domain, small bounding boxes, zero-shot visual grounding). The block b081 is the only block needed to verify this specific claim, and it directly supports the claim without ambiguity.",
+        "prediction": {
+          "instance_id": "claim_003",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b081"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В тексте b081 указано, что в задаче visual grounding для маленьких bounding boxes в домене handmake GPT достигает 35.3% точности, а Gemini-1.5 — 33.3%."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_003",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b081"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В тексте b081 указано, что в задаче visual grounding для маленьких bounding boxes в домене handmake GPT достигает 35.3% точности, а Gemini-1.5 — 33.3%."
+  }
+}

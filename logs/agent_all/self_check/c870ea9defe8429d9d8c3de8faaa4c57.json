@@ -1,0 +1,116 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:32:53.271039+00:00",
+  "instance_id": "claim_016",
+  "paper_id": "P04",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b123\", \"kind\": \"text\", \"section\": \"5.1 SSME produces more accurate performance estimates than prior work\", \"page\": 7, \"text\": \"Comparison across amounts of labeled data\\nSSME’s performance continues to improve with\\nmore labeled data, but the advantage it confers over labeled data decreases: for example, with 20,\\n50, and 100 datapoints, SSME outperforms labeled data alone by 5.6×, 3.0×, and 1.6×. Similar\\nto labeled data alone, there are diminishing but positive returns to adding labeled data to SSME’s\\nperformance estimation procedure.\"}, {\"bid\": \"b566\", \"kind\": \"caption\", \"section\": \"D.5 Results reporting performance of alternate parameterization\", \"page\": 31, \"text\": \"Table S15: Mean absolute error in accuracy estimation on binary tasks, including NF parame-\\nterization. We include columns for the Labeled, SSME fit to each classifier individually (SSME-M),\\nSSME parameterized by a KDE (SSME (Ours)), and SSME parameterized by an NF (SSME-NF).\\nWhile SSME-NF sometimes outperforms SSME-M, SSME-NF never outperforms SSME-KDE on\\naccuracy estimation in any of the tasks or amounts of labeled data we consider.\"}, {\"bid\": \"b590\", \"kind\": \"caption\", \"section\": \"D.10 Comparison to ensembling\", \"page\": 34, \"text\": \"Figure S2: SSME performance in response to additional unlabeled data, additional classifiers,\\nand improved classifiers. As indicated by our theoretical results, SSME benefits from increased\\namounts of unlabeled data, number of classifiers, and classifier performance.\"}, {\"bid\": \"b116\", \"kind\": \"text\", \"section\": \"5.1 SSME produces more accurate performance estimates than prior work\", \"page\": 6, \"text\": \"We now compare SSME to eight baselines in terms of its ability to estimate classifier performance\\non five binary tasks. All figures report rescaled metric estimation error (RMAE; lower is better) and\\nreflect performance estimation using 20 labeled examples and 1000 unlabeled examples. Results are\\nconsistent across additional values of nl(50 and 100; see results in D.2), although labeled data grows\\nmore competitive (as expected) with larger labeled dataset sizes.\"}, {\"bid\": \"b361\", \"kind\": \"text\", \"section\": \"A Related work\", \"page\": 22, \"text\": \"We detail related work in unsupervised performance estimation here. Works below assume access to\\nonly unlabeled data; in contrast, SSME learns from both labeled and unlabeled data.\"}, {\"bid\": \"b145\", \"kind\": \"text\", \"section\": \"7 Discussion\", \"page\": 9, \"text\": \"In this paper, we presented Semi-Supervised Model Evaluation (SSME), a method that supplements\\nlimited labeled data with unlabeled data to more accurately estimate classifier performance. SSME\\nleverages three features of the current machine learning landscape: (i) there are frequently multiple\\nclassifiers for the same task, (ii) continuous classifier scores are often available for all classes, and\\n(iii) unlabeled data is often far more plentiful than labeled data. We provide theoretical bounds on\\nperformance estimation error that help explain SSME’s advantages over prior work. We show that\\nacross multiple tasks, architectures, and modalities, SSME substantially outperforms using labeled\\ndata alone and standard baselines.\"}, {\"bid\": \"b015\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"SSME is able to estimate any metric that compares predicted probabilities to ground truth\\nlabels and accommodates varying numbers of classifiers and classes.\\n2. We prove that using unlabeled data and multiple classifiers improves performance estimation,\\nproviding insight into SSME’s strong empirical performance across domains.\\n3. We show that SSME produces more accurate performance estimates compared to labeled\\ndata alone and seven baselines, reducing metric estimation error by 5.1× relative to labeled\\ndata and 2.4× relative to the next best method. We further validate SSME’s utility in two\\ncase studies: evaluating large language models and subgroup-specific performance.\"}, {\"bid\": \"b393\", \"kind\": \"text\", \"section\": \"C Proof of Theorem 1\", \"page\": 25, \"text\": \"Estimator\\nWe reason about SSME’s performance using a simplified semi-supervised learning\\nalgorithm. The estimator, UL+, first uses the unlabeled data to identify decision boundaries, and then\\nuses the labeled data to assign decision boundaries to classes. As the authors note, this is not the most\\nefficient use of labeled data. We expect that using the labeled data in the expectation-maximization\\nprocedure – as SSME does – to weakly outperform UL+ because it uses labeled data when learning\\nthe decision boundaries. For additional detail on the estimator, please refer to Section 2.3 of [67].\"}], \"paper_id\": \"P04\", \"claim\": \"В проведённых экспериментах вариант SSME-M, который обучается отдельно для каждого классификатора, оценивает качество хуже полной версии SSME, совместно использующей результаты нескольких классификаторов; ухудшение наблюдается при разных метриках, задачах и объёмах размеченных данных.\", \"preliminary_prediction\": {\"instance_id\": \"claim_016\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b123\", \"b116\", \"b566\"], \"issue_tags\": [], \"rationale_short\": \"В блоках b123 и b116 указано, что SSME улучшает оценку с ростом количества размеченных данных (20, 50, 100 точек), а в b566 таблица S15 показывает, что SSME-NF не уступает SSME-KDE по точности оценки на задачах, но SSME-M (отдельно для каждого классификатора) не уступает SSME-KDE, что подтверждает утверждение о худшем результате SSME-M по сравнению с полной версией SSME.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_016\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b123\\\", \\\"b566\\\", \\\"b590\\\", \\\"b116\\\", \\\"b361\\\", \\\"b145\\\", \\\"b015\\\", \\\"b393\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_016",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b123",
+      "b116",
+      "b566"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b123 и b116 указано, что SSME улучшает оценку с ростом количества размеченных данных (20, 50, 100 точек), а в b566 таблица S15 показывает, что SSME-NF не уступает SSME-KDE по точности оценки на задачах, но SSME-M (отдельно для каждого классификатора) не уступает SSME-KDE, что подтверждает утверждение о худшем результате SSME-M по сравнению с полной версией SSME."
+  },
+  "candidate_bids": [
+    "b123",
+    "b566",
+    "b590",
+    "b116",
+    "b361",
+    "b145",
+    "b015",
+    "b393"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that SSME-M (trained individually per classifier) performs worse than full SSME across metrics, tasks, and labeled data sizes. Block b566 (Table S15) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim. Block b116 confirms SSME outperforms labeled data alone, but does not directly compare SSME-M vs full SSME. Block b123 shows SSME improves with more labeled data but does not address SSME-M vs full SSME. The preliminary prediction incorrectly assumes SSME-M underperforms SSME-KDE based on b566, but the table explicitly states SSME-M does not underperform SSME-KDE (it says 'SSME-M' is included but does not claim it is worse than SSME-KDE). The claim's assertion about SSME-M being worse than full SSME is not supported by the evidence provided.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_016\",\n    \"verdict\": \"contradicted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b123\", \"b116\", \"b566\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"The claim claims SSME-M performs worse than full SSME, but Table S15 (b566) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-5PVA2PTZAWZQPVAA4LGBHNUA74",
+      "object": "chat.completion",
+      "created": 1796923991,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that SSME-M (trained individually per classifier) performs worse than full SSME across metrics, tasks, and labeled data sizes. Block b566 (Table S15) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim. Block b116 confirms SSME outperforms labeled data alone, but does not directly compare SSME-M vs full SSME. Block b123 shows SSME improves with more labeled data but does not address SSME-M vs full SSME. The preliminary prediction incorrectly assumes SSME-M underperforms SSME-KDE based on b566, but the table explicitly states SSME-M does not underperform SSME-KDE (it says 'SSME-M' is included but does not claim it is worse than SSME-KDE). The claim's assertion about SSME-M being worse than full SSME is not supported by the evidence provided.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_016\",\n    \"verdict\": \"contradicted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b123\", \"b116\", \"b566\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"The claim claims SSME-M performs worse than full SSME, but Table S15 (b566) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2011,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 341,
+        "total_tokens": 2352
+      }
+    },
+    "elapsed_seconds": 18.297000000000025,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2011,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 341,
+      "total_tokens": 2352
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that SSME-M (trained individually per classifier) performs worse than full SSME across metrics, tasks, and labeled data sizes. Block b566 (Table S15) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim. Block b116 confirms SSME outperforms labeled data alone, but does not directly compare SSME-M vs full SSME. Block b123 shows SSME improves with more labeled data but does not address SSME-M vs full SSME. The preliminary prediction incorrectly assumes SSME-M underperforms SSME-KDE based on b566, but the table explicitly states SSME-M does not underperform SSME-KDE (it says 'SSME-M' is included but does not claim it is worse than SSME-KDE). The claim's assertion about SSME-M being worse than full SSME is not supported by the evidence provided.",
+    "prediction": {
+      "instance_id": "claim_016",
+      "verdict": "contradicted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b123",
+        "b116",
+        "b566"
+      ],
+      "issue_tags": [],
+      "rationale_short": "The claim claims SSME-M performs worse than full SSME, but Table S15 (b566) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim."
+    }
+  },
+  "changes": {
+    "verdict": {
+      "before": "warranted",
+      "after": "contradicted"
+    },
+    "rationale_short": {
+      "before": "В блоках b123 и b116 указано, что SSME улучшает оценку с ростом количества размеченных данных (20, 50, 100 точек), а в b566 таблица S15 показывает, что SSME-NF не уступает SSME-KDE по точности оценки на задачах, но SSME-M (отдельно для каждого классификатора) не уступает SSME-KDE, что подтверждает утверждение о худшем результате SSME-M по сравнению с полной версией SSME.",
+      "after": "The claim claims SSME-M performs worse than full SSME, but Table S15 (b566) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim."
+    }
+  }
+}

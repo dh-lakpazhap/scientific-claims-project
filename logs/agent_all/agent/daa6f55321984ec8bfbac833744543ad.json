@@ -1,0 +1,56 @@
+{
+  "instance_id": "claim_009",
+  "paper_id": "P01",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b142",
+        "b133",
+        "b313",
+        "b100",
+        "b135",
+        "b101",
+        "b299",
+        "b337"
+      ],
+      "preliminary": {
+        "instance_id": "claim_009",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b133",
+          "b142"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that adding model profiles significantly improves PTF predictions while dataset profiles provide only minor additional effects. Blocks b133 and b142 confirm that model profiles lead to significant performance gains (as per 'Custom model profiles lead to significant performance gains') and dataset profiles contribute marginally (as per 'dataset profiles contribute only marginally'). Block b135 describes the generalization setup but does not contradict the claim. Block b313 discusses generalization to new models/datasets but is not directly relevant to the claim about PTF performance gains from profiles. The claim aligns with the experimental results described in the provided blocks without contradictions or gaps.",
+        "prediction": {
+          "instance_id": "claim_009",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b133",
+            "b142"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_009",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b133",
+      "b142"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF."
+  }
+}

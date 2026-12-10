@@ -1,0 +1,56 @@
+{
+  "instance_id": "claim_004",
+  "paper_id": "P02",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b087",
+        "b003",
+        "b086",
+        "b017",
+        "b029",
+        "b080",
+        "b008",
+        "b023"
+      ],
+      "preliminary": {
+        "instance_id": "claim_004",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b086",
+          "b008"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоках b086 и b008 указано, что при введении сдвигов распределения в ICL (контекст) в экспериментах COUNTS качество мультимодальных моделей снижается до 28.0% (Gemini-1.5) и 56.7% (GPT-4o) по сравнению с zero-shot (57.0% для Gemini-1.5 в b086). Утверждение соответствует описанию сдвига распределения и снижения качества ниже zero-shot уровня."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that distribution shifts between context and test data in COUNTS experiments can reduce multimodal model quality below zero-shot levels. Blocks b086 and b008 explicitly state that introducing distribution shifts (covariate shifts) into ICL leads to a significant drop in performance: Gemini-1.5 drops from 57.0% (zero-shot) to 28.0%, and GPT-4o drops from 56.7% to 56.7% - 12.1% (but the claim specifies 'below zero-shot', which is not directly stated for GPT-4o). Block b087 confirms that ICL distribution shifts impact model performance below zero-shot levels. The claim's focus on 'when examples in context are not used' is not directly addressed in the blocks, but the context of the claim aligns with the described ICL distribution shifts. The preliminary prediction correctly identifies the relevant blocks and the evidence for the claim.",
+        "prediction": {
+          "instance_id": "claim_004",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b086",
+            "b008"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоках b086 и b008 указано, что при введении сдвигов распределения в ICL качество мультимодальных моделей снижается до 28.0% (Gemini-1.5) и 56.7% (GPT-4o) по сравнению с zero-shot (57.0% для Gemini-1.5 в b086). Утверждение соответствует описанию сдвига распределения и снижения качества ниже zero-shot уровня."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_004",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b086",
+      "b008"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b086 и b008 указано, что при введении сдвигов распределения в ICL качество мультимодальных моделей снижается до 28.0% (Gemini-1.5) и 56.7% (GPT-4o) по сравнению с zero-shot (57.0% для Gemini-1.5 в b086). Утверждение соответствует описанию сдвига распределения и снижения качества ниже zero-shot уровня."
+  }
+}

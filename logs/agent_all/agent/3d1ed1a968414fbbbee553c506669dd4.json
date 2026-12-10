@@ -1,0 +1,59 @@
+{
+  "instance_id": "claim_002",
+  "paper_id": "P01",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b124",
+        "b127",
+        "b307",
+        "b145",
+        "b142",
+        "b340",
+        "b126",
+        "b061"
+      ],
+      "preliminary": {
+        "instance_id": "claim_002",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b127",
+          "b307",
+          "b340"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that uncertainty-based selection of model-dataset pairs improves prediction accuracy over random selection when the volume of additional data is less than 30% of the original matrix. Block b127 confirms the method outperforms random baseline for fixed budgets, especially below 30% extra data. Block b307 explains that keeping top 50% or 30% confident predictions improves accuracy. Table b340 shows BCPMF (Unc 30%) has higher Spearman (0.97) and Kendall (0.91) than other methods, supporting the claim. The preliminary rationale correctly identifies these blocks and their relevance. All evidence aligns with the claim without contradictions or missing information.",
+        "prediction": {
+          "instance_id": "claim_002",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b127",
+            "b307",
+            "b340"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_002",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b127",
+      "b307",
+      "b340"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b127 указано, что метод с неопределённостью улучшает результаты по сравнению с случайным выбором при фиксированном бюджете, особенно при объёме дополнительных данных менее 30%. Блок b307 подтверждает, что использование 50% или 30% наиболее уверенных предсказаний улучшает точность. Таблица b340 показывает, что BCPMF (Unc 30%) имеет лучшие показатели (0.97 Spearman, 0.91 Kendall) по сравнению с другими методами, подтверждая преимущество при малом объёме данных."
+  }
+}

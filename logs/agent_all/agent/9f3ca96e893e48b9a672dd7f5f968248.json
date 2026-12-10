@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_029",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b023",
+        "b488",
+        "b457",
+        "b069",
+        "b050",
+        "b484",
+        "b088",
+        "b101"
+      ],
+      "preliminary": {
+        "instance_id": "claim_029",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b088"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that increasing PPO epochs from 1 to 2 or 5 does not improve reward or interaction efficiency but increases training time linearly. Block b088 states that increasing PPO epoch beyond 1 yields no gains in return or sample efficiency but lengthens wall-clock time almost linearly. This matches the claim's description of no improvement in reward/efficiency and linear time increase. The claim specifies 'from one to two or five', while b088 mentions 'beyond one' (i.e., ≥2), so the range is consistent. The claim uses 'вознаграждение' (reward) and 'эффективность использования взаимодействий' (interaction efficiency), which align with 'return' and 'sample efficiency' in b088. The claim's 'практическое время обучения' (training time) matches 'wall-clock time' in b088. The preliminary prediction correctly identifies b088 as evidence and the rationale is accurate.",
+        "prediction": {
+          "instance_id": "claim_029",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b088"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_029",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b088"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b088 указано, что увеличение PPO эпох свыше 1 не улучшает вознаграждение и эффективность взаимодействий, но увеличивает время обучения линейно."
+  }
+}

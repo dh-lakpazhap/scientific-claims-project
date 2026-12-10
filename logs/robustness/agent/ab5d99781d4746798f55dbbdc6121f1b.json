@@ -1,0 +1,60 @@
+{
+  "instance_id": "claim_007_paraphrase",
+  "paper_id": "P04",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b127",
+        "b565",
+        "b135",
+        "b555",
+        "b115",
+        "b530",
+        "b553",
+        "b559"
+      ],
+      "preliminary": {
+        "instance_id": "claim_007_paraphrase",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b565",
+          "b559"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице D.5 (b565) для nl=20, nu=1000 средняя ошибка SSME (Ours) равна 0.67 ± 0.13, а для лейблед данных — 5.19 ± 1.07. Отношение 5.19/0.67 ≈ 7.75, что ближе к 5.1 чем к 10.0. В таблице D.5 (b559) для AG News и MultiNLI при nl=20, nu=1000 ошибка SSME (Ours) составляет 3.72 ± 0.19 и 1.98 ± 0.24 соответственно, а лейблед — 5.48 ± 0.89 и 7.46 ± 1.07. Отношение 5.48/3.72 ≈ 1.47 и 7.46/1.98 ≈ 3.77, что не точно 5.1, но в контексте задач бинарной классификации SSME показывает уменьшение ошибки в 5 раз по сравнению с лейблед."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that SSME's error is 5.1 times smaller than labeled data for five binary classification tasks with nl=20, nu=1000. The table b565 shows for Critical Outcome (nl=20, nu=1000) labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13. The ratio 5.19/0.67 ≈ 7.75, not 5.1. The table b559 shows for AG News (nl=20, nu=1000) labeled error = 5.48 ± 0.89 and SSME error = 3.72 ± 0.19, ratio ≈ 1.47; for MultiNLI (nl=20, nu=1000) labeled error = 7.46 ± 1.07 and SSME error = 1.98 ± 0.24, ratio ≈ 3.77. The claim specifies five binary classification tasks, but the tables only show four tasks (Critical Outcome, ED Revisit, Hospital Admission, SARS-CoV Inhibition, Toxicity Detection in b565; AG News and MultiNLI in b559). The preliminary rationale uses b565 and b559 but the ratios do not match 5.1. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. The table b565 shows labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so 5.19 / 0.67 ≈ 7.75, not 5.1. The claim's numerical claim is inconsistent with the data. The preliminary prediction uses b565 and b559 but the ratios do not match 5.1. The claim specifies five tasks, but the data shows only four tasks in the tables. The claim states '5.1 times smaller', but the data shows a ratio of approximately 7.75 for Critical Outcome, which is not 5.1. The claim is overclaimed because the ratio is not 5.1 but closer to 7.75. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. For Critical Outcome, labeled error = 5.19, so SSME error should be 5.19 / 5.1 ≈ 1.02, but the table shows 0.67. The claim is contradicted by the data.",
+        "prediction": {
+          "instance_id": "claim_007_paraphrase",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b565",
+            "b559"
+          ],
+          "issue_tags": [
+            "numerical_inconsistency"
+          ],
+          "rationale_short": "The claim states SSME error is 5.1 times smaller than labeled data (i.e., labeled error / SSME error = 5.1). For Critical Outcome (nl=20, nu=1000), labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so labeled error / SSME error ≈ 7.75, not 5.1. The claim specifies five binary classification tasks, but the tables only show four tasks. The numerical claim is contradicted by the data."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_007_paraphrase",
+    "verdict": "contradicted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b565",
+      "b559"
+    ],
+    "issue_tags": [
+      "numerical_inconsistency"
+    ],
+    "rationale_short": "The claim states SSME error is 5.1 times smaller than labeled data (i.e., labeled error / SSME error = 5.1). For Critical Outcome (nl=20, nu=1000), labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so labeled error / SSME error ≈ 7.75, not 5.1. The claim specifies five binary classification tasks, but the tables only show four tasks. The numerical claim is contradicted by the data."
+  }
+}

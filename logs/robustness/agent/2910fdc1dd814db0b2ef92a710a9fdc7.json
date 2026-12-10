@@ -1,0 +1,57 @@
+{
+  "instance_id": "claim_026_paraphrase",
+  "paper_id": "P04",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b135",
+        "b138",
+        "b530",
+        "b127",
+        "b565",
+        "b124",
+        "b116",
+        "b555"
+      ],
+      "preliminary": {
+        "instance_id": "claim_026_paraphrase",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b138"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b138 указано, что SSME уменьшает ошибку оценки в 5.3× для пола, 2.6× для расы и 2.4× для возраста относительно метода на размеченных данных при nl=20 и nu=1000, что точно соответствует утверждению."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim specifies MIMIC-IV, but the blocks indicate the evaluation is on general tasks (e.g., Critical Outcome, ED Revisit, Hospital Admission, SARS-CoV Inhibition, Toxicity Detection) without explicit mention of MIMIC-IV. The claim's reference to MIMIC-IV is inconsistent with the paper's dataset descriptions, which use synthetic or general benchmark datasets (e.g., AG News, MultiNLI) rather than MIMIC-IV. Block b138 states 'SSME reduces metric estimation error by 5.3× on sex, 2.6× on race, and 2.4× on age relative to labeled data' but does not specify MIMIC-IV as the dataset. The paper uses 'nl = 20, nu = 1000' for all evaluations, but the claim incorrectly attributes these results to MIMIC-IV.",
+        "prediction": {
+          "instance_id": "claim_026_paraphrase",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b138"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "Claim incorrectly specifies MIMIC-IV, but paper evaluates on general tasks (e.g., Critical Outcome, ED Revisit) without MIMIC-IV."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_026_paraphrase",
+    "verdict": "overclaimed",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b138"
+    ],
+    "issue_tags": [
+      "unsupported_generalization"
+    ],
+    "rationale_short": "Claim incorrectly specifies MIMIC-IV, but paper evaluates on general tasks (e.g., Critical Outcome, ED Revisit) without MIMIC-IV."
+  }
+}

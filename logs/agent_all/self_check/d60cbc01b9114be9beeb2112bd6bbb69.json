@@ -1,0 +1,109 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:25:35.374353+00:00",
+  "instance_id": "claim_005",
+  "paper_id": "P03",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b019\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"3. New methods of RLVR training for precise instruction following (IF-RLVR) by interleaving\\nmultiple constraints per prompt or mixing verifiable and preference rewards. With our new\\ntraining techniques we improve the IFeval scores of a TÜLU-3-8B model from 82.4 to 92.2, and\\nthe IFBENCH scores from 28.9 to 45.9. Similarly, IF-RLVR increases a Qwen-2.5-7B base model\\nto scores of 87.8 (IFEval) and 54.7 (IFBENCH), and we also show that our approach is effective\\nfor models from the OLMo family.\"}, {\"bid\": \"b107\", \"kind\": \"table\", \"section\": \"4.5 Teaching the basic units of precise IF\", \"page\": 7, \"text\": \"                                          IFEval        IFBench          Alpaca         GSM8K            MMLU            BBH\\nTÜLU-sft                                  72.8          20.7             12.4           76.2             65.9            69.7\\nTÜLU-DPO                                  81.1          25.5             33.5           84.3             68.7            68.7\\nTÜLU                                      82.4          28.9             34.5           87.6             68.2            69.0\\nIF-RLVR TÜLU-DPO 8b                       92.2          44.6             21.3           83.2             66.4            68.9\\nIF-RLVR qwen2.5 7b                        87.8          53.7             1.1            15.3             59.4            26.0\"}, {\"bid\": \"b027\", \"kind\": \"text\", \"section\": \"2 IFBENCH & IFTRAIN: Measuring and Training Precise IF\", \"page\": 3, \"text\": \"92.2\"}, {\"bid\": \"b124\", \"kind\": \"table\", \"section\": \"4.7 RLVR for IF from Base\", \"page\": 8, \"text\": \"                                              from base                                       instruct\\n                                              llama3.1         qwen2.5          olmo2         tulu3-dpo          qwen2.5          olmo2\\n                             IFEval           na               na               na            81.1               74.7             61.7\\nbefore IF-RLVR\\n                             IFBench          na               na               na            25.2               31.3             16.7\\n                             IFEval           88.2             87.8             70.4          92.2               89.1             74.5\\nafter IF-RLVR\\n                             IFBench          54.1             53.7             46.6          44.6               45.9             44.6\"}, {\"bid\": \"b105\", \"kind\": \"table\", \"section\": \"4.5 Teaching the basic units of precise IF\", \"page\": 7, \"text\": \"                      IFEval         IFB.       case       detect.       keywo.          length        count        format          words        sent.\\ntulu3DPO              81.1          25.5        82.9       94.2          79.3           68.6           45.3         35.2           7.0           13.3\\nIF-RLVR\\n                      92.2          44.6        92.0       99.2          95.4           89.3           53.1         64.3           48.1          36.7\\n(tulu3DPO)\\nIF-RLVR\\n                      87.8          53.7        93.3       94.4          93.2           90.9           67.7         68.1           67.0          71.1\\n(qwen2.5)\"}, {\"bid\": \"b122\", \"kind\": \"text\", \"section\": \"4.7 RLVR for IF from Base\", \"page\": 8, \"text\": \"In Table 6, we find that IF-RLVR training a base model leads to nearly the same IFEval performance\\nas when using an instruct policy. IF-RLVR training from base, with a reasoning chat template, results\"}, {\"bid\": \"b065\", \"kind\": \"caption\", \"section\": \"2 IFBENCH & IFTRAIN: Measuring and Training Precise IF\", \"page\": 3, \"text\": \"Figure 1: Model performance on IFEval and IFBENCH (single-turn). Left Models: out-of-the-box\\nperformance. Right Models: after IF-RLVR training. IFBENCH has either 1 or 2 constraints per\\ninstruction.\"}, {\"bid\": \"b123\", \"kind\": \"caption\", \"section\": \"4.7 RLVR for IF from Base\", \"page\": 8, \"text\": \"Table 6: Comparing model performance on IFEval and IFBENCH, before and after IF-RLVR training,\\nfor base and instruct models. (Base models before RLVR training cannot be evaluated as they don’t\\nhave a chat template.)\"}], \"paper_id\": \"P03\", \"claim\": \"Применение предложенного авторами подхода IF-RLVR повышает результат модели TÜLU-3-8B на бенчмарке IFEval с 82,4 до 92,2.\", \"preliminary_prediction\": {\"instance_id\": \"claim_005\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b019\", \"b107\", \"b124\", \"b105\"], \"issue_tags\": [], \"rationale_short\": \"В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_005\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b019\\\", \\\"b107\\\", \\\"b027\\\", \\\"b124\\\", \\\"b105\\\", \\\"b122\\\", \\\"b065\\\", \\\"b123\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_005",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b019",
+      "b107",
+      "b124",
+      "b105"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением."
+  },
+  "candidate_bids": [
+    "b019",
+    "b107",
+    "b027",
+    "b124",
+    "b105",
+    "b122",
+    "b065",
+    "b123"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that IF-RLVR improves TÜLU-3-8B's IFEval score from 82.4 to 92.2. Block b019 explicitly states: 'improve the IFeval scores of a TÜLU-3-8B model from 82.4 to 92.2'. Block b107 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. Block b105 (Table) shows 'IF-RLVR' for TÜLU3DPO with IFEval 92.2. Block b124 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. All blocks consistently report the same numerical improvement for TÜLU-3-8B (or TÜLU-DPO 8b, which is the 8B variant of TÜLU) on IFEval from 82.4 to 92.2. The preliminary prediction correctly identifies the evidence blocks and the verdict.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_005\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b019\", \"b107\", \"b124\", \"b105\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-DGVZFXEGAR2MN6IZ7JJW3NBPYJ",
+      "object": "chat.completion",
+      "created": 1796923559,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that IF-RLVR improves TÜLU-3-8B's IFEval score from 82.4 to 92.2. Block b019 explicitly states: 'improve the IFeval scores of a TÜLU-3-8B model from 82.4 to 92.2'. Block b107 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. Block b105 (Table) shows 'IF-RLVR' for TÜLU3DPO with IFEval 92.2. Block b124 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. All blocks consistently report the same numerical improvement for TÜLU-3-8B (or TÜLU-DPO 8b, which is the 8B variant of TÜLU) on IFEval from 82.4 to 92.2. The preliminary prediction correctly identifies the evidence blocks and the verdict.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_005\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b019\", \"b107\", \"b124\", \"b105\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2080,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 411,
+        "total_tokens": 2491
+      }
+    },
+    "elapsed_seconds": 23.672000000000025,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2080,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 411,
+      "total_tokens": 2491
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that IF-RLVR improves TÜLU-3-8B's IFEval score from 82.4 to 92.2. Block b019 explicitly states: 'improve the IFeval scores of a TÜLU-3-8B model from 82.4 to 92.2'. Block b107 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. Block b105 (Table) shows 'IF-RLVR' for TÜLU3DPO with IFEval 92.2. Block b124 (Table) shows 'IF-RLVR TÜLU-DPO 8b' with IFEval 92.2. All blocks consistently report the same numerical improvement for TÜLU-3-8B (or TÜLU-DPO 8b, which is the 8B variant of TÜLU) on IFEval from 82.4 to 92.2. The preliminary prediction correctly identifies the evidence blocks and the verdict.",
+    "prediction": {
+      "instance_id": "claim_005",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b019",
+        "b107",
+        "b124",
+        "b105"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоках b019, b107, b124 и b105 указано, что IF-RLVR повышает IFEval TÜLU-3-8B с 82.4 до 92.2. Данные согласуются с утверждением."
+    }
+  },
+  "changes": {}
+}

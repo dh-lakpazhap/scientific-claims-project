@@ -1,0 +1,105 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:38:31.702203+00:00",
+  "instance_id": "claim_024",
+  "paper_id": "P03",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b107\", \"kind\": \"table\", \"section\": \"4.5 Teaching the basic units of precise IF\", \"page\": 7, \"text\": \"                                          IFEval        IFBench          Alpaca         GSM8K            MMLU            BBH\\nTÜLU-sft                                  72.8          20.7             12.4           76.2             65.9            69.7\\nTÜLU-DPO                                  81.1          25.5             33.5           84.3             68.7            68.7\\nTÜLU                                      82.4          28.9             34.5           87.6             68.2            69.0\\nIF-RLVR TÜLU-DPO 8b                       92.2          44.6             21.3           83.2             66.4            68.9\\nIF-RLVR qwen2.5 7b                        87.8          53.7             1.1            15.3             59.4            26.0\"}, {\"bid\": \"b065\", \"kind\": \"caption\", \"section\": \"2 IFBENCH & IFTRAIN: Measuring and Training Precise IF\", \"page\": 3, \"text\": \"Figure 1: Model performance on IFEval and IFBENCH (single-turn). Left Models: out-of-the-box\\nperformance. Right Models: after IF-RLVR training. IFBENCH has either 1 or 2 constraints per\\ninstruction.\"}, {\"bid\": \"b104\", \"kind\": \"caption\", \"section\": \"4.5 Teaching the basic units of precise IF\", \"page\": 7, \"text\": \"Table 2: IFEval (blue) and IFBENCH (yellow) performance breakdown for constraint types, for the\\nfinal IF-RLVR models and one of the base models (TÜLU-DPO), as comparison.\"}, {\"bid\": \"b086\", \"kind\": \"caption\", \"section\": \"3.1 IF-RLVR Results\", \"page\": 5, \"text\": \"Figure 2: Training on 1 - 6 constraints per instruc-\\ntion. (TÜLU-DPO policy)\"}, {\"bid\": \"b018\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"2. 29 new training constraints and verification functions, IFTRAIN, to enable simple data creation\\nthat improves instruction following performance.\"}, {\"bid\": \"b110\", \"kind\": \"text\", \"section\": \"4.5 Teaching the basic units of precise IF\", \"page\": 7, \"text\": \"Comparing our final models to other post-trained (SFT, DPO, RLVR) models in Table 3, we find that\\nour approach and model results in the best in- and out-of-domain instruction following performance\\non both IFEval and IFBENCH. We also see that targeted RLVR training for IF slightly harms other\\ndownstream evaluations, such as AlpacaEval 2, while staying comparable on others, such as GSM8K,\\nMMLU and BBH. We therefore suggest, for future work, to investigate how to combine precise IF\\nRLVR with other types of rewards for other tasks such as math or chat. Note that the performance on\\nother benchmarks is low for IF-RLVR Qwen2.5, as this base model policy has not been post-trained.\"}, {\"bid\": \"b122\", \"kind\": \"text\", \"section\": \"4.7 RLVR for IF from Base\", \"page\": 8, \"text\": \"In Table 6, we find that IF-RLVR training a base model leads to nearly the same IFEval performance\\nas when using an instruct policy. IF-RLVR training from base, with a reasoning chat template, results\"}, {\"bid\": \"b092\", \"kind\": \"text\", \"section\": \"4.1 Training on Multiple Constraints\", \"page\": 5, \"text\": \"We find that training on a combination of constraints improves both in-domain and out-of-\\ndomain performance. As displayed in Figure 2, training on a bigger combination of constraints leads\\nto better performance, compared to training on only up to 3 constraints per instance. Interestingly,\\ninstructions in IFEval have up to 3 constraints and up to 2 constraints in IFBENCH, but training\\non up to 5 or 6 constraints still leads to better generalization on these benchmarks. Also on the\\nout-of-domain benchmark IFBENCH, the best performance is achieved when training on more than\\none constraint per instance (Table 1).\"}], \"paper_id\": \"P03\", \"claim\": \"Целевое обучение IF-RLVR может ухудшать качество модели на других задачах: результат TÜLU-DPO на AlpacaEval 2 снижается с 33,5 до 21,3 после такого обучения.\", \"preliminary_prediction\": {\"instance_id\": \"claim_024\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b107\", \"b110\"], \"issue_tags\": [], \"rationale_short\": \"В таблице b107 показано, что TÜLU-DPO на AlpacaEval 2 имеет 33.5, а после IF-RLVR обучения TÜLU-DPO 8b показывает 21.3. В тексте b110 указано, что обучение IF-RLVR ухудшает AlpacaEval 2, что подтверждает утверждение.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_024\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b107\\\", \\\"b065\\\", \\\"b104\\\", \\\"b086\\\", \\\"b018\\\", \\\"b110\\\", \\\"b122\\\", \\\"b092\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_024",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b107",
+      "b110"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице b107 показано, что TÜLU-DPO на AlpacaEval 2 имеет 33.5, а после IF-RLVR обучения TÜLU-DPO 8b показывает 21.3. В тексте b110 указано, что обучение IF-RLVR ухудшает AlpacaEval 2, что подтверждает утверждение."
+  },
+  "candidate_bids": [
+    "b107",
+    "b065",
+    "b104",
+    "b086",
+    "b018",
+    "b110",
+    "b122",
+    "b092"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that target IF-RLVR training harms AlpacaEval 2 performance (from 33.5 to 21.3). Block b107 shows TÜLU-DPO has 33.5 on AlpacaEval 2, and IF-RLVR TÜLU-DPO 8b has 21.3. Block b110 explicitly states that targeted RLVR training for IF slightly harms AlpacaEval 2, while staying comparable on others. The preliminary prediction correctly identifies b107 and b110 as evidence and matches the claim's numerical change and conclusion.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_024\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b107\", \"b110\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В таблице b107 показано, что TÜLU-DPO на AlpacaEval 2 имеет 33.5, а после IF-RLVR обучения TÜLU-DPO 8b показывает 21.3. В тексте b110 указано, что обучение IF-RLVR ухудшает AlpacaEval 2, что подтверждает утверждение.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-667PDFRNFT3AXWJU77LXHR4436",
+      "object": "chat.completion",
+      "created": 1796924330,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that target IF-RLVR training harms AlpacaEval 2 performance (from 33.5 to 21.3). Block b107 shows TÜLU-DPO has 33.5 on AlpacaEval 2, and IF-RLVR TÜLU-DPO 8b has 21.3. Block b110 explicitly states that targeted RLVR training for IF slightly harms AlpacaEval 2, while staying comparable on others. The preliminary prediction correctly identifies b107 and b110 as evidence and matches the claim's numerical change and conclusion.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_024\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b107\", \"b110\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В таблице b107 показано, что TÜLU-DPO на AlpacaEval 2 имеет 33.5, а после IF-RLVR обучения TÜLU-DPO 8b показывает 21.3. В тексте b110 указано, что обучение IF-RLVR ухудшает AlpacaEval 2, что подтверждает утверждение.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1852,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 311,
+        "total_tokens": 2163
+      }
+    },
+    "elapsed_seconds": 19.28099999999995,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1852,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 311,
+      "total_tokens": 2163
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that target IF-RLVR training harms AlpacaEval 2 performance (from 33.5 to 21.3). Block b107 shows TÜLU-DPO has 33.5 on AlpacaEval 2, and IF-RLVR TÜLU-DPO 8b has 21.3. Block b110 explicitly states that targeted RLVR training for IF slightly harms AlpacaEval 2, while staying comparable on others. The preliminary prediction correctly identifies b107 and b110 as evidence and matches the claim's numerical change and conclusion.",
+    "prediction": {
+      "instance_id": "claim_024",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b107",
+        "b110"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В таблице b107 показано, что TÜLU-DPO на AlpacaEval 2 имеет 33.5, а после IF-RLVR обучения TÜLU-DPO 8b показывает 21.3. В тексте b110 указано, что обучение IF-RLVR ухудшает AlpacaEval 2, что подтверждает утверждение."
+    }
+  },
+  "changes": {}
+}

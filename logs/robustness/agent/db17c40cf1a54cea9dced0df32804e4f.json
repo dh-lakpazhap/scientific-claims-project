@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_017_paraphrase",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b086",
+        "b023",
+        "b080",
+        "b081",
+        "b070",
+        "b069",
+        "b493",
+        "b502"
+      ],
+      "preliminary": {
+        "instance_id": "claim_017_paraphrase",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b086"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ)."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that using a separate Transformer for the critic provides comparable rewards but increases VRAM by 83% (from 44.4 GB to 81.3 GB). Block b086 explicitly states: 'A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB).' This matches the claim's numerical values and conditions. The preliminary prediction correctly identifies b086 as the supporting evidence and accurately describes the VRAM increase and reward comparison. No other blocks are needed to confirm this specific claim.",
+        "prediction": {
+          "instance_id": "claim_017_paraphrase",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b086"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ)."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_017_paraphrase",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b086"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ)."
+  }
+}

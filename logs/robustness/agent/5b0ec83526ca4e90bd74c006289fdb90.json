@@ -1,0 +1,59 @@
+{
+  "instance_id": "claim_028_format",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b073",
+        "b069",
+        "b070",
+        "b022",
+        "b074",
+        "b080",
+        "b010",
+        "b193"
+      ],
+      "preliminary": {
+        "instance_id": "claim_028_format",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b069",
+          "b070",
+          "b010"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that PPO outperforms GRPO and DPO in task success rate for OpenVLA object grasp and transfer. Block b069 shows a performance comparison table with PPO at 0.65, GRPO at 0.3, and DPO at 0.0. Block b070 describes PPO as more effective than other methods. Block b010 states PPO significantly enhances generalization over SFT and other methods. All blocks confirm PPO's superior performance with clear numerical evidence and direct statements. The preliminary prediction correctly identifies the evidence blocks and aligns with the claim.",
+        "prediction": {
+          "instance_id": "claim_028_format",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b069",
+            "b070",
+            "b010"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_028_format",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b069",
+      "b070",
+      "b010"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами."
+  }
+}

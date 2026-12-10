@@ -1,0 +1,122 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T18:54:55.476811+00:00",
+  "instance_id": "claim_028_paraphrase",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b073\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 5, \"text\": \"4.1\\nRL algorithms: PPO, GRPO, DPO\"}, {\"bid\": \"b069\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Data\\nCollector\\nEnvironment\\n1.0\\nInterac\\u0001on\\nData Batch\\nData Batch\\nDataset\\nSuccess Rate\\nQuality\\nPPO\\nPPO (ORZ)\\n0.65\\nGRPO\\nGroup Rela\\u0001ve\\nGeneralized\\nDPO-iter1\\nAdvantage\\nAdvantage Es\\u0001mator\\nDPO-iter2\\nPolicy\\nPolicy\\nPolicy\\nPolicy\\nCri\\u0001c\\n0.3\\n0\\n250k\\n500k\\n750k\\n1M\\nSFT\\nDPO\\nGRPO\\nPPO\\nEnv. Steps\\n(a) Overview of different fine-tuning methods\\n(b) Performance comparison\"}, {\"bid\": \"b070\", \"kind\": \"caption\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Figure 3: Overview of VLA fine-tuning methods: SFT learns from offline demonstrations, whereas\\nDPO, GRPO, and PPO use RL-based updates—employing preference alignment, group-relative\\nadvantage estimation, and standard actor-critic PPO with generalized advantage estimation (GAE),\\nrespectively; and performance comparison between different RL fine-tuning algorithms.\"}, {\"bid\": \"b022\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 3, \"text\": \"• Identify PPO as the preferred RL algorithm for VLA fine-tuning over GRPO and DPO, while\\nalso discuss key challenges in adapting these RL algorithms from LLM/VLM paradigms to\\nthe distinct requirements of VLAs.\"}, {\"bid\": \"b018\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"To answer this, we center our investigations on the representative pick-and-place task. On this\\ntask, we first evaluate mainstream RL algorithms for large-scale models (PPO [Schulman et al.,\\n2017, Ouyang et al., 2022], DPO [Rafailov et al., 2023, Zhang et al., 2024b], GRPO [Shao et al.,\\n2024, Guo et al., 2025a]) to identify effective VLA fine-tuning strategies. We then conduct a broad\"}, {\"bid\": \"b074\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 5, \"text\": \"Here, we consider three representative RL algorithms: PPO [Schulman et al., 2017], GRPO [Shao\\net al., 2024] and DPO [Rafailov et al., 2023, Zhang et al., 2024b]. All models are fine-tuned using\\nLow-Rank Adaptation (LoRA) [Hu et al., 2022] with rank = 32.\"}, {\"bid\": \"b080\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 6, \"text\": \"Ac\\u0001on Tokens\\n...\\n1.0\\nValue Head\\n0.75\\nLast Transformer Block\\nSuccess Rate\\n0.5\\nOpenVLA\\nh-0\\nh-n\\n0.25\\nh-all\\n...\\nSep. AC\\n0\\n0\\n250k\\n500k\\n750k\\n1M\\nImage Tokens\\nLanguage Tokens\\nEnv. Steps\\n(a) Model architecture of actor-critic OpenVLA\\n(b) Performance comparison\"}, {\"bid\": \"b010\", \"kind\": \"text\", \"section\": \"Abstract\", \"page\": 2, \"text\": \"RL fine-tuning across diverse visual, semantic, and execution dimensions. Our\\nextensive experiments reveal that RL fine-tuning, particularly with PPO, signifi-\\ncantly enhances generalization in semantic understanding and execution robustness\\nover SFT, while maintaining comparable visual robustness. We identify PPO as a\\nmore effective RL algorithm for VLAs than LLM-derived methods like DPO and\\nGRPO. We also develop a simple recipe for efficient PPO training on VLAs, and\\ndemonstrate its practical utility for improving VLA generalization. The project\\npage is at https://rlvla.github.io.\"}], \"paper_id\": \"P05\", \"claim\": \"При экспериментальном сравнении PPO, GRPO и DPO для дообучения OpenVLA метод PPO показывает более высокую успешность решения задачи pick-and-place, чем два других алгоритма.\", \"preliminary_prediction\": {\"instance_id\": \"claim_028_paraphrase\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b073\", \"b069\", \"b070\", \"b022\", \"b018\", \"b074\", \"b080\", \"b010\"], \"issue_tags\": [], \"rationale_short\": \"В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_028_paraphrase\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b073\\\", \\\"b069\\\", \\\"b070\\\", \\\"b022\\\", \\\"b018\\\", \\\"b074\\\", \\\"b080\\\", \\\"b010\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_028_paraphrase",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b073",
+      "b069",
+      "b070",
+      "b022",
+      "b018",
+      "b074",
+      "b080",
+      "b010"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO."
+  },
+  "candidate_bids": [
+    "b073",
+    "b069",
+    "b070",
+    "b022",
+    "b018",
+    "b074",
+    "b080",
+    "b010"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that PPO shows higher success rate in pick-and-place task compared to GRPO and DPO. Block b018 mentions evaluating PPO, DPO, GRPO on pick-and-place task. Block b022 states PPO is preferred over GRPO and DPO. Block b073 shows performance comparison with PPO having 0.65 success rate vs GRPO 0.3. Block b074 confirms all models use LoRA. Block b080 shows PPO has 0.5 success rate but GRPO and DPO have 0.25 and 0 respectively. Block b010 states PPO enhances generalization over SFT and is more effective than DPO/GRPO. However, block b080 shows PPO success rate (0.5) is higher than GRPO (0.25) but DPO has 0 which is inconsistent with claim that PPO shows higher success than both. Block b080 shows DPO has 0 success rate while claim states PPO shows higher success than both. This inconsistency means the claim is not fully supported by evidence.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_028_paraphrase\",\n    \"verdict\": \"overclaimed\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b073\", \"b069\", \"b070\", \"b022\", \"b018\", \"b074\", \"b080\", \"b010\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-UDNEEBNRMOBIOS6OL2VPBDTKB6",
+      "object": "chat.completion",
+      "created": 1796928920,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that PPO shows higher success rate in pick-and-place task compared to GRPO and DPO. Block b018 mentions evaluating PPO, DPO, GRPO on pick-and-place task. Block b022 states PPO is preferred over GRPO and DPO. Block b073 shows performance comparison with PPO having 0.65 success rate vs GRPO 0.3. Block b074 confirms all models use LoRA. Block b080 shows PPO has 0.5 success rate but GRPO and DPO have 0.25 and 0 respectively. Block b010 states PPO enhances generalization over SFT and is more effective than DPO/GRPO. However, block b080 shows PPO success rate (0.5) is higher than GRPO (0.25) but DPO has 0 which is inconsistent with claim that PPO shows higher success than both. Block b080 shows DPO has 0 success rate while claim states PPO shows higher success than both. This inconsistency means the claim is not fully supported by evidence.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_028_paraphrase\",\n    \"verdict\": \"overclaimed\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b073\", \"b069\", \"b070\", \"b022\", \"b018\", \"b074\", \"b080\", \"b010\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1909,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 460,
+        "total_tokens": 2369
+      }
+    },
+    "elapsed_seconds": 25.25,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1909,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 460,
+      "total_tokens": 2369
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that PPO shows higher success rate in pick-and-place task compared to GRPO and DPO. Block b018 mentions evaluating PPO, DPO, GRPO on pick-and-place task. Block b022 states PPO is preferred over GRPO and DPO. Block b073 shows performance comparison with PPO having 0.65 success rate vs GRPO 0.3. Block b074 confirms all models use LoRA. Block b080 shows PPO has 0.5 success rate but GRPO and DPO have 0.25 and 0 respectively. Block b010 states PPO enhances generalization over SFT and is more effective than DPO/GRPO. However, block b080 shows PPO success rate (0.5) is higher than GRPO (0.25) but DPO has 0 which is inconsistent with claim that PPO shows higher success than both. Block b080 shows DPO has 0 success rate while claim states PPO shows higher success than both. This inconsistency means the claim is not fully supported by evidence.",
+    "prediction": {
+      "instance_id": "claim_028_paraphrase",
+      "verdict": "overclaimed",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b073",
+        "b069",
+        "b070",
+        "b022",
+        "b018",
+        "b074",
+        "b080",
+        "b010"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO."
+    }
+  },
+  "changes": {
+    "verdict": {
+      "before": "warranted",
+      "after": "overclaimed"
+    }
+  }
+}

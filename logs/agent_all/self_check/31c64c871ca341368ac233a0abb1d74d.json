@@ -1,0 +1,107 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:28:14.305916+00:00",
+  "instance_id": "claim_008",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b010\", \"kind\": \"text\", \"section\": \"Abstract\", \"page\": 2, \"text\": \"RL fine-tuning across diverse visual, semantic, and execution dimensions. Our\\nextensive experiments reveal that RL fine-tuning, particularly with PPO, signifi-\\ncantly enhances generalization in semantic understanding and execution robustness\\nover SFT, while maintaining comparable visual robustness. We identify PPO as a\\nmore effective RL algorithm for VLAs than LLM-derived methods like DPO and\\nGRPO. We also develop a simple recipe for efficient PPO training on VLAs, and\\ndemonstrate its practical utility for improving VLA generalization. The project\\npage is at https://rlvla.github.io.\"}, {\"bid\": \"b519\", \"kind\": \"text\", \"section\": \"B.6 Extended performance comparison on opening articulated objects\", \"page\": 29, \"text\": \"• Semantics: 16 re-phrased language instructions,\"}, {\"bid\": \"b089\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 7, \"text\": \"1.0\\n1.0\\n1.0\\n1.0\\nSFT 16k\\nSFT 64k\\nNormalized Score\\nNormalized Score\\n0.75\\n0.75\\nSFT 1k\\nSuccess Rate\\n0.75\\nSuccess Rate\\n0.75\\nSFT 64k\\n0.5\\n0.5\\nSFT 16k\\n0.5\\n0.5\\nSFT 1k\\nAcc.\\nAcc.\\n0.25\\n0.25\\n0.25\\n0.25\\nCont. Acc.\\nCont. Acc.\\nPPO\\nPPO\\nSuc.\\nSuc.\\n0.0\\n0.0\\n0\\n0\\n0.5k 1k\\n2k\\n4k\\n8k 16k 32k 64k\\n0.5k 1k\\n2k\\n4k\\n8k 16k 32k 64k\\n0\\n0.5M\\n1.0M\\n1.5M\\n2M\\n0\\n0.5M\\n1M\\n1.5M\\n2M\\nNumber of Trajectories\\nNumber of Trajectories\\nEnv. Steps\\nEnv. Steps\\n(a) SFT@Training\\n(b) SFT@OOD Eval\\n(c) RL@Training\\n(d) RL@OOD Eval\"}, {\"bid\": \"b024\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 3, \"text\": \"• Demonstrate RL’s superior generalization over SFT in semantic understanding and embodied\\nexecution for VLAs, while maintaining comparable visual robustness.\"}, {\"bid\": \"b015\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"However, despite these pioneering efforts, a systematic understanding of what specific generalization\\nbenefits RL fine-tuning confers upon VLAs, especially in direct comparison to SFT baselines, and\\nhow their respective strengths differ, remains insufficiently developed [Hu et al., 2024, Mark et al.,\\n2024]. For instance, while recent work like FLaRe [Hu et al., 2024] demonstrated PPO’s utility for\\nfine-tuning VLAs, a comprehensive analysis of the resulting model’s generalization capabilities was\\nnot its primary focus.\"}, {\"bid\": \"b311\", \"kind\": \"text\", \"section\": \"References\", \"page\": 15, \"text\": \"Vlas: Vision-language-action model with speech instructions for customized robot manipulation.\"}, {\"bid\": \"b069\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Data\\nCollector\\nEnvironment\\n1.0\\nInterac\\u0001on\\nData Batch\\nData Batch\\nDataset\\nSuccess Rate\\nQuality\\nPPO\\nPPO (ORZ)\\n0.65\\nGRPO\\nGroup Rela\\u0001ve\\nGeneralized\\nDPO-iter1\\nAdvantage\\nAdvantage Es\\u0001mator\\nDPO-iter2\\nPolicy\\nPolicy\\nPolicy\\nPolicy\\nCri\\u0001c\\n0.3\\n0\\n250k\\n500k\\n750k\\n1M\\nSFT\\nDPO\\nGRPO\\nPPO\\nEnv. Steps\\n(a) Overview of different fine-tuning methods\\n(b) Performance comparison\"}, {\"bid\": \"b007\", \"kind\": \"text\", \"section\": \"Abstract\", \"page\": 1, \"text\": \"Large Vision-Language Action (VLA) models have shown significant potential\\nfor embodied AI. However, their predominant training via supervised fine-tuning\\n(SFT) limits generalization due to susceptibility to compounding errors under\\ndistribution shifts. Reinforcement learning (RL) offers a path to overcome these\\nlimitations by optimizing for task objectives via trial-and-error, yet a systematic\\nunderstanding of its specific generalization benefits for VLAs compared to SFT\\nis lacking. To address this, our study introduces a comprehensive benchmark\\nfor evaluating VLA generalization and systematically investigates the impact of\"}], \"paper_id\": \"P05\", \"claim\": \"В проведённых авторами экспериментах дообучение VLA-моделей с подкреплением, в частности методом PPO, улучшает обобщение в понимании инструкций и устойчивость выполнения действий по сравнению с SFT, при этом устойчивость к визуальным изменениям остаётся сопоставимой.\", \"preliminary_prediction\": {\"instance_id\": \"claim_008\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b010\", \"b089\", \"b024\"], \"issue_tags\": [], \"rationale_short\": \"В абстракте (b010) утверждается, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 показывает, что PPO достигает более высоких показателей успешности (Success Rate) и непрерывной точности (Cont. Acc.) по сравнению с SFT на этапе обучения и офф-дистанции (OOD). В введении (b024) указано, что цель исследования — демонстрация превосходства RL над SFT в семантическом понимании и embodied execution для VLAs, сохраняя визуальную устойчивость.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_008\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b010\\\", \\\"b519\\\", \\\"b089\\\", \\\"b024\\\", \\\"b015\\\", \\\"b311\\\", \\\"b069\\\", \\\"b007\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_008",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b010",
+      "b089",
+      "b024"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В абстракте (b010) утверждается, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 показывает, что PPO достигает более высоких показателей успешности (Success Rate) и непрерывной точности (Cont. Acc.) по сравнению с SFT на этапе обучения и офф-дистанции (OOD). В введении (b024) указано, что цель исследования — демонстрация превосходства RL над SFT в семантическом понимании и embodied execution для VLAs, сохраняя визуальную устойчивость."
+  },
+  "candidate_bids": [
+    "b010",
+    "b519",
+    "b089",
+    "b024",
+    "b015",
+    "b311",
+    "b069",
+    "b007"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that RL fine-tuning with PPO improves generalization in semantic understanding and execution robustness compared to SFT, while maintaining comparable visual robustness. Block b010 (Abstract) states that RL fine-tuning with PPO significantly enhances generalization in semantic understanding and execution robustness over SFT, while maintaining comparable visual robustness. Block b089 shows a comparison of SFT and PPO across different metrics (Success Rate, Cont. Acc.) with PPO achieving higher scores in both training and OOD evaluation. Block b024 (Introduction) states the goal is to demonstrate RL's superior generalization over SFT in semantic understanding and embodied execution for VLAs while maintaining comparable visual robustness. All evidence supports the claim without contradictions or gaps.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_008\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b010\", \"b089\", \"b024\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В абстракте (b010) утверждается, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 показывает, что PPO достигает более высоких показателей успешности (Success Rate) и непрерывной точности (Cont. Acc.) по сравнению с SFT на этапе обучения и офф-дистанции (OOD). В введении (b024) указано, что цель исследования — демонстрация превосходства RL над SFT в семантическом понимании и embodied execution для VLAs, сохраняя визуальную устойчивость.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-XGERVWLWAIHRP7FRPSHX2MKU5F",
+      "object": "chat.completion",
+      "created": 1796923719,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that RL fine-tuning with PPO improves generalization in semantic understanding and execution robustness compared to SFT, while maintaining comparable visual robustness. Block b010 (Abstract) states that RL fine-tuning with PPO significantly enhances generalization in semantic understanding and execution robustness over SFT, while maintaining comparable visual robustness. Block b089 shows a comparison of SFT and PPO across different metrics (Success Rate, Cont. Acc.) with PPO achieving higher scores in both training and OOD evaluation. Block b024 (Introduction) states the goal is to demonstrate RL's superior generalization over SFT in semantic understanding and embodied execution for VLAs while maintaining comparable visual robustness. All evidence supports the claim without contradictions or gaps.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_008\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b010\", \"b089\", \"b024\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В абстракте (b010) утверждается, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 показывает, что PPO достигает более высоких показателей успешности (Success Rate) и непрерывной точности (Cont. Acc.) по сравнению с SFT на этапе обучения и офф-дистанции (OOD). В введении (b024) указано, что цель исследования — демонстрация превосходства RL над SFT в семантическом понимании и embodied execution для VLAs, сохраняя визуальную устойчивость.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2110,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 453,
+        "total_tokens": 2563
+      }
+    },
+    "elapsed_seconds": 25.32900000000018,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2110,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 453,
+      "total_tokens": 2563
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that RL fine-tuning with PPO improves generalization in semantic understanding and execution robustness compared to SFT, while maintaining comparable visual robustness. Block b010 (Abstract) states that RL fine-tuning with PPO significantly enhances generalization in semantic understanding and execution robustness over SFT, while maintaining comparable visual robustness. Block b089 shows a comparison of SFT and PPO across different metrics (Success Rate, Cont. Acc.) with PPO achieving higher scores in both training and OOD evaluation. Block b024 (Introduction) states the goal is to demonstrate RL's superior generalization over SFT in semantic understanding and embodied execution for VLAs while maintaining comparable visual robustness. All evidence supports the claim without contradictions or gaps.",
+    "prediction": {
+      "instance_id": "claim_008",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b010",
+        "b089",
+        "b024"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В абстракте (b010) утверждается, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 показывает, что PPO достигает более высоких показателей успешности (Success Rate) и непрерывной точности (Cont. Acc.) по сравнению с SFT на этапе обучения и офф-дистанции (OOD). В введении (b024) указано, что цель исследования — демонстрация превосходства RL над SFT в семантическом понимании и embodied execution для VLAs, сохраняя визуальную устойчивость."
+    }
+  },
+  "changes": {}
+}

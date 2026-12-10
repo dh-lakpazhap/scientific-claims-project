@@ -1,0 +1,55 @@
+{
+  "instance_id": "claim_010",
+  "paper_id": "P01",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b157",
+        "b346",
+        "b326",
+        "b338",
+        "b165",
+        "b124",
+        "b119"
+      ],
+      "preliminary": {
+        "instance_id": "claim_010",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b157",
+          "b346"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице b157 для K-Center Greedy + Ours (Unc) показано RMSE 0.138, а отдельное K-Center Greedy — 0.223 и Ours — 0.193. В таблице b346 для Select 10% Samples K-Center Greedy + Ours (Unc) также RMSE 0.138, что подтверждает утверждение."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that combining K-Center Greedy with the proposed method and uncertainty estimation gives RMSE 0.138, while K-Center Greedy alone is 0.223 and the proposed method alone is 0.193. In table b157 (page 9), K-Center Greedy + Ours (Unc) shows RMSE 0.138, K-Center Greedy alone shows 0.223, and Ours alone shows 0.193. In table b346 (page 26), for Select 10% Samples, K-Center Greedy + Ours (Unc) shows RMSE 0.138, K-Center Greedy alone shows 0.223, and Ours alone shows 0.193. Both tables confirm the claim with the same numbers. The claim is consistent with the evidence from b157 and b346.",
+        "prediction": {
+          "instance_id": "claim_010",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b157",
+            "b346"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В таблице b157 для K-Center Greedy + Ours (Unc) показано RMSE 0.138, а отдельное K-Center Greedy — 0.223 и Ours — 0.193. В таблице b346 для Select 10% Samples K-Center Greedy + Ours (Unc) также RMSE 0.138, что подтверждает утверждение."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_010",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b157",
+      "b346"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице b157 для K-Center Greedy + Ours (Unc) показано RMSE 0.138, а отдельное K-Center Greedy — 0.223 и Ours — 0.193. В таблице b346 для Select 10% Samples K-Center Greedy + Ours (Unc) также RMSE 0.138, что подтверждает утверждение."
+  }
+}

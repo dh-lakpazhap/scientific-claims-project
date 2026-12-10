@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T18:53:12.617439+00:00",
+  "instance_id": "claim_017_format",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b086\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 6, \"text\": \"Shared actor-critic backbone. Since PPO—and most modern RL methods—use an actor–critic formulation [Konda and Tsitsiklis, 1999], we treat the pretrained VLA policy as the actor and attach a lightweight critic that estimates the state value V (s). To keep the architecture compact, the actor and critic share the entire Transformer backbone; a three-layer MLP value head (see Fig. 4a) takes the hidden vector h0 produced by the final Transformer block [Vaswani et al., 2017] at the first action-token position and regresses it to a scalar value. To verify its efficacy, we evaluated several critic designs. Feeding the value head with the first action-token embedding h0 produced the highest and most stable returns, outperforming the last-token input hn and the concatenation [h0, . . . , hn] (see Fig. 4b). A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB). These results confirm that a shared backbone with h0 is the most efficient choice.\"}, {\"bid\": \"b454\", \"kind\": \"text\", \"section\": \"A.1 Implementation of different fine-tuning algorithm\", \"page\": 24, \"text\": \"In the original TPO paper [Zhang et al., 2024b], the total reward consists of a task success reward, a self-evaluated score, and an LLM-generated dense reward. In our task, only a sparse reward is available, as described in Sec. 5.1. Therefore, we use only this sparse reward for simplicity.\"}, {\"bid\": \"b376\", \"kind\": \"text\", \"section\": \"8. Experiments compute resources\", \"page\": 20, \"text\": \"Question: For each experiment, does the paper provide sufficient information on the com- puter resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?\"}, {\"bid\": \"b077\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 5, \"text\": \"• DPO exploits offline datasets annotated with pairwise preferences. In robotic tasks, however, obtaining contrastive trajectories from the same initial state is difficult. Following [Zhang et al., 2024b], we infer trajectory-level preferences from reward signals. To ensure a fair comparison, we employ only the stage-based sparse reward described in Sec. 5.1, rather than the richer reward scheme used in the original implementation by [Zhang et al., 2024b].\"}, {\"bid\": \"b445\", \"kind\": \"text\", \"section\": \"A.1 Implementation of different fine-tuning algorithm\", \"page\": 24, \"text\": \"where ri is the outcome reward for trajectory i, and G denotes the number of trajectories in a group.\"}, {\"bid\": \"b082\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 6, \"text\": \"1.0 1.0 1.0 0.75 0.75 0.75 Success Rate Success Rate Success Rate 0.5 0.5 0.5 PPO Ep.=1 PPO Ep.=1 0.25 w/ warm-up 0.25 PPO Ep.=2 0.25 PPO Ep.=2 w/o warm-up PPO Ep.=5 PPO Ep.=5 0 0 0 0 0.5M 1M 1.5M 2M 0 12h 24h 36h 48h 0 150k 300k 450k 600k Env. Steps Wall Clock Time Env. Steps (a) VLA warm-up (b) PPO epoch (wall-clock time) (c) PPO epoch (env. steps)\"}, {\"bid\": \"b084\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 6, \"text\": \"4.2 Design factors of PPO\"}, {\"bid\": \"b510\", \"kind\": \"text\", \"section\": \"B.5 Performance comparison with action chunk\", \"page\": 29, \"text\": \"1.0 0.891 Success Rate 0.776 0.682 0.719 0.693 0.641 0.599 0.584 0.542 0.609 0.562 0.542 0.479 0.495 0.500 0.365 0.5 0.365 0.297 0 IND Obj. Recep. Instruct M-Obj. (IND) M-Obj. (OOD) Disturb Recep. M-Recep. Semantics Performance Drop (%) 0 -21.5% -19.3% -22.2% -30% SFT -28.1% -22.8% -30.2% -23.4% -36.8% -30.2% -34.4% RL -38.3% -44.4% -35.6% -53.0% -53.0% -60% -66.7% 0.885 0.870 1.0 Success Rate 0.812 0.792 0.750 0.703 0.682 0.625 0.573 0.589 0.547 0.578 0.453 0.530 0.401 0.401 0.5 0.281 0.318 0.267 0.068 0 Table Texture-w Texture-s Noise-w Noise-s Vision Obj. Pos. Robot Pose Obj. Rep. Execution 0 Performance Drop (%) -0.6% -2.3% 4.7% -11.1% -9.4% -15.8% -26.2% -23.4% -29.5% -29.8% -35.1% -33.9% -41.6% -40.5% -50% -48.3% -48.3% -63.8% -64.3% -65.5% -91.3% -100%\"}], \"paper_id\": \"P05\", \"claim\": \"В эксперименте с архитектурой PPO критик с отдельным Transformer достигает сопоставимого вознаграждения с вариантом, использующим общий Transformer для актора и критика, но потребляет на 83% больше видеопамяти: 81,3 ГБ вместо 44,4 ГБ.\", \"preliminary_prediction\": {\"instance_id\": \"claim_017_format\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b086\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ), что точно соответствует утверждению.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_017_format\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b086\\\", \\\"b454\\\", \\\"b376\\\", \\\"b077\\\", \\\"b445\\\", \\\"b082\\\", \\\"b084\\\", \\\"b510\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_017_format",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b086"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ), что точно соответствует утверждению."
+  },
+  "candidate_bids": [
+    "b086",
+    "b454",
+    "b376",
+    "b077",
+    "b445",
+    "b082",
+    "b084",
+    "b510"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that the critic with a separate Transformer achieves comparable rewards but consumes 83% more VRAM (81.3 GB vs. 44.4 GB). Block b086 explicitly states: 'A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB).' This directly supports the claim with exact numbers and units. The preliminary prediction correctly identifies b086 as the supporting evidence and matches the claim's details. No other blocks are needed as b086 provides complete information on the VRAM consumption and reward comparison.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_017_format\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b086\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ), что точно соответствует утверждению.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-JXCLSRQFKPAOEQ5BSLOUITODVZ",
+      "object": "chat.completion",
+      "created": 1796928810,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that the critic with a separate Transformer achieves comparable rewards but consumes 83% more VRAM (81.3 GB vs. 44.4 GB). Block b086 explicitly states: 'A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB).' This directly supports the claim with exact numbers and units. The preliminary prediction correctly identifies b086 as the supporting evidence and matches the claim's details. No other blocks are needed as b086 provides complete information on the VRAM consumption and reward comparison.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_017_format\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b086\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ), что точно соответствует утверждению.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2366,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 293,
+        "total_tokens": 2659
+      }
+    },
+    "elapsed_seconds": 18.28099999999904,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2366,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 293,
+      "total_tokens": 2659
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that the critic with a separate Transformer achieves comparable rewards but consumes 83% more VRAM (81.3 GB vs. 44.4 GB). Block b086 explicitly states: 'A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB).' This directly supports the claim with exact numbers and units. The preliminary prediction correctly identifies b086 as the supporting evidence and matches the claim's details. No other blocks are needed as b086 provides complete information on the VRAM consumption and reward comparison.",
+    "prediction": {
+      "instance_id": "claim_017_format",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b086"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ), что точно соответствует утверждению."
+    }
+  },
+  "changes": {}
+}

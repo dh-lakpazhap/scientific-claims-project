@@ -1,0 +1,60 @@
+{
+  "instance_id": "claim_016_paraphrase",
+  "paper_id": "P04",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b278",
+        "b566",
+        "b523",
+        "b125",
+        "b112",
+        "b293",
+        "b271",
+        "b592"
+      ],
+      "preliminary": {
+        "instance_id": "claim_016_paraphrase",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b125",
+          "b566"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b125 описывается сравнение SSME-M (один классификатор) с SSME (множество классификаторов), где SSME-M оценивает межклассификаторную распределение, а SSME использует совместную модель. В блоке b566 указано, что SSME-NF не превосходит SSME-KDE по точности оценок на всех задачах и количествах данных, подтверждая, что совместное использование классификаторов улучшает результаты."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that ablation experiments show SSME-M (single classifier) leads to less accurate estimates than SSME (multiple classifiers) across tasks, metrics, and labeled data sizes. Block b125 describes comparing SSME-M (single classifier) to SSME (multiple classifiers), noting SSME-M estimates classifier-specific marginal distributions. Block b566 states SSME-NF never outperforms SSME-KDE on accuracy estimation across tasks and labeled data amounts. However, the claim claims results hold for 'different tasks, metrics, and labeled data sizes', but b566 only mentions 'tasks or amounts of labeled data' without specifying metrics. The claim also claims SSME-M is less accurate than SSME, but b566 compares SSME-NF vs SSME-KDE, not SSME-M vs SSME. The preliminary prediction cites b125 and b566 but the evidence does not fully support the claim's scope (metrics and comparison to SSME-M).",
+        "prediction": {
+          "instance_id": "claim_016_paraphrase",
+          "verdict": "overclaimed",
+          "confidence": 0.85,
+          "predicted_eids": [
+            "b125",
+            "b566"
+          ],
+          "issue_tags": [
+            "unsupported_generalization"
+          ],
+          "rationale_short": "Block b125 compares SSME-M (single classifier) to SSME (multiple classifiers), but block b566 compares SSME-NF vs SSME-KDE, not SSME-M vs SSME. The claim claims results hold for different metrics and labeled data sizes, but b566 only specifies tasks and labeled data amounts without metrics."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_016_paraphrase",
+    "verdict": "overclaimed",
+    "confidence": 0.85,
+    "predicted_eids": [
+      "b125",
+      "b566"
+    ],
+    "issue_tags": [
+      "unsupported_generalization"
+    ],
+    "rationale_short": "Block b125 compares SSME-M (single classifier) to SSME (multiple classifiers), but block b566 compares SSME-NF vs SSME-KDE, not SSME-M vs SSME. The claim claims results hold for different metrics and labeled data sizes, but b566 only specifies tasks and labeled data amounts without metrics."
+  }
+}

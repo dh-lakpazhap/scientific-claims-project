@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:34:26.928395+00:00",
+  "instance_id": "claim_019",
+  "paper_id": "P01",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b119\", \"kind\": \"table\", \"section\": \"4.4. Enhancing PMF\", \"page\": 6, \"text\": \"Method             Overall    Acc    Precision   Recall     F1     BART     BERT\\nTest Ratio: 20%\\nPMF (Sep)          0.175     0.073     0.135      0.166   0.134    0.463    0.068\\nPMF (OneMat)       0.193     0.074       -          -        -     0.461       -\\nPTF                0.205     0.078     0.129      0.176   0.108    0.563    0.077\\nTest Ratio: 90%\\nPMF (Sep)          0.327     0.159     0.238      0.262   0.227    0.864    0.096\\nPMF (OneMat)       0.317     0.156       -          -        -     0.723       -\\nPTF                0.290     0.159     0.186      0.230   0.180    0.754    0.094\"}, {\"bid\": \"b141\", \"kind\": \"text\", \"section\": \"4.4. Enhancing PMF\", \"page\": 8, \"text\": \"0.40\\n0.40\\n0.3\\nMean Of Means Baseline\\nPTF\\nPTF\\nCPTF (Oracle)\\n0.35\\n0.35\\nOverall RMSE\\nBPTF\\nOverall RMSE\\nCPTF\\nOverall RMSE\\n0.2\\nBCPTF (Oracle)\\n0.30\\n0.30\\nBCPTF\\n0.1\\n0.25\\n0.25\\n0.20\\n0.20\\n0.0\\n20\\n40\\n60\\n80\\n90 95\\n20\\n40\\n60\\n80\\n90 95\\nCustom | Random\\nPTF\\nCustom | D1\\nCustom | D2\\nCustom | D3\\nCustom | Oracle\\nOracle | Oracle\\nTest Ratio\\nTest Ratio\\n(A)\\n(B)\\n(C)\"}, {\"bid\": \"b118\", \"kind\": \"caption\", \"section\": \"4.4. Enhancing PMF\", \"page\": 6, \"text\": \"Table 1. Comparison of PMF and PTF. Superior results are high-\\nlighted. PMF (Sep) models each score separately, while PMF\\n(OneMat) combines accuracy and BART scores into a single ma-\\ntrix, as each dataset contains either accuracy or BART scores.\\nPTF is the enhanced model that supports multiple scoring metrics,\\nwhich outperforms PMF at a high test ratio.\"}, {\"bid\": \"b111\", \"kind\": \"caption\", \"section\": \"4.2. Estimating Unknown Performance\", \"page\": 6, \"text\": \"Figure 3. Performance of PMF. (A-C) PMF consistently outperforms both baselines when the test ratio is below 90% for estimating all\\nunobserved scores (A), accuracy scores (B), and BART scores (C), with particularly strong performance at lower test ratios. (D-F) The\\npredicted scores exhibit correlations with the ground truth at test ratios of 20% (D), 60% (E), and 90% (F). Gray dashed lines represent\\nperfect prediction i.e., y = x. We subsampled 200 scores in (D-F) for visualization.\"}, {\"bid\": \"b121\", \"kind\": \"text\", \"section\": \"4.2. Estimating Unknown Performance\", \"page\": 6, \"text\": \"However, as the amount of observed data decreases, PMF’s\\nperformance declines as can be expected. In extreme cases\\nwhere the test ratio exceeds 90%, with limited information\\nabout model or dataset performance, PMF can perform\\nworse than predicting the means.\"}, {\"bid\": \"b117\", \"kind\": \"text\", \"section\": \"4.2. Estimating Unknown Performance\", \"page\": 6, \"text\": \"Results. As shown in Fig. 3(A-C), PMF significantly out-\\nperforms the baselines when the test ratio is lower than\\n90%. This suggests that when only a portion of the scores\\nis available, PMF can infer the unobserved scores with high\\naccuracy. Additionally, as demonstrated in Fig. 3(D-F), the\"}, {\"bid\": \"b299\", \"kind\": \"text\", \"section\": \"C.2. Detailed Performance Evaluations of PMF and PTF\", \"page\": 14, \"text\": \"C.2. Detailed Performance Evaluations of PMF and\\nPTF\"}, {\"bid\": \"b336\", \"kind\": \"table\", \"section\": \"C.2. Detailed Performance Evaluations of PMF and PTF\", \"page\": 23, \"text\": \"                         Overall                  Acc                       BART\\nMethod                                                    R2 ↑                        R2\\n                   RMSE↓      MAE↓      RMSE      MAE              RMSE      MAE\\nTest Ratio: 20%\\nGlobal Mean          0.367     0.220     0.190    0.148   0.475     0.823    0.611   0.549\\nMean Of Means        0.319     0.186     0.161    0.125   0.622     0.719    0.525   0.656\\nPMF                  0.192     0.090     0.073    0.051    0.922    0.458    0.303    0.860\\nTest Ratio: 40%\\nGlobal Mean          0.368     0.220     0.190    0.149   0.477     0.829    0.614   0.551\\nMean Of Means        0.320     0.186     0.161    0.125   0.623     0.725    0.527   0.657\\nPMF                  0.199     0.095     0.078    0.056    0.911    0.474    0.314    0.853\\nTest Ratio: 60%\\nGlobal Mean          0.370     0.220     0.190    0.149   0.474     0.831    0.613   0.551\\nMean Of Means        0.322     0.188     0.162    0.126   0.618     0.729    0.529   0.654\\nPMF                  0.220     0.106     0.089    0.063    0.886    0.521    0.348    0.823\\nTest Ratio: 80%\\nGlobal Mean          0.373     0.221     0.193    0.150   0.462     0.837    0.612   0.546\\nMean Of Means        0.329     0.191     0.166    0.128   0.601     0.742    0.533   0.643\\nPMF                  0.258     0.131     0.114    0.081    0.812    0.600    0.407    0.766\\nTest Ratio: 90%\\nGlobal Mean          0.381     0.226     0.198    0.153   0.430     0.852    0.630   0.529\\nMean Of Means        0.339     0.197     0.174    0.133   0.564     0.765    0.555   0.621\\nPMF                  0.313     0.172     0.153    0.113    0.660    0.714    0.502    0.669\\nTest Ratio: 95%\\nGlobal Mean          0.458     0.278     0.227    0.182   0.254     1.041    0.807   0.297\\nMean Of Means        0.385     0.230     0.191    0.150    0.474    0.875    0.672    0.504\\nPMF                  0.462     0.276     0.228    0.180   0.248     1.052    0.805   0.282\"}], \"paper_id\": \"P01\", \"claim\": \"При скрытии 90% значений матрицы результатов метод вероятностной тензорной факторизации PTF достигает общей RMSE 0,290, тогда как отдельное моделирование каждой метрики методом PMF — PMF (Sep) — даёт RMSE 0,327.\", \"preliminary_prediction\": {\"instance_id\": \"claim_019\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b119\"], \"issue_tags\": [], \"rationale_short\": \"В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_019\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b119\\\", \\\"b141\\\", \\\"b118\\\", \\\"b111\\\", \\\"b121\\\", \\\"b117\\\", \\\"b299\\\", \\\"b336\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_019",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b119"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы."
+  },
+  "candidate_bids": [
+    "b119",
+    "b141",
+    "b118",
+    "b111",
+    "b121",
+    "b117",
+    "b299",
+    "b336"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that PTF achieves RMSE 0.290 at 90% test ratio, while PMF (Sep) has RMSE 0.327. Block b119 shows for Test Ratio: 90% PMF (Sep) has RMSE 0.327 and PTF has RMSE 0.290. The numbers match exactly as stated in the claim. The claim uses the term 'матрицы результатов' (result matrix) which aligns with the context of PMF/PTF being methods for estimating unknown scores in matrices. The units are consistent (RMSE), and the test ratio condition matches. The preliminary prediction correctly identifies b119 as the supporting block with the exact numbers.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_019\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b119\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-Z4HOTV765JGSB6BFQW26L276YH",
+      "object": "chat.completion",
+      "created": 1796924088,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that PTF achieves RMSE 0.290 at 90% test ratio, while PMF (Sep) has RMSE 0.327. Block b119 shows for Test Ratio: 90% PMF (Sep) has RMSE 0.327 and PTF has RMSE 0.290. The numbers match exactly as stated in the claim. The claim uses the term 'матрицы результатов' (result matrix) which aligns with the context of PMF/PTF being methods for estimating unknown scores in matrices. The units are consistent (RMSE), and the test ratio condition matches. The preliminary prediction correctly identifies b119 as the supporting block with the exact numbers.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_019\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b119\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3135,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 295,
+        "total_tokens": 3430
+      }
+    },
+    "elapsed_seconds": 21.813000000000102,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 3135,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 295,
+      "total_tokens": 3430
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that PTF achieves RMSE 0.290 at 90% test ratio, while PMF (Sep) has RMSE 0.327. Block b119 shows for Test Ratio: 90% PMF (Sep) has RMSE 0.327 and PTF has RMSE 0.290. The numbers match exactly as stated in the claim. The claim uses the term 'матрицы результатов' (result matrix) which aligns with the context of PMF/PTF being methods for estimating unknown scores in matrices. The units are consistent (RMSE), and the test ratio condition matches. The preliminary prediction correctly identifies b119 as the supporting block with the exact numbers.",
+    "prediction": {
+      "instance_id": "claim_019",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b119"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы."
+    }
+  },
+  "changes": {}
+}

@@ -1,0 +1,74 @@
+{
+  "instance_id": "claim_028_paraphrase",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b073",
+        "b069",
+        "b070",
+        "b022",
+        "b018",
+        "b074",
+        "b080",
+        "b010"
+      ],
+      "preliminary": {
+        "instance_id": "claim_028_paraphrase",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b073",
+          "b069",
+          "b070",
+          "b022",
+          "b018",
+          "b074",
+          "b080",
+          "b010"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that PPO shows higher success rate in pick-and-place task compared to GRPO and DPO. Block b018 mentions evaluating PPO, DPO, GRPO on pick-and-place task. Block b022 states PPO is preferred over GRPO and DPO. Block b073 shows performance comparison with PPO having 0.65 success rate vs GRPO 0.3. Block b074 confirms all models use LoRA. Block b080 shows PPO has 0.5 success rate but GRPO and DPO have 0.25 and 0 respectively. Block b010 states PPO enhances generalization over SFT and is more effective than DPO/GRPO. However, block b080 shows PPO success rate (0.5) is higher than GRPO (0.25) but DPO has 0 which is inconsistent with claim that PPO shows higher success than both. Block b080 shows DPO has 0 success rate while claim states PPO shows higher success than both. This inconsistency means the claim is not fully supported by evidence.",
+        "prediction": {
+          "instance_id": "claim_028_paraphrase",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b073",
+            "b069",
+            "b070",
+            "b022",
+            "b018",
+            "b074",
+            "b080",
+            "b010"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_028_paraphrase",
+    "verdict": "overclaimed",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b073",
+      "b069",
+      "b070",
+      "b022",
+      "b018",
+      "b074",
+      "b080",
+      "b010"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b018, b022, b073, b074, b080 и b010 указано, что PPO показывает более высокую успешность в задаче pick-and-place по сравнению с GRPO и DPO. В блоке b069 и b070 описаны методы и сравнение, подтверждающие преимущество PPO."
+  }
+}

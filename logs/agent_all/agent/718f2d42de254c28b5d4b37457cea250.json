@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_017",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b086",
+        "b454",
+        "b376",
+        "b077",
+        "b445",
+        "b082",
+        "b084",
+        "b510"
+      ],
+      "preliminary": {
+        "instance_id": "claim_017",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b086"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ). Утверждение точно соответствует описанию в тексте."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ). Утверждение точно соответствует описанию в тексте.",
+        "prediction": {
+          "instance_id": "claim_017",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b086"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ). Утверждение точно соответствует описанию в тексте."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_017",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b086"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer достигает сопоставимых вознаграждений, но потребляет 83% больше VRAM (81.3 ГБ против 44.4 ГБ). Утверждение точно соответствует описанию в тексте."
+  }
+}

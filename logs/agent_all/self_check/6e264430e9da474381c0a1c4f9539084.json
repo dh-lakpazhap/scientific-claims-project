@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:30:11.204421+00:00",
+  "instance_id": "claim_011",
+  "paper_id": "P02",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b050\", \"kind\": \"text\", \"section\": \"4.2. OOD in Grounding (OODG)\", \"page\": 4, \"text\": \"Currently, there is no universally accepted definition for\\nOOD generalization in MLLMs. Traditional OOD gener-\\nalization approaches rely on artificially constructed distri-\\nbution shifts between training and test data. However, due\\nto the unknown nature of current MLLMs’ pre-training and\\nfine-tuning data, it is challenging to characterize the distri-\\nbution shifts between their training and test data.\"}, {\"bid\": \"b016\", \"kind\": \"text\", \"section\": \"1. Introduction\", \"page\": 2, \"text\": \"In OODG, given the lack of transparency regarding\\nMLLMs’ training data, we define distribution shift as the\\ndiscrepancy between few-shot examples (in-context learn-\\ning) and test samples. This definition reflects the real-world\\nusage of MLLMs, where users typically provide prompts\\nand examples before deployment, underscoring the impor-\\ntance of generalization based on given information.\"}, {\"bid\": \"b075\", \"kind\": \"caption\", \"section\": \"5.1. OOD in Object Detection\", \"page\": 7, \"text\": \"Table 3. Comparison of object detectors with different backbone and pretraining methods.\"}, {\"bid\": \"b087\", \"kind\": \"text\", \"section\": \"5.2. OOD in Grounding\", \"page\": 8, \"text\": \"These results highlight two critical conclusions:\\n1. Defining distribution shifts within the ICL phase is\\nboth valid and impactful. This aligns with typical MLLM\\nusage scenarios and is supported by our empirical findings,\\nwhich demonstrate the substantial influence of ICL distribu-\\ntion shifts on model performance. Notably, covariate shift,\\na non-adversarial and naturally occurring distribution shift,\\nclosely approximates real-world applications [94].\\nThe\\npresence of such shifts within ICL can lead to model per-\\nformance significantly below zero-shot levels, underscoring\\nthe importance of careful ICE data preparation and further\\nresearch to mitigate the negative impact of ICL distribution\\nshifts on generalization.\"}, {\"bid\": \"b011\", \"kind\": \"text\", \"section\": \"1. Introduction\", \"page\": 1, \"text\": \"Extensive literature demonstrates that when the indepen-\\ndent and identically distributed (IID) assumption between\\ntraining and test data is violated, existing models may\\nexperience significant performance degradation [27, 36,\\n79, 99].\\nEven current multimodal large language mod-\\nels (MLLMs)[1, 3, 15, 61, 73] exhibit limited out-of-\\ndistribution generalization capabilities, severely hindering\\ntheir usability and trustworthiness in specific domains [22,\\n86, 95].\"}, {\"bid\": \"b051\", \"kind\": \"text\", \"section\": \"4.2. OOD in Grounding (OODG)\", \"page\": 4, \"text\": \"Given the limited information available regarding the\\npre-training and fine-tuning data of many MLLMs, we pro-\\npose to define distribution shifts within the ICL stage. This\\napproach allows us to examine the generalization capabili-\\nties of MLLMs when there are distribution shifts between\\nthe ICE and the actual test samples. This setting is well-\\njustified, as MLLM parameters remain fixed in many appli-\\ncations, and defining distribution shifts during ICL enables\\nassessment of their generalization to diverse scenarios in\\nreal-world deployment. It is worth noting that COUNTS\\ncontains a sufficient amount of high-quality data to sup-\\nport fine-tuning the grounding capabilities of MLLMs. This\\nopens up the possibility of investigating the models’ gener-\\nalization abilities when distribution shifts occur between the\\nfine-tuning data and test data. However, this is not the pri-\\nmary focus of this work.\"}, {\"bid\": \"b186\", \"kind\": \"text\", \"section\": \"References\", \"page\": 11, \"text\": \"[69] Tal Ridnik, Emanuel Ben-Baruch, Asaf Noy, and Lihi\\nZelnik-Manor.\\nImagenet-21k pretraining for the masses.\"}, {\"bid\": \"b069\", \"kind\": \"text\", \"section\": \"5.1. OOD in Object Detection\", \"page\": 6, \"text\": \"In Table 3, we analyze the impact of pre-training data\\nand methods on the OOD generalization capabilities of ob-\\nject detectors. Our findings reveal that increasing the size of\\npre-training data or employing self-supervised pre-training\\nmethods does not yield significant improvements in gen-\\neralization. However, utilizing advanced training method-\\nologies can substantially enhance model performance. For\\ninstance, Sup_timm [82], when trained on the same data,\\nachieves a 2.67% absolute improvement in mean average\\nprecision (mAP) and an 18.9% relative improvement com-\\npared to traditional ImageNet pre-training.\"}], \"paper_id\": \"P02\", \"claim\": \"В исследованных авторами конфигурациях увеличение объёма данных предварительного обучения или использование предварительного обучения без учителя не приводит к значительному улучшению способности детекторов обобщать результаты на данные вне обучающего распределения.\", \"preliminary_prediction\": {\"instance_id\": \"claim_011\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b069\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_011\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b050\\\", \\\"b016\\\", \\\"b075\\\", \\\"b087\\\", \\\"b011\\\", \\\"b051\\\", \\\"b186\\\", \\\"b069\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_011",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b069"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение."
+  },
+  "candidate_bids": [
+    "b050",
+    "b016",
+    "b075",
+    "b087",
+    "b011",
+    "b051",
+    "b186",
+    "b069"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that increasing the volume of pre-training data or using unsupervised pre-training methods does not significantly improve the ability of detectors to generalize on out-of-distribution data. Block b069 explicitly states that increasing pre-training data size or using self-supervised pre-training methods does not yield significant improvements in generalization, which directly supports the claim. The claim is about detectors (object detectors), and block b069 specifically addresses object detectors in the context of OOD generalization, matching the claim's scope. The metric mentioned in the claim (generalization ability) aligns with the mAP metric discussed in b069. The block b069 also notes that advanced training methodologies (not just data size or unsupervised methods) can improve performance, but the claim focuses on the lack of improvement from data size or unsupervised methods, which is confirmed by b069.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_011\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b069\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-GAADFX7JRTUV5YWFIBPT4Q6GZL",
+      "object": "chat.completion",
+      "created": 1796923829,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that increasing the volume of pre-training data or using unsupervised pre-training methods does not significantly improve the ability of detectors to generalize on out-of-distribution data. Block b069 explicitly states that increasing pre-training data size or using self-supervised pre-training methods does not yield significant improvements in generalization, which directly supports the claim. The claim is about detectors (object detectors), and block b069 specifically addresses object detectors in the context of OOD generalization, matching the claim's scope. The metric mentioned in the claim (generalization ability) aligns with the mAP metric discussed in b069. The block b069 also notes that advanced training methodologies (not just data size or unsupervised methods) can improve performance, but the claim focuses on the lack of improvement from data size or unsupervised methods, which is confirmed by b069.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_011\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b069\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1915,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 336,
+        "total_tokens": 2251
+      }
+    },
+    "elapsed_seconds": 18.077999999999975,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1915,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 336,
+      "total_tokens": 2251
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that increasing the volume of pre-training data or using unsupervised pre-training methods does not significantly improve the ability of detectors to generalize on out-of-distribution data. Block b069 explicitly states that increasing pre-training data size or using self-supervised pre-training methods does not yield significant improvements in generalization, which directly supports the claim. The claim is about detectors (object detectors), and block b069 specifically addresses object detectors in the context of OOD generalization, matching the claim's scope. The metric mentioned in the claim (generalization ability) aligns with the mAP metric discussed in b069. The block b069 also notes that advanced training methodologies (not just data size or unsupervised methods) can improve performance, but the claim focuses on the lack of improvement from data size or unsupervised methods, which is confirmed by b069.",
+    "prediction": {
+      "instance_id": "claim_011",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b069"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b069 указано, что увеличение объёма предварительного обучения или использование методов без учителя не приводит к значительному улучшению обобщения детекторов на данные вне обучающего распределения, что прямо подтверждает утверждение."
+    }
+  },
+  "changes": {}
+}

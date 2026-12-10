@@ -1,0 +1,107 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T18:55:30.894899+00:00",
+  "instance_id": "claim_028_format",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b073\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 5, \"text\": \"4.1 RL algorithms: PPO, GRPO, DPO\"}, {\"bid\": \"b069\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Data Collector Environment 1.0 Interac\\u0001on Data Batch Data Batch Dataset Success Rate Quality PPO PPO (ORZ) 0.65 GRPO Group Rela\\u0001ve Generalized DPO-iter1 Advantage Advantage Es\\u0001mator DPO-iter2 Policy Policy Policy Policy Cri\\u0001c 0.3 0 250k 500k 750k 1M SFT DPO GRPO PPO Env. Steps (a) Overview of different fine-tuning methods (b) Performance comparison\"}, {\"bid\": \"b070\", \"kind\": \"caption\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Figure 3: Overview of VLA fine-tuning methods: SFT learns from offline demonstrations, whereas DPO, GRPO, and PPO use RL-based updates—employing preference alignment, group-relative advantage estimation, and standard actor-critic PPO with generalized advantage estimation (GAE), respectively; and performance comparison between different RL fine-tuning algorithms.\"}, {\"bid\": \"b022\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 3, \"text\": \"• Identify PPO as the preferred RL algorithm for VLA fine-tuning over GRPO and DPO, while also discuss key challenges in adapting these RL algorithms from LLM/VLM paradigms to the distinct requirements of VLAs.\"}, {\"bid\": \"b074\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 5, \"text\": \"Here, we consider three representative RL algorithms: PPO [Schulman et al., 2017], GRPO [Shao et al., 2024] and DPO [Rafailov et al., 2023, Zhang et al., 2024b]. All models are fine-tuned using Low-Rank Adaptation (LoRA) [Hu et al., 2022] with rank = 32.\"}, {\"bid\": \"b080\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 6, \"text\": \"Ac\\u0001on Tokens ... 1.0 Value Head 0.75 Last Transformer Block Success Rate 0.5 OpenVLA h-0 h-n 0.25 h-all ... Sep. AC 0 0 250k 500k 750k 1M Image Tokens Language Tokens Env. Steps (a) Model architecture of actor-critic OpenVLA (b) Performance comparison\"}, {\"bid\": \"b010\", \"kind\": \"text\", \"section\": \"Abstract\", \"page\": 2, \"text\": \"RL fine-tuning across diverse visual, semantic, and execution dimensions. Our extensive experiments reveal that RL fine-tuning, particularly with PPO, signifi- cantly enhances generalization in semantic understanding and execution robustness over SFT, while maintaining comparable visual robustness. We identify PPO as a more effective RL algorithm for VLAs than LLM-derived methods like DPO and GRPO. We also develop a simple recipe for efficient PPO training on VLAs, and demonstrate its practical utility for improving VLA generalization. The project page is at https://rlvla.github.io.\"}, {\"bid\": \"b193\", \"kind\": \"text\", \"section\": \"5.4 Dissecting RL’s contributions to generalization\", \"page\": 9, \"text\": \"Successful grasp Success! Consecutive grasp RL\"}], \"paper_id\": \"P05\", \"claim\": \"В проведённом сравнении методов дообучения OpenVLA на задаче захвата и переноса объекта PPO превосходит GRPO и DPO по успешности выполнения задачи.\", \"preliminary_prediction\": {\"instance_id\": \"claim_028_format\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b069\", \"b070\", \"b010\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_028_format\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b073\\\", \\\"b069\\\", \\\"b070\\\", \\\"b022\\\", \\\"b074\\\", \\\"b080\\\", \\\"b010\\\", \\\"b193\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_028_format",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b069",
+      "b070",
+      "b010"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами."
+  },
+  "candidate_bids": [
+    "b073",
+    "b069",
+    "b070",
+    "b022",
+    "b074",
+    "b080",
+    "b010",
+    "b193"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that PPO outperforms GRPO and DPO in task success rate for OpenVLA object grasp and transfer. Block b069 shows a performance comparison table with PPO at 0.65, GRPO at 0.3, and DPO at 0.0. Block b070 describes PPO as more effective than other methods. Block b010 states PPO significantly enhances generalization over SFT and other methods. All blocks confirm PPO's superior performance with clear numerical evidence and direct statements. The preliminary prediction correctly identifies the evidence blocks and aligns with the claim.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_028_format\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b069\", \"b070\", \"b010\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-QKT67F62FRYF7LSFGPOW6QKQCA",
+      "object": "chat.completion",
+      "created": 1796928948,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that PPO outperforms GRPO and DPO in task success rate for OpenVLA object grasp and transfer. Block b069 shows a performance comparison table with PPO at 0.65, GRPO at 0.3, and DPO at 0.0. Block b070 describes PPO as more effective than other methods. Block b010 states PPO significantly enhances generalization over SFT and other methods. All blocks confirm PPO's superior performance with clear numerical evidence and direct statements. The preliminary prediction correctly identifies the evidence blocks and aligns with the claim.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_028_format\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b069\", \"b070\", \"b010\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1703,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 322,
+        "total_tokens": 2025
+      }
+    },
+    "elapsed_seconds": 17.45300000000134,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1703,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 322,
+      "total_tokens": 2025
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that PPO outperforms GRPO and DPO in task success rate for OpenVLA object grasp and transfer. Block b069 shows a performance comparison table with PPO at 0.65, GRPO at 0.3, and DPO at 0.0. Block b070 describes PPO as more effective than other methods. Block b010 states PPO significantly enhances generalization over SFT and other methods. All blocks confirm PPO's superior performance with clear numerical evidence and direct statements. The preliminary prediction correctly identifies the evidence blocks and aligns with the claim.",
+    "prediction": {
+      "instance_id": "claim_028_format",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b069",
+        "b070",
+        "b010"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b069 приведена таблица сравнения методов, где PPO показывает успешность 0.65, GRPO — 0.3, DPO — 0.0. Блок b070 описывает, что PPO эффективнее других методов. Блок b010 утверждает, что PPO значительно улучшает обобщение по сравнению с SFT и другими методами."
+    }
+  },
+  "changes": {}
+}

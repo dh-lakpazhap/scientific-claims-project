@@ -1,0 +1,1012 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T17:30:01.803165+00:00",
+  "instance_id": "claim_011",
+  "paper_id": "P02",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "data",
+    "pretraining",
+    "training",
+    "results",
+    "distribution"
+  ],
+  "article_blocks_scanned": 231,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b050",
+    "b016",
+    "b075",
+    "b087",
+    "b011",
+    "b051",
+    "b186",
+    "b069"
+  ],
+  "selected_context_chars": 4428,
+  "ranking": [
+    {
+      "bid": "b050",
+      "score": 7.116971
+    },
+    {
+      "bid": "b016",
+      "score": 6.437057
+    },
+    {
+      "bid": "b075",
+      "score": 6.150278
+    },
+    {
+      "bid": "b087",
+      "score": 6.108485
+    },
+    {
+      "bid": "b011",
+      "score": 5.977398
+    },
+    {
+      "bid": "b051",
+      "score": 5.868509
+    },
+    {
+      "bid": "b186",
+      "score": 5.866557
+    },
+    {
+      "bid": "b069",
+      "score": 5.005221
+    },
+    {
+      "bid": "b008",
+      "score": 4.687852
+    },
+    {
+      "bid": "b084",
+      "score": 4.552588
+    },
+    {
+      "bid": "b033",
+      "score": 4.476221
+    },
+    {
+      "bid": "b037",
+      "score": 4.338006
+    },
+    {
+      "bid": "b085",
+      "score": 4.268192
+    },
+    {
+      "bid": "b062",
+      "score": 4.179702
+    },
+    {
+      "bid": "b089",
+      "score": 4.143433
+    },
+    {
+      "bid": "b066",
+      "score": 3.847573
+    },
+    {
+      "bid": "b074",
+      "score": 3.84555
+    },
+    {
+      "bid": "b038",
+      "score": 3.824553
+    },
+    {
+      "bid": "b077",
+      "score": 3.794158
+    },
+    {
+      "bid": "b072",
+      "score": 3.547885
+    },
+    {
+      "bid": "b202",
+      "score": 3.507398
+    },
+    {
+      "bid": "b040",
+      "score": 3.460602
+    },
+    {
+      "bid": "b032",
+      "score": 3.381955
+    },
+    {
+      "bid": "b046",
+      "score": 3.348663
+    },
+    {
+      "bid": "b003",
+      "score": 3.296687
+    },
+    {
+      "bid": "b068",
+      "score": 3.05208
+    },
+    {
+      "bid": "b080",
+      "score": 3.035594
+    },
+    {
+      "bid": "b058",
+      "score": 2.914857
+    },
+    {
+      "bid": "b015",
+      "score": 2.891543
+    },
+    {
+      "bid": "b096",
+      "score": 2.64071
+    },
+    {
+      "bid": "b022",
+      "score": 2.523693
+    },
+    {
+      "bid": "b198",
+      "score": 2.446536
+    },
+    {
+      "bid": "b052",
+      "score": 2.277027
+    },
+    {
+      "bid": "b082",
+      "score": 2.246461
+    },
+    {
+      "bid": "b166",
+      "score": 2.246461
+    },
+    {
+      "bid": "b127",
+      "score": 2.222051
+    },
+    {
+      "bid": "b155",
+      "score": 2.217327
+    },
+    {
+      "bid": "b167",
+      "score": 2.198166
+    },
+    {
+      "bid": "b035",
+      "score": 2.129485
+    },
+    {
+      "bid": "b047",
+      "score": 2.123376
+    },
+    {
+      "bid": "b063",
+      "score": 2.039068
+    },
+    {
+      "bid": "b064",
+      "score": 1.979978
+    },
+    {
+      "bid": "b081",
+      "score": 1.965737
+    },
+    {
+      "bid": "b013",
+      "score": 1.885182
+    },
+    {
+      "bid": "b086",
+      "score": 1.662166
+    },
+    {
+      "bid": "b023",
+      "score": 1.560685
+    },
+    {
+      "bid": "b091",
+      "score": 1.481538
+    },
+    {
+      "bid": "b029",
+      "score": 1.450023
+    },
+    {
+      "bid": "b027",
+      "score": 1.377295
+    },
+    {
+      "bid": "b007",
+      "score": 1.217027
+    },
+    {
+      "bid": "b026",
+      "score": 0.955462
+    },
+    {
+      "bid": "b001",
+      "score": 0.0
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b004",
+      "score": 0.0
+    },
+    {
+      "bid": "b005",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b009",
+      "score": 0.0
+    },
+    {
+      "bid": "b010",
+      "score": 0.0
+    },
+    {
+      "bid": "b012",
+      "score": 0.0
+    },
+    {
+      "bid": "b014",
+      "score": 0.0
+    },
+    {
+      "bid": "b017",
+      "score": 0.0
+    },
+    {
+      "bid": "b018",
+      "score": 0.0
+    },
+    {
+      "bid": "b019",
+      "score": 0.0
+    },
+    {
+      "bid": "b020",
+      "score": 0.0
+    },
+    {
+      "bid": "b021",
+      "score": 0.0
+    },
+    {
+      "bid": "b024",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b028",
+      "score": 0.0
+    },
+    {
+      "bid": "b030",
+      "score": 0.0
+    },
+    {
+      "bid": "b031",
+      "score": 0.0
+    },
+    {
+      "bid": "b034",
+      "score": 0.0
+    },
+    {
+      "bid": "b036",
+      "score": 0.0
+    },
+    {
+      "bid": "b039",
+      "score": 0.0
+    },
+    {
+      "bid": "b041",
+      "score": 0.0
+    },
+    {
+      "bid": "b042",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b048",
+      "score": 0.0
+    },
+    {
+      "bid": "b049",
+      "score": 0.0
+    },
+    {
+      "bid": "b053",
+      "score": 0.0
+    },
+    {
+      "bid": "b054",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b056",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b060",
+      "score": 0.0
+    },
+    {
+      "bid": "b061",
+      "score": 0.0
+    },
+    {
+      "bid": "b065",
+      "score": 0.0
+    },
+    {
+      "bid": "b067",
+      "score": 0.0
+    },
+    {
+      "bid": "b070",
+      "score": 0.0
+    },
+    {
+      "bid": "b071",
+      "score": 0.0
+    },
+    {
+      "bid": "b073",
+      "score": 0.0
+    },
+    {
+      "bid": "b076",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b079",
+      "score": 0.0
+    },
+    {
+      "bid": "b083",
+      "score": 0.0
+    },
+    {
+      "bid": "b088",
+      "score": 0.0
+    },
+    {
+      "bid": "b090",
+      "score": 0.0
+    },
+    {
+      "bid": "b092",
+      "score": 0.0
+    },
+    {
+      "bid": "b093",
+      "score": 0.0
+    },
+    {
+      "bid": "b094",
+      "score": 0.0
+    },
+    {
+      "bid": "b095",
+      "score": 0.0
+    },
+    {
+      "bid": "b097",
+      "score": 0.0
+    },
+    {
+      "bid": "b098",
+      "score": 0.0
+    },
+    {
+      "bid": "b099",
+      "score": 0.0
+    },
+    {
+      "bid": "b100",
+      "score": 0.0
+    },
+    {
+      "bid": "b101",
+      "score": 0.0
+    },
+    {
+      "bid": "b102",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b104",
+      "score": 0.0
+    },
+    {
+      "bid": "b105",
+      "score": 0.0
+    },
+    {
+      "bid": "b106",
+      "score": 0.0
+    },
+    {
+      "bid": "b107",
+      "score": 0.0
+    },
+    {
+      "bid": "b108",
+      "score": 0.0
+    },
+    {
+      "bid": "b109",
+      "score": 0.0
+    },
+    {
+      "bid": "b110",
+      "score": 0.0
+    },
+    {
+      "bid": "b111",
+      "score": 0.0
+    },
+    {
+      "bid": "b112",
+      "score": 0.0
+    },
+    {
+      "bid": "b113",
+      "score": 0.0
+    },
+    {
+      "bid": "b114",
+      "score": 0.0
+    },
+    {
+      "bid": "b115",
+      "score": 0.0
+    },
+    {
+      "bid": "b116",
+      "score": 0.0
+    },
+    {
+      "bid": "b117",
+      "score": 0.0
+    },
+    {
+      "bid": "b118",
+      "score": 0.0
+    },
+    {
+      "bid": "b119",
+      "score": 0.0
+    },
+    {
+      "bid": "b120",
+      "score": 0.0
+    },
+    {
+      "bid": "b121",
+      "score": 0.0
+    },
+    {
+      "bid": "b122",
+      "score": 0.0
+    },
+    {
+      "bid": "b123",
+      "score": 0.0
+    },
+    {
+      "bid": "b124",
+      "score": 0.0
+    },
+    {
+      "bid": "b125",
+      "score": 0.0
+    },
+    {
+      "bid": "b126",
+      "score": 0.0
+    },
+    {
+      "bid": "b128",
+      "score": 0.0
+    },
+    {
+      "bid": "b129",
+      "score": 0.0
+    },
+    {
+      "bid": "b130",
+      "score": 0.0
+    },
+    {
+      "bid": "b131",
+      "score": 0.0
+    },
+    {
+      "bid": "b132",
+      "score": 0.0
+    },
+    {
+      "bid": "b133",
+      "score": 0.0
+    },
+    {
+      "bid": "b134",
+      "score": 0.0
+    },
+    {
+      "bid": "b135",
+      "score": 0.0
+    },
+    {
+      "bid": "b136",
+      "score": 0.0
+    },
+    {
+      "bid": "b137",
+      "score": 0.0
+    },
+    {
+      "bid": "b138",
+      "score": 0.0
+    },
+    {
+      "bid": "b139",
+      "score": 0.0
+    },
+    {
+      "bid": "b140",
+      "score": 0.0
+    },
+    {
+      "bid": "b141",
+      "score": 0.0
+    },
+    {
+      "bid": "b142",
+      "score": 0.0
+    },
+    {
+      "bid": "b143",
+      "score": 0.0
+    },
+    {
+      "bid": "b144",
+      "score": 0.0
+    },
+    {
+      "bid": "b145",
+      "score": 0.0
+    },
+    {
+      "bid": "b146",
+      "score": 0.0
+    },
+    {
+      "bid": "b147",
+      "score": 0.0
+    },
+    {
+      "bid": "b148",
+      "score": 0.0
+    },
+    {
+      "bid": "b149",
+      "score": 0.0
+    },
+    {
+      "bid": "b150",
+      "score": 0.0
+    },
+    {
+      "bid": "b151",
+      "score": 0.0
+    },
+    {
+      "bid": "b152",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b156",
+      "score": 0.0
+    },
+    {
+      "bid": "b157",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b160",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b162",
+      "score": 0.0
+    },
+    {
+      "bid": "b163",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b165",
+      "score": 0.0
+    },
+    {
+      "bid": "b168",
+      "score": 0.0
+    },
+    {
+      "bid": "b169",
+      "score": 0.0
+    },
+    {
+      "bid": "b170",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b172",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b176",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b178",
+      "score": 0.0
+    },
+    {
+      "bid": "b179",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b181",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b183",
+      "score": 0.0
+    },
+    {
+      "bid": "b184",
+      "score": 0.0
+    },
+    {
+      "bid": "b185",
+      "score": 0.0
+    },
+    {
+      "bid": "b187",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b189",
+      "score": 0.0
+    },
+    {
+      "bid": "b190",
+      "score": 0.0
+    },
+    {
+      "bid": "b191",
+      "score": 0.0
+    },
+    {
+      "bid": "b192",
+      "score": 0.0
+    },
+    {
+      "bid": "b193",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b195",
+      "score": 0.0
+    },
+    {
+      "bid": "b196",
+      "score": 0.0
+    },
+    {
+      "bid": "b197",
+      "score": 0.0
+    },
+    {
+      "bid": "b199",
+      "score": 0.0
+    },
+    {
+      "bid": "b200",
+      "score": 0.0
+    },
+    {
+      "bid": "b201",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b204",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b210",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b212",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b214",
+      "score": 0.0
+    },
+    {
+      "bid": "b215",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b217",
+      "score": 0.0
+    },
+    {
+      "bid": "b218",
+      "score": 0.0
+    },
+    {
+      "bid": "b219",
+      "score": 0.0
+    },
+    {
+      "bid": "b220",
+      "score": 0.0
+    },
+    {
+      "bid": "b221",
+      "score": 0.0
+    },
+    {
+      "bid": "b222",
+      "score": 0.0
+    },
+    {
+      "bid": "b223",
+      "score": 0.0
+    },
+    {
+      "bid": "b224",
+      "score": 0.0
+    },
+    {
+      "bid": "b225",
+      "score": 0.0
+    },
+    {
+      "bid": "b226",
+      "score": 0.0
+    },
+    {
+      "bid": "b227",
+      "score": 0.0
+    },
+    {
+      "bid": "b228",
+      "score": 0.0
+    },
+    {
+      "bid": "b229",
+      "score": 0.0
+    },
+    {
+      "bid": "b230",
+      "score": 0.0
+    },
+    {
+      "bid": "b231",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b050",
+      "kind": "text",
+      "section": "4.2. OOD in Grounding (OODG)",
+      "page": 4,
+      "text": "Currently, there is no universally accepted definition for\nOOD generalization in MLLMs. Traditional OOD gener-\nalization approaches rely on artificially constructed distri-\nbution shifts between training and test data. However, due\nto the unknown nature of current MLLMs’ pre-training and\nfine-tuning data, it is challenging to characterize the distri-\nbution shifts between their training and test data."
+    },
+    {
+      "bid": "b016",
+      "kind": "text",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "In OODG, given the lack of transparency regarding\nMLLMs’ training data, we define distribution shift as the\ndiscrepancy between few-shot examples (in-context learn-\ning) and test samples. This definition reflects the real-world\nusage of MLLMs, where users typically provide prompts\nand examples before deployment, underscoring the impor-\ntance of generalization based on given information."
+    },
+    {
+      "bid": "b075",
+      "kind": "caption",
+      "section": "5.1. OOD in Object Detection",
+      "page": 7,
+      "text": "Table 3. Comparison of object detectors with different backbone and pretraining methods."
+    },
+    {
+      "bid": "b087",
+      "kind": "text",
+      "section": "5.2. OOD in Grounding",
+      "page": 8,
+      "text": "These results highlight two critical conclusions:\n1. Defining distribution shifts within the ICL phase is\nboth valid and impactful. This aligns with typical MLLM\nusage scenarios and is supported by our empirical findings,\nwhich demonstrate the substantial influence of ICL distribu-\ntion shifts on model performance. Notably, covariate shift,\na non-adversarial and naturally occurring distribution shift,\nclosely approximates real-world applications [94].\nThe\npresence of such shifts within ICL can lead to model per-\nformance significantly below zero-shot levels, underscoring\nthe importance of careful ICE data preparation and further\nresearch to mitigate the negative impact of ICL distribution\nshifts on generalization."
+    },
+    {
+      "bid": "b011",
+      "kind": "text",
+      "section": "1. Introduction",
+      "page": 1,
+      "text": "Extensive literature demonstrates that when the indepen-\ndent and identically distributed (IID) assumption between\ntraining and test data is violated, existing models may\nexperience significant performance degradation [27, 36,\n79, 99].\nEven current multimodal large language mod-\nels (MLLMs)[1, 3, 15, 61, 73] exhibit limited out-of-\ndistribution generalization capabilities, severely hindering\ntheir usability and trustworthiness in specific domains [22,\n86, 95]."
+    },
+    {
+      "bid": "b051",
+      "kind": "text",
+      "section": "4.2. OOD in Grounding (OODG)",
+      "page": 4,
+      "text": "Given the limited information available regarding the\npre-training and fine-tuning data of many MLLMs, we pro-\npose to define distribution shifts within the ICL stage. This\napproach allows us to examine the generalization capabili-\nties of MLLMs when there are distribution shifts between\nthe ICE and the actual test samples. This setting is well-\njustified, as MLLM parameters remain fixed in many appli-\ncations, and defining distribution shifts during ICL enables\nassessment of their generalization to diverse scenarios in\nreal-world deployment. It is worth noting that COUNTS\ncontains a sufficient amount of high-quality data to sup-\nport fine-tuning the grounding capabilities of MLLMs. This\nopens up the possibility of investigating the models’ gener-\nalization abilities when distribution shifts occur between the\nfine-tuning data and test data. However, this is not the pri-\nmary focus of this work."
+    },
+    {
+      "bid": "b186",
+      "kind": "text",
+      "section": "References",
+      "page": 11,
+      "text": "[69] Tal Ridnik, Emanuel Ben-Baruch, Asaf Noy, and Lihi\nZelnik-Manor.\nImagenet-21k pretraining for the masses."
+    },
+    {
+      "bid": "b069",
+      "kind": "text",
+      "section": "5.1. OOD in Object Detection",
+      "page": 6,
+      "text": "In Table 3, we analyze the impact of pre-training data\nand methods on the OOD generalization capabilities of ob-\nject detectors. Our findings reveal that increasing the size of\npre-training data or employing self-supervised pre-training\nmethods does not yield significant improvements in gen-\neralization. However, utilizing advanced training method-\nologies can substantially enhance model performance. For\ninstance, Sup_timm [82], when trained on the same data,\nachieves a 2.67% absolute improvement in mean average\nprecision (mAP) and an 18.9% relative improvement com-\npared to traditional ImageNet pre-training."
+    }
+  ]
+}

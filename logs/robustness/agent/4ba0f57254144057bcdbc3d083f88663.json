@@ -1,0 +1,59 @@
+{
+  "instance_id": "claim_008_format",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b010",
+        "b519",
+        "b089",
+        "b024",
+        "b015",
+        "b311",
+        "b069",
+        "b007"
+      ],
+      "preliminary": {
+        "instance_id": "claim_008_format",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b010",
+          "b089",
+          "b024"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В абстракте указано, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 подтверждает лучшую производительность PPO по сравнению с SFT в условиях OOD и тренировки. Введённая цель в абстракте соответствует утверждению."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that RL fine-tuning with PPO improves generalization in semantic understanding and execution robustness compared to SFT, while maintaining comparable visual robustness. Block b010 (Abstract) states that RL fine-tuning with PPO significantly enhances generalization in semantic understanding and execution robustness over SFT, while maintaining comparable visual robustness. Block b089 shows a performance comparison where PPO outperforms SFT in both training and OOD evaluation, particularly in success rate and accuracy metrics. Block b024 (Introduction) states the goal of demonstrating RL's superior generalization over SFT in semantic understanding and embodied execution for VLAs, while maintaining comparable visual robustness. The preliminary prediction correctly identifies b010, b089, and b024 as supporting evidence. The claim is fully supported by the provided blocks without contradictions or gaps.",
+        "prediction": {
+          "instance_id": "claim_008_format",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b010",
+            "b089",
+            "b024"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В абстракте указано, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 подтверждает лучшую производительность PPO по сравнению с SFT в условиях OOD и тренировки. Введённая цель в абстракте соответствует утверждению."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_008_format",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b010",
+      "b089",
+      "b024"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В абстракте указано, что RL fine-tuning с PPO значительно улучшает обобщение в семантическом понимании и устойчивость выполнения действий по сравнению с SFT, сохраняя сопоставимую визуальную устойчивость. График в b089 подтверждает лучшую производительность PPO по сравнению с SFT в условиях OOD и тренировки. Введённая цель в абстракте соответствует утверждению."
+  }
+}

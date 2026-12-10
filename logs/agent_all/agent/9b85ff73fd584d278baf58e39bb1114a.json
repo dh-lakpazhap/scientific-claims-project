@@ -1,0 +1,63 @@
+{
+  "instance_id": "claim_022",
+  "paper_id": "P02",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b086",
+        "b083",
+        "b077",
+        "b017",
+        "b080",
+        "b058",
+        "b073",
+        "b076"
+      ],
+      "preliminary": {
+        "instance_id": "claim_022",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b086",
+          "b083",
+          "b076"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице 4 (b083) и описании эксперимента (b076) указано, что в режиме zero-shot Gemini-1.5-Flash показывает 59,1% точности, а при добавлении двух примеров из того же распределения (ICL) точность растёт до 68,9%. Данные соответствуют утверждению."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that adding two examples from the same distribution as test data (ICL) increases Gemini-1.5-Flash's accuracy from 59.1% (zero-shot) to 68.9%. Block b086 states that in Visual Grounding task, average accuracy drops from 57.0% (zero-shot) to 28.0% (ICL with shifts) for Gemini-1.5-Flash. Block b083 shows that for Gemini-1.5-Flash, the 'Overall' accuracy is 0.082 (8.2%) in the table, which doesn't match the claim's 59.1% and 68.9%. Block b076 shows that in the 'Overall' column for Gemini-1.5-Flash, the accuracy is 0.591 (59.1%) in the first row (setting 1), which matches the zero-shot accuracy. However, the claim states that adding two examples (ICL) increases accuracy to 68.9%, but block b086 indicates that ICL with shifts leads to a drop from 57.0% to 28.0% for Gemini-1.5-Flash, which contradicts the claim. The claim's 68.9% figure is not found in the provided blocks. The table in b076 shows that for setting 1 (which is ICL with no shifts), Gemini-1.5-Flash has 59.1% accuracy, but the claim mentions adding two examples (ICL) which would be setting 2 or higher, and the accuracy for setting 2 is 0.591 (59.1%) for Gemini-1.5-Flash as well, not 68.9%. The claim's 68.9% figure is not supported by the provided blocks. The claim is overclaimed because the data shows that ICL with shifts (not the same distribution) leads to a drop in accuracy, not an increase.",
+        "prediction": {
+          "instance_id": "claim_022",
+          "verdict": "overclaimed",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b086",
+            "b083",
+            "b076"
+          ],
+          "issue_tags": [
+            "condition_mismatch"
+          ],
+          "rationale_short": "The claim states that adding two examples from the same distribution (ICL) increases accuracy from 59.1% to 68.9%, but block b086 shows that ICL with shifts (different distribution) causes a drop from 57.0% to 28.0% for Gemini-1.5-Flash, contradicting the claim's assertion of an increase. The 68.9% figure is not found in the provided blocks."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_022",
+    "verdict": "overclaimed",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b086",
+      "b083",
+      "b076"
+    ],
+    "issue_tags": [
+      "condition_mismatch"
+    ],
+    "rationale_short": "The claim states that adding two examples from the same distribution (ICL) increases accuracy from 59.1% to 68.9%, but block b086 shows that ICL with shifts (different distribution) causes a drop from 57.0% to 28.0% for Gemini-1.5-Flash, contradicting the claim's assertion of an increase. The 68.9% figure is not found in the provided blocks."
+  }
+}

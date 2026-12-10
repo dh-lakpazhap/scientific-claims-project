@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T18:52:45.938723+00:00",
+  "instance_id": "claim_017_paraphrase",
+  "paper_id": "P05",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b086\", \"kind\": \"text\", \"section\": \"4.2 Design factors of PPO\", \"page\": 6, \"text\": \"Shared actor-critic backbone.\\nSince PPO—and most modern RL methods—use an actor–critic\\nformulation [Konda and Tsitsiklis, 1999], we treat the pretrained VLA policy as the actor and attach\\na lightweight critic that estimates the state value V (s). To keep the architecture compact, the actor\\nand critic share the entire Transformer backbone; a three-layer MLP value head (see Fig. 4a) takes\\nthe hidden vector h0 produced by the final Transformer block [Vaswani et al., 2017] at the first\\naction-token position and regresses it to a scalar value. To verify its efficacy, we evaluated several\\ncritic designs. Feeding the value head with the first action-token embedding h0 produced the highest\\nand most stable returns, outperforming the last-token input hn and the concatenation [h0, . . . , hn]\\n(see Fig. 4b). A critic that uses its own Transformer backbone achieved comparable rewards but\\ntrained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB). These results confirm\\nthat a shared backbone with h0 is the most efficient choice.\"}, {\"bid\": \"b023\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 3, \"text\": \"• Develop an efficient PPO-based VLA fine-tuning recipe, enabled by a shared actor-critic\\nbackbone, VLA model warm-up, and minimal PPO training epochs.\"}, {\"bid\": \"b080\", \"kind\": \"text\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 6, \"text\": \"Ac\\u0001on Tokens\\n...\\n1.0\\nValue Head\\n0.75\\nLast Transformer Block\\nSuccess Rate\\n0.5\\nOpenVLA\\nh-0\\nh-n\\n0.25\\nh-all\\n...\\nSep. AC\\n0\\n0\\n250k\\n500k\\n750k\\n1M\\nImage Tokens\\nLanguage Tokens\\nEnv. Steps\\n(a) Model architecture of actor-critic OpenVLA\\n(b) Performance comparison\"}, {\"bid\": \"b081\", \"kind\": \"caption\", \"section\": \"4.1 RL algorithms: PPO, GRPO, DPO\", \"page\": 6, \"text\": \"Figure 4: PPO with shared actor-critic backbone, where V (s) is predicted by a three-layer MLP. We\\ncompare the performance of different critic designs, as well as a separate actor-critic architecture.\"}, {\"bid\": \"b070\", \"kind\": \"caption\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Figure 3: Overview of VLA fine-tuning methods: SFT learns from offline demonstrations, whereas\\nDPO, GRPO, and PPO use RL-based updates—employing preference alignment, group-relative\\nadvantage estimation, and standard actor-critic PPO with generalized advantage estimation (GAE),\\nrespectively; and performance comparison between different RL fine-tuning algorithms.\"}, {\"bid\": \"b069\", \"kind\": \"text\", \"section\": \"3.2 Vision-Language-Action models\", \"page\": 5, \"text\": \"Data\\nCollector\\nEnvironment\\n1.0\\nInterac\\u0001on\\nData Batch\\nData Batch\\nDataset\\nSuccess Rate\\nQuality\\nPPO\\nPPO (ORZ)\\n0.65\\nGRPO\\nGroup Rela\\u0001ve\\nGeneralized\\nDPO-iter1\\nAdvantage\\nAdvantage Es\\u0001mator\\nDPO-iter2\\nPolicy\\nPolicy\\nPolicy\\nPolicy\\nCri\\u0001c\\n0.3\\n0\\n250k\\n500k\\n750k\\n1M\\nSFT\\nDPO\\nGRPO\\nPPO\\nEnv. Steps\\n(a) Overview of different fine-tuning methods\\n(b) Performance comparison\"}, {\"bid\": \"b493\", \"kind\": \"text\", \"section\": \"B.4 Performance comparison on sim-to-real generalization\", \"page\": 27, \"text\": \"B.4\\nPerformance comparison on sim-to-real generalization\"}, {\"bid\": \"b502\", \"kind\": \"text\", \"section\": \"B.5 Performance comparison with action chunk\", \"page\": 28, \"text\": \"B.5\\nPerformance comparison with action chunk\"}], \"paper_id\": \"P05\", \"claim\": \"В сравнении архитектур PPO использование отдельного Transformer для критика обеспечивает примерно такое же вознаграждение, как общий backbone актора и критика, однако увеличивает расход VRAM на 83% — с 44,4 до 81,3 ГБ.\", \"preliminary_prediction\": {\"instance_id\": \"claim_017_paraphrase\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b086\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ).\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_017_paraphrase\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b086\\\", \\\"b023\\\", \\\"b080\\\", \\\"b081\\\", \\\"b070\\\", \\\"b069\\\", \\\"b493\\\", \\\"b502\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_017_paraphrase",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b086"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ)."
+  },
+  "candidate_bids": [
+    "b086",
+    "b023",
+    "b080",
+    "b081",
+    "b070",
+    "b069",
+    "b493",
+    "b502"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that using a separate Transformer for the critic provides comparable rewards but increases VRAM by 83% (from 44.4 GB to 81.3 GB). Block b086 explicitly states: 'A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB).' This matches the claim's numerical values and conditions. The preliminary prediction correctly identifies b086 as the supporting evidence and accurately describes the VRAM increase and reward comparison. No other blocks are needed to confirm this specific claim.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_017_paraphrase\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b086\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ).\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-SCWGZJWQEZMBDQGYV4K5GOLYAK",
+      "object": "chat.completion",
+      "created": 1796928782,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that using a separate Transformer for the critic provides comparable rewards but increases VRAM by 83% (from 44.4 GB to 81.3 GB). Block b086 explicitly states: 'A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB).' This matches the claim's numerical values and conditions. The preliminary prediction correctly identifies b086 as the supporting evidence and accurately describes the VRAM increase and reward comparison. No other blocks are needed to confirm this specific claim.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_017_paraphrase\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b086\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ).\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1811,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 279,
+        "total_tokens": 2090
+      }
+    },
+    "elapsed_seconds": 16.188000000000102,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1811,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 279,
+      "total_tokens": 2090
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that using a separate Transformer for the critic provides comparable rewards but increases VRAM by 83% (from 44.4 GB to 81.3 GB). Block b086 explicitly states: 'A critic that uses its own Transformer backbone achieved comparable rewards but trained 35 % slower and consumed 83 % more VRAM (81.3 GB vs. 44.4 GB).' This matches the claim's numerical values and conditions. The preliminary prediction correctly identifies b086 as the supporting evidence and accurately describes the VRAM increase and reward comparison. No other blocks are needed to confirm this specific claim.",
+    "prediction": {
+      "instance_id": "claim_017_paraphrase",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b086"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b086 указано, что критик с отдельным Transformer backbone обеспечивает сравнимые вознаграждения, но требует 83% больше VRAM (81.3 ГБ против 44.4 ГБ)."
+    }
+  },
+  "changes": {}
+}

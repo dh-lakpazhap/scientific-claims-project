@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_027",
+  "paper_id": "P04",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b124",
+        "b135",
+        "b565",
+        "b555",
+        "b127",
+        "b553",
+        "b539",
+        "b541"
+      ],
+      "preliminary": {
+        "instance_id": "claim_027",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b124"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b124 указано, что SSME с 20 размеченными и 1000 неразмеченными примерами достигает среднего ESS 539, в то время как ближайший метод достигает 110. Данные соответствуют утверждению без противоречий."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that SSME with 20 labeled and 1000 unlabeled examples achieves an average ESS of 539 for ECE estimation, while the next best method achieves 110 ESS. Block b124 explicitly states this comparison: 'With access to 20 labeled examples and 1000 unlabeled examples, SSME achieves an average ESS of 539 labeled examples for estimating ECE (averaging over tasks). In contrast, the next best approach achieves an ESS of 110 labeled examples.' This directly supports the claim without contradiction. Additional tables (b539, b541, b553, b555, b565) confirm SSME's superior performance across multiple metrics and datasets but do not contradict the specific ESS claim in b124. The claim's numerical values (539 vs 110) and conditions (20 labeled, 1000 unlabeled) match the block exactly.",
+        "prediction": {
+          "instance_id": "claim_027",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b124"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b124 указано, что SSME с 20 размеченными и 1000 неразмеченными примерами достигает среднего ESS 539, в то время как ближайший метод достигает 110. Данные соответствуют утверждению без противоречий."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_027",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b124"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b124 указано, что SSME с 20 размеченными и 1000 неразмеченными примерами достигает среднего ESS 539, в то время как ближайший метод достигает 110. Данные соответствуют утверждению без противоречий."
+  }
+}

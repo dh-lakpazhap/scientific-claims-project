@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_019",
+  "paper_id": "P01",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b119",
+        "b141",
+        "b118",
+        "b111",
+        "b121",
+        "b117",
+        "b299",
+        "b336"
+      ],
+      "preliminary": {
+        "instance_id": "claim_019",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b119"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that PTF achieves RMSE 0.290 at 90% test ratio, while PMF (Sep) has RMSE 0.327. Block b119 shows for Test Ratio: 90% PMF (Sep) has RMSE 0.327 and PTF has RMSE 0.290. The numbers match exactly as stated in the claim. The claim uses the term 'матрицы результатов' (result matrix) which aligns with the context of PMF/PTF being methods for estimating unknown scores in matrices. The units are consistent (RMSE), and the test ratio condition matches. The preliminary prediction correctly identifies b119 as the supporting block with the exact numbers.",
+        "prediction": {
+          "instance_id": "claim_019",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b119"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_019",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b119"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице b119 для Test Ratio: 90% PMF (Sep) имеет RMSE 0.327, а PTF имеет RMSE 0.290. Утверждение точно соответствует данным таблицы."
+  }
+}

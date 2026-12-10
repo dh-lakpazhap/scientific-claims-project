@@ -1,0 +1,62 @@
+{
+  "instance_id": "claim_008_paraphrase",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b023",
+        "b010",
+        "b007",
+        "b004",
+        "b091",
+        "b089",
+        "b001",
+        "b488"
+      ],
+      "preliminary": {
+        "instance_id": "claim_008_paraphrase",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b010",
+          "b007",
+          "b004",
+          "b089"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В абстракте указано, что PPO значительно улучшает обобщение в семантическом понимании и устойчивость к выполнению задач (RL:🙂 SFT☹), при этом сохраняя визуальную устойчивость (RL:😐 SFT:😐). Диаграмма b089 подтверждает превосходство PPO над SFT в условиях OOD (Unseen Objects, Receptacles, Tables)."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that PPO training improves instruction understanding and execution robustness compared to SFT while maintaining comparable visual robustness. The abstract (b010) states PPO significantly enhances semantic understanding and execution robustness over SFT with comparable visual robustness (RL:🙂 SFT☹ for semantics, RL:😃 SFT😫 for execution, RL:😐 SFT:😐 for vision). The visual robustness comparison is explicitly stated as 'comparable' (RL:😐 SFT:😐) in the abstract. The figure b089 shows PPO outperforms SFT in unseen objects, receptacles, and tables (OOD evaluation), which aligns with the claim's focus on instruction understanding and execution robustness. The claim's emphasis on 'comparable visual robustness' is directly supported by the abstract's visual comparison (RL:😐 SFT:😐). The preliminary prediction correctly identifies the relevant evidence blocks (b010, b007, b004, b089) and their alignment with the claim.",
+        "prediction": {
+          "instance_id": "claim_008_paraphrase",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b010",
+            "b007",
+            "b004",
+            "b089"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В абстракте указано, что PPO значительно улучшает обобщение в семантическом понимании и устойчивость к выполнению задач (RL:🙂 SFT☹), при этом сохраняя визуальную устойчивость (RL:😐 SFT:😐). Диаграмма b089 подтверждает превосходство PPO над SFT в условиях OOD (Unseen Objects, Receptacles, Tables)."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_008_paraphrase",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b010",
+      "b007",
+      "b004",
+      "b089"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В абстракте указано, что PPO значительно улучшает обобщение в семантическом понимании и устойчивость к выполнению задач (RL:🙂 SFT☹), при этом сохраняя визуальную устойчивость (RL:😐 SFT:😐). Диаграмма b089 подтверждает превосходство PPO над SFT в условиях OOD (Unseen Objects, Receptacles, Tables)."
+  }
+}

@@ -1,0 +1,2217 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T18:48:11.625663+00:00",
+  "instance_id": "claim_008_paraphrase",
+  "paper_id": "P05",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "sft",
+    "vla",
+    "ppo",
+    "training",
+    "generalization",
+    "instructions"
+  ],
+  "article_blocks_scanned": 532,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b023",
+    "b010",
+    "b007",
+    "b004",
+    "b091",
+    "b089",
+    "b001",
+    "b488"
+  ],
+  "selected_context_chars": 3596,
+  "ranking": [
+    {
+      "bid": "b023",
+      "score": 10.31686
+    },
+    {
+      "bid": "b010",
+      "score": 9.713045
+    },
+    {
+      "bid": "b007",
+      "score": 8.994559
+    },
+    {
+      "bid": "b004",
+      "score": 8.577352
+    },
+    {
+      "bid": "b091",
+      "score": 8.4448
+    },
+    {
+      "bid": "b089",
+      "score": 7.947887
+    },
+    {
+      "bid": "b001",
+      "score": 7.871524
+    },
+    {
+      "bid": "b488",
+      "score": 7.692044
+    },
+    {
+      "bid": "b070",
+      "score": 7.396149
+    },
+    {
+      "bid": "b017",
+      "score": 6.795179
+    },
+    {
+      "bid": "b005",
+      "score": 6.558431
+    },
+    {
+      "bid": "b147",
+      "score": 6.409801
+    },
+    {
+      "bid": "b082",
+      "score": 6.310209
+    },
+    {
+      "bid": "b021",
+      "score": 6.302706
+    },
+    {
+      "bid": "b187",
+      "score": 6.210376
+    },
+    {
+      "bid": "b484",
+      "score": 6.206594
+    },
+    {
+      "bid": "b519",
+      "score": 6.085038
+    },
+    {
+      "bid": "b024",
+      "score": 5.925683
+    },
+    {
+      "bid": "b462",
+      "score": 5.876793
+    },
+    {
+      "bid": "b150",
+      "score": 5.694668
+    },
+    {
+      "bid": "b101",
+      "score": 5.64299
+    },
+    {
+      "bid": "b015",
+      "score": 5.529252
+    },
+    {
+      "bid": "b311",
+      "score": 5.396566
+    },
+    {
+      "bid": "b277",
+      "score": 5.302498
+    },
+    {
+      "bid": "b069",
+      "score": 5.298822
+    },
+    {
+      "bid": "b031",
+      "score": 5.225694
+    },
+    {
+      "bid": "b022",
+      "score": 5.045056
+    },
+    {
+      "bid": "b217",
+      "score": 4.961303
+    },
+    {
+      "bid": "b528",
+      "score": 4.736329
+    },
+    {
+      "bid": "b012",
+      "score": 4.719372
+    },
+    {
+      "bid": "b035",
+      "score": 4.659236
+    },
+    {
+      "bid": "b088",
+      "score": 4.551137
+    },
+    {
+      "bid": "b026",
+      "score": 4.503968
+    },
+    {
+      "bid": "b084",
+      "score": 4.389048
+    },
+    {
+      "bid": "b493",
+      "score": 4.375062
+    },
+    {
+      "bid": "b073",
+      "score": 4.279847
+    },
+    {
+      "bid": "b483",
+      "score": 4.279847
+    },
+    {
+      "bid": "b485",
+      "score": 4.279847
+    },
+    {
+      "bid": "b151",
+      "score": 4.268852
+    },
+    {
+      "bid": "b461",
+      "score": 4.268852
+    },
+    {
+      "bid": "b093",
+      "score": 4.267855
+    },
+    {
+      "bid": "b013",
+      "score": 4.26125
+    },
+    {
+      "bid": "b071",
+      "score": 4.175948
+    },
+    {
+      "bid": "b148",
+      "score": 4.151989
+    },
+    {
+      "bid": "b189",
+      "score": 4.128245
+    },
+    {
+      "bid": "b195",
+      "score": 4.128245
+    },
+    {
+      "bid": "b200",
+      "score": 4.128245
+    },
+    {
+      "bid": "b210",
+      "score": 4.128245
+    },
+    {
+      "bid": "b490",
+      "score": 4.076974
+    },
+    {
+      "bid": "b515",
+      "score": 4.071185
+    },
+    {
+      "bid": "b497",
+      "score": 4.042706
+    },
+    {
+      "bid": "b362",
+      "score": 4.029017
+    },
+    {
+      "bid": "b185",
+      "score": 4.014181
+    },
+    {
+      "bid": "b215",
+      "score": 3.90707
+    },
+    {
+      "bid": "b072",
+      "score": 3.864262
+    },
+    {
+      "bid": "b027",
+      "score": 3.842507
+    },
+    {
+      "bid": "b514",
+      "score": 3.814415
+    },
+    {
+      "bid": "b501",
+      "score": 3.680709
+    },
+    {
+      "bid": "b463",
+      "score": 3.671223
+    },
+    {
+      "bid": "b083",
+      "score": 3.625522
+    },
+    {
+      "bid": "b361",
+      "score": 3.602938
+    },
+    {
+      "bid": "b018",
+      "score": 3.576524
+    },
+    {
+      "bid": "b019",
+      "score": 3.554632
+    },
+    {
+      "bid": "b486",
+      "score": 3.527224
+    },
+    {
+      "bid": "b100",
+      "score": 3.526933
+    },
+    {
+      "bid": "b431",
+      "score": 3.496827
+    },
+    {
+      "bid": "b526",
+      "score": 3.443395
+    },
+    {
+      "bid": "b098",
+      "score": 3.443341
+    },
+    {
+      "bid": "b455",
+      "score": 3.443341
+    },
+    {
+      "bid": "b242",
+      "score": 3.349896
+    },
+    {
+      "bid": "b495",
+      "score": 3.333249
+    },
+    {
+      "bid": "b496",
+      "score": 3.2959
+    },
+    {
+      "bid": "b481",
+      "score": 3.170812
+    },
+    {
+      "bid": "b509",
+      "score": 3.145167
+    },
+    {
+      "bid": "b471",
+      "score": 3.109278
+    },
+    {
+      "bid": "b014",
+      "score": 3.079113
+    },
+    {
+      "bid": "b505",
+      "score": 3.070804
+    },
+    {
+      "bid": "b040",
+      "score": 3.007695
+    },
+    {
+      "bid": "b414",
+      "score": 2.937308
+    },
+    {
+      "bid": "b367",
+      "score": 2.911522
+    },
+    {
+      "bid": "b465",
+      "score": 2.902945
+    },
+    {
+      "bid": "b470",
+      "score": 2.902945
+    },
+    {
+      "bid": "b352",
+      "score": 2.901571
+    },
+    {
+      "bid": "b508",
+      "score": 2.894518
+    },
+    {
+      "bid": "b075",
+      "score": 2.865531
+    },
+    {
+      "bid": "b152",
+      "score": 2.798001
+    },
+    {
+      "bid": "b218",
+      "score": 2.778614
+    },
+    {
+      "bid": "b234",
+      "score": 2.679714
+    },
+    {
+      "bid": "b410",
+      "score": 2.661806
+    },
+    {
+      "bid": "b081",
+      "score": 2.638609
+    },
+    {
+      "bid": "b522",
+      "score": 2.632297
+    },
+    {
+      "bid": "b090",
+      "score": 2.585453
+    },
+    {
+      "bid": "b149",
+      "score": 2.585453
+    },
+    {
+      "bid": "b506",
+      "score": 2.540246
+    },
+    {
+      "bid": "b511",
+      "score": 2.540246
+    },
+    {
+      "bid": "b498",
+      "score": 2.496594
+    },
+    {
+      "bid": "b301",
+      "score": 2.486071
+    },
+    {
+      "bid": "b313",
+      "score": 2.41623
+    },
+    {
+      "bid": "b016",
+      "score": 2.41364
+    },
+    {
+      "bid": "b255",
+      "score": 2.402492
+    },
+    {
+      "bid": "b523",
+      "score": 2.374196
+    },
+    {
+      "bid": "b074",
+      "score": 2.257669
+    },
+    {
+      "bid": "b256",
+      "score": 2.257669
+    },
+    {
+      "bid": "b457",
+      "score": 2.228523
+    },
+    {
+      "bid": "b480",
+      "score": 2.227956
+    },
+    {
+      "bid": "b225",
+      "score": 2.189031
+    },
+    {
+      "bid": "b099",
+      "score": 2.119994
+    },
+    {
+      "bid": "b236",
+      "score": 2.069779
+    },
+    {
+      "bid": "b079",
+      "score": 1.987953
+    },
+    {
+      "bid": "b146",
+      "score": 1.958189
+    },
+    {
+      "bid": "b494",
+      "score": 1.906788
+    },
+    {
+      "bid": "b085",
+      "score": 1.886311
+    },
+    {
+      "bid": "b504",
+      "score": 1.88069
+    },
+    {
+      "bid": "b029",
+      "score": 1.868289
+    },
+    {
+      "bid": "b447",
+      "score": 1.86585
+    },
+    {
+      "bid": "b472",
+      "score": 1.796346
+    },
+    {
+      "bid": "b086",
+      "score": 1.709977
+    },
+    {
+      "bid": "b446",
+      "score": 1.700991
+    },
+    {
+      "bid": "b349",
+      "score": 1.665501
+    },
+    {
+      "bid": "b430",
+      "score": 1.593145
+    },
+    {
+      "bid": "b499",
+      "score": 1.415428
+    },
+    {
+      "bid": "b524",
+      "score": 1.415428
+    },
+    {
+      "bid": "b087",
+      "score": 1.311183
+    },
+    {
+      "bid": "b034",
+      "score": 1.294771
+    },
+    {
+      "bid": "b068",
+      "score": 1.269652
+    },
+    {
+      "bid": "b531",
+      "score": 1.198778
+    },
+    {
+      "bid": "b510",
+      "score": 0.936146
+    },
+    {
+      "bid": "b097",
+      "score": 0.66705
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b003",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b008",
+      "score": 0.0
+    },
+    {
+      "bid": "b009",
+      "score": 0.0
+    },
+    {
+      "bid": "b011",
+      "score": 0.0
+    },
+    {
+      "bid": "b020",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b028",
+      "score": 0.0
+    },
+    {
+      "bid": "b030",
+      "score": 0.0
+    },
+    {
+      "bid": "b032",
+      "score": 0.0
+    },
+    {
+      "bid": "b033",
+      "score": 0.0
+    },
+    {
+      "bid": "b036",
+      "score": 0.0
+    },
+    {
+      "bid": "b037",
+      "score": 0.0
+    },
+    {
+      "bid": "b038",
+      "score": 0.0
+    },
+    {
+      "bid": "b039",
+      "score": 0.0
+    },
+    {
+      "bid": "b041",
+      "score": 0.0
+    },
+    {
+      "bid": "b042",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b046",
+      "score": 0.0
+    },
+    {
+      "bid": "b047",
+      "score": 0.0
+    },
+    {
+      "bid": "b048",
+      "score": 0.0
+    },
+    {
+      "bid": "b049",
+      "score": 0.0
+    },
+    {
+      "bid": "b050",
+      "score": 0.0
+    },
+    {
+      "bid": "b051",
+      "score": 0.0
+    },
+    {
+      "bid": "b052",
+      "score": 0.0
+    },
+    {
+      "bid": "b053",
+      "score": 0.0
+    },
+    {
+      "bid": "b054",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b056",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b058",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b060",
+      "score": 0.0
+    },
+    {
+      "bid": "b061",
+      "score": 0.0
+    },
+    {
+      "bid": "b062",
+      "score": 0.0
+    },
+    {
+      "bid": "b063",
+      "score": 0.0
+    },
+    {
+      "bid": "b064",
+      "score": 0.0
+    },
+    {
+      "bid": "b065",
+      "score": 0.0
+    },
+    {
+      "bid": "b066",
+      "score": 0.0
+    },
+    {
+      "bid": "b067",
+      "score": 0.0
+    },
+    {
+      "bid": "b076",
+      "score": 0.0
+    },
+    {
+      "bid": "b077",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b080",
+      "score": 0.0
+    },
+    {
+      "bid": "b092",
+      "score": 0.0
+    },
+    {
+      "bid": "b094",
+      "score": 0.0
+    },
+    {
+      "bid": "b095",
+      "score": 0.0
+    },
+    {
+      "bid": "b096",
+      "score": 0.0
+    },
+    {
+      "bid": "b102",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b104",
+      "score": 0.0
+    },
+    {
+      "bid": "b105",
+      "score": 0.0
+    },
+    {
+      "bid": "b106",
+      "score": 0.0
+    },
+    {
+      "bid": "b107",
+      "score": 0.0
+    },
+    {
+      "bid": "b108",
+      "score": 0.0
+    },
+    {
+      "bid": "b109",
+      "score": 0.0
+    },
+    {
+      "bid": "b110",
+      "score": 0.0
+    },
+    {
+      "bid": "b111",
+      "score": 0.0
+    },
+    {
+      "bid": "b112",
+      "score": 0.0
+    },
+    {
+      "bid": "b113",
+      "score": 0.0
+    },
+    {
+      "bid": "b114",
+      "score": 0.0
+    },
+    {
+      "bid": "b115",
+      "score": 0.0
+    },
+    {
+      "bid": "b116",
+      "score": 0.0
+    },
+    {
+      "bid": "b117",
+      "score": 0.0
+    },
+    {
+      "bid": "b118",
+      "score": 0.0
+    },
+    {
+      "bid": "b119",
+      "score": 0.0
+    },
+    {
+      "bid": "b120",
+      "score": 0.0
+    },
+    {
+      "bid": "b121",
+      "score": 0.0
+    },
+    {
+      "bid": "b122",
+      "score": 0.0
+    },
+    {
+      "bid": "b123",
+      "score": 0.0
+    },
+    {
+      "bid": "b124",
+      "score": 0.0
+    },
+    {
+      "bid": "b125",
+      "score": 0.0
+    },
+    {
+      "bid": "b126",
+      "score": 0.0
+    },
+    {
+      "bid": "b127",
+      "score": 0.0
+    },
+    {
+      "bid": "b128",
+      "score": 0.0
+    },
+    {
+      "bid": "b129",
+      "score": 0.0
+    },
+    {
+      "bid": "b130",
+      "score": 0.0
+    },
+    {
+      "bid": "b131",
+      "score": 0.0
+    },
+    {
+      "bid": "b132",
+      "score": 0.0
+    },
+    {
+      "bid": "b133",
+      "score": 0.0
+    },
+    {
+      "bid": "b134",
+      "score": 0.0
+    },
+    {
+      "bid": "b135",
+      "score": 0.0
+    },
+    {
+      "bid": "b136",
+      "score": 0.0
+    },
+    {
+      "bid": "b137",
+      "score": 0.0
+    },
+    {
+      "bid": "b138",
+      "score": 0.0
+    },
+    {
+      "bid": "b139",
+      "score": 0.0
+    },
+    {
+      "bid": "b140",
+      "score": 0.0
+    },
+    {
+      "bid": "b141",
+      "score": 0.0
+    },
+    {
+      "bid": "b142",
+      "score": 0.0
+    },
+    {
+      "bid": "b143",
+      "score": 0.0
+    },
+    {
+      "bid": "b144",
+      "score": 0.0
+    },
+    {
+      "bid": "b145",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b155",
+      "score": 0.0
+    },
+    {
+      "bid": "b156",
+      "score": 0.0
+    },
+    {
+      "bid": "b157",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b160",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b162",
+      "score": 0.0
+    },
+    {
+      "bid": "b163",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b165",
+      "score": 0.0
+    },
+    {
+      "bid": "b166",
+      "score": 0.0
+    },
+    {
+      "bid": "b167",
+      "score": 0.0
+    },
+    {
+      "bid": "b168",
+      "score": 0.0
+    },
+    {
+      "bid": "b169",
+      "score": 0.0
+    },
+    {
+      "bid": "b170",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b172",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b176",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b178",
+      "score": 0.0
+    },
+    {
+      "bid": "b179",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b181",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b183",
+      "score": 0.0
+    },
+    {
+      "bid": "b184",
+      "score": 0.0
+    },
+    {
+      "bid": "b186",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b190",
+      "score": 0.0
+    },
+    {
+      "bid": "b191",
+      "score": 0.0
+    },
+    {
+      "bid": "b192",
+      "score": 0.0
+    },
+    {
+      "bid": "b193",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b196",
+      "score": 0.0
+    },
+    {
+      "bid": "b197",
+      "score": 0.0
+    },
+    {
+      "bid": "b198",
+      "score": 0.0
+    },
+    {
+      "bid": "b199",
+      "score": 0.0
+    },
+    {
+      "bid": "b201",
+      "score": 0.0
+    },
+    {
+      "bid": "b202",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b204",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b212",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b214",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b219",
+      "score": 0.0
+    },
+    {
+      "bid": "b220",
+      "score": 0.0
+    },
+    {
+      "bid": "b221",
+      "score": 0.0
+    },
+    {
+      "bid": "b222",
+      "score": 0.0
+    },
+    {
+      "bid": "b223",
+      "score": 0.0
+    },
+    {
+      "bid": "b224",
+      "score": 0.0
+    },
+    {
+      "bid": "b226",
+      "score": 0.0
+    },
+    {
+      "bid": "b227",
+      "score": 0.0
+    },
+    {
+      "bid": "b228",
+      "score": 0.0
+    },
+    {
+      "bid": "b229",
+      "score": 0.0
+    },
+    {
+      "bid": "b230",
+      "score": 0.0
+    },
+    {
+      "bid": "b231",
+      "score": 0.0
+    },
+    {
+      "bid": "b232",
+      "score": 0.0
+    },
+    {
+      "bid": "b233",
+      "score": 0.0
+    },
+    {
+      "bid": "b235",
+      "score": 0.0
+    },
+    {
+      "bid": "b237",
+      "score": 0.0
+    },
+    {
+      "bid": "b238",
+      "score": 0.0
+    },
+    {
+      "bid": "b239",
+      "score": 0.0
+    },
+    {
+      "bid": "b240",
+      "score": 0.0
+    },
+    {
+      "bid": "b241",
+      "score": 0.0
+    },
+    {
+      "bid": "b243",
+      "score": 0.0
+    },
+    {
+      "bid": "b244",
+      "score": 0.0
+    },
+    {
+      "bid": "b245",
+      "score": 0.0
+    },
+    {
+      "bid": "b246",
+      "score": 0.0
+    },
+    {
+      "bid": "b247",
+      "score": 0.0
+    },
+    {
+      "bid": "b248",
+      "score": 0.0
+    },
+    {
+      "bid": "b249",
+      "score": 0.0
+    },
+    {
+      "bid": "b250",
+      "score": 0.0
+    },
+    {
+      "bid": "b251",
+      "score": 0.0
+    },
+    {
+      "bid": "b252",
+      "score": 0.0
+    },
+    {
+      "bid": "b253",
+      "score": 0.0
+    },
+    {
+      "bid": "b254",
+      "score": 0.0
+    },
+    {
+      "bid": "b257",
+      "score": 0.0
+    },
+    {
+      "bid": "b258",
+      "score": 0.0
+    },
+    {
+      "bid": "b259",
+      "score": 0.0
+    },
+    {
+      "bid": "b260",
+      "score": 0.0
+    },
+    {
+      "bid": "b261",
+      "score": 0.0
+    },
+    {
+      "bid": "b262",
+      "score": 0.0
+    },
+    {
+      "bid": "b263",
+      "score": 0.0
+    },
+    {
+      "bid": "b264",
+      "score": 0.0
+    },
+    {
+      "bid": "b265",
+      "score": 0.0
+    },
+    {
+      "bid": "b266",
+      "score": 0.0
+    },
+    {
+      "bid": "b267",
+      "score": 0.0
+    },
+    {
+      "bid": "b268",
+      "score": 0.0
+    },
+    {
+      "bid": "b269",
+      "score": 0.0
+    },
+    {
+      "bid": "b270",
+      "score": 0.0
+    },
+    {
+      "bid": "b271",
+      "score": 0.0
+    },
+    {
+      "bid": "b272",
+      "score": 0.0
+    },
+    {
+      "bid": "b273",
+      "score": 0.0
+    },
+    {
+      "bid": "b274",
+      "score": 0.0
+    },
+    {
+      "bid": "b275",
+      "score": 0.0
+    },
+    {
+      "bid": "b276",
+      "score": 0.0
+    },
+    {
+      "bid": "b278",
+      "score": 0.0
+    },
+    {
+      "bid": "b279",
+      "score": 0.0
+    },
+    {
+      "bid": "b280",
+      "score": 0.0
+    },
+    {
+      "bid": "b281",
+      "score": 0.0
+    },
+    {
+      "bid": "b282",
+      "score": 0.0
+    },
+    {
+      "bid": "b283",
+      "score": 0.0
+    },
+    {
+      "bid": "b284",
+      "score": 0.0
+    },
+    {
+      "bid": "b285",
+      "score": 0.0
+    },
+    {
+      "bid": "b286",
+      "score": 0.0
+    },
+    {
+      "bid": "b287",
+      "score": 0.0
+    },
+    {
+      "bid": "b288",
+      "score": 0.0
+    },
+    {
+      "bid": "b289",
+      "score": 0.0
+    },
+    {
+      "bid": "b290",
+      "score": 0.0
+    },
+    {
+      "bid": "b291",
+      "score": 0.0
+    },
+    {
+      "bid": "b292",
+      "score": 0.0
+    },
+    {
+      "bid": "b293",
+      "score": 0.0
+    },
+    {
+      "bid": "b294",
+      "score": 0.0
+    },
+    {
+      "bid": "b295",
+      "score": 0.0
+    },
+    {
+      "bid": "b296",
+      "score": 0.0
+    },
+    {
+      "bid": "b297",
+      "score": 0.0
+    },
+    {
+      "bid": "b298",
+      "score": 0.0
+    },
+    {
+      "bid": "b299",
+      "score": 0.0
+    },
+    {
+      "bid": "b300",
+      "score": 0.0
+    },
+    {
+      "bid": "b302",
+      "score": 0.0
+    },
+    {
+      "bid": "b303",
+      "score": 0.0
+    },
+    {
+      "bid": "b304",
+      "score": 0.0
+    },
+    {
+      "bid": "b305",
+      "score": 0.0
+    },
+    {
+      "bid": "b306",
+      "score": 0.0
+    },
+    {
+      "bid": "b307",
+      "score": 0.0
+    },
+    {
+      "bid": "b308",
+      "score": 0.0
+    },
+    {
+      "bid": "b309",
+      "score": 0.0
+    },
+    {
+      "bid": "b310",
+      "score": 0.0
+    },
+    {
+      "bid": "b312",
+      "score": 0.0
+    },
+    {
+      "bid": "b314",
+      "score": 0.0
+    },
+    {
+      "bid": "b315",
+      "score": 0.0
+    },
+    {
+      "bid": "b316",
+      "score": 0.0
+    },
+    {
+      "bid": "b317",
+      "score": 0.0
+    },
+    {
+      "bid": "b318",
+      "score": 0.0
+    },
+    {
+      "bid": "b319",
+      "score": 0.0
+    },
+    {
+      "bid": "b320",
+      "score": 0.0
+    },
+    {
+      "bid": "b321",
+      "score": 0.0
+    },
+    {
+      "bid": "b322",
+      "score": 0.0
+    },
+    {
+      "bid": "b323",
+      "score": 0.0
+    },
+    {
+      "bid": "b324",
+      "score": 0.0
+    },
+    {
+      "bid": "b325",
+      "score": 0.0
+    },
+    {
+      "bid": "b326",
+      "score": 0.0
+    },
+    {
+      "bid": "b327",
+      "score": 0.0
+    },
+    {
+      "bid": "b328",
+      "score": 0.0
+    },
+    {
+      "bid": "b329",
+      "score": 0.0
+    },
+    {
+      "bid": "b330",
+      "score": 0.0
+    },
+    {
+      "bid": "b331",
+      "score": 0.0
+    },
+    {
+      "bid": "b332",
+      "score": 0.0
+    },
+    {
+      "bid": "b333",
+      "score": 0.0
+    },
+    {
+      "bid": "b334",
+      "score": 0.0
+    },
+    {
+      "bid": "b335",
+      "score": 0.0
+    },
+    {
+      "bid": "b336",
+      "score": 0.0
+    },
+    {
+      "bid": "b337",
+      "score": 0.0
+    },
+    {
+      "bid": "b338",
+      "score": 0.0
+    },
+    {
+      "bid": "b339",
+      "score": 0.0
+    },
+    {
+      "bid": "b340",
+      "score": 0.0
+    },
+    {
+      "bid": "b341",
+      "score": 0.0
+    },
+    {
+      "bid": "b342",
+      "score": 0.0
+    },
+    {
+      "bid": "b343",
+      "score": 0.0
+    },
+    {
+      "bid": "b344",
+      "score": 0.0
+    },
+    {
+      "bid": "b345",
+      "score": 0.0
+    },
+    {
+      "bid": "b346",
+      "score": 0.0
+    },
+    {
+      "bid": "b347",
+      "score": 0.0
+    },
+    {
+      "bid": "b348",
+      "score": 0.0
+    },
+    {
+      "bid": "b350",
+      "score": 0.0
+    },
+    {
+      "bid": "b351",
+      "score": 0.0
+    },
+    {
+      "bid": "b353",
+      "score": 0.0
+    },
+    {
+      "bid": "b354",
+      "score": 0.0
+    },
+    {
+      "bid": "b355",
+      "score": 0.0
+    },
+    {
+      "bid": "b356",
+      "score": 0.0
+    },
+    {
+      "bid": "b357",
+      "score": 0.0
+    },
+    {
+      "bid": "b358",
+      "score": 0.0
+    },
+    {
+      "bid": "b359",
+      "score": 0.0
+    },
+    {
+      "bid": "b360",
+      "score": 0.0
+    },
+    {
+      "bid": "b363",
+      "score": 0.0
+    },
+    {
+      "bid": "b364",
+      "score": 0.0
+    },
+    {
+      "bid": "b365",
+      "score": 0.0
+    },
+    {
+      "bid": "b366",
+      "score": 0.0
+    },
+    {
+      "bid": "b368",
+      "score": 0.0
+    },
+    {
+      "bid": "b369",
+      "score": 0.0
+    },
+    {
+      "bid": "b370",
+      "score": 0.0
+    },
+    {
+      "bid": "b371",
+      "score": 0.0
+    },
+    {
+      "bid": "b372",
+      "score": 0.0
+    },
+    {
+      "bid": "b373",
+      "score": 0.0
+    },
+    {
+      "bid": "b374",
+      "score": 0.0
+    },
+    {
+      "bid": "b375",
+      "score": 0.0
+    },
+    {
+      "bid": "b376",
+      "score": 0.0
+    },
+    {
+      "bid": "b377",
+      "score": 0.0
+    },
+    {
+      "bid": "b378",
+      "score": 0.0
+    },
+    {
+      "bid": "b379",
+      "score": 0.0
+    },
+    {
+      "bid": "b380",
+      "score": 0.0
+    },
+    {
+      "bid": "b381",
+      "score": 0.0
+    },
+    {
+      "bid": "b382",
+      "score": 0.0
+    },
+    {
+      "bid": "b383",
+      "score": 0.0
+    },
+    {
+      "bid": "b384",
+      "score": 0.0
+    },
+    {
+      "bid": "b385",
+      "score": 0.0
+    },
+    {
+      "bid": "b386",
+      "score": 0.0
+    },
+    {
+      "bid": "b387",
+      "score": 0.0
+    },
+    {
+      "bid": "b388",
+      "score": 0.0
+    },
+    {
+      "bid": "b389",
+      "score": 0.0
+    },
+    {
+      "bid": "b390",
+      "score": 0.0
+    },
+    {
+      "bid": "b391",
+      "score": 0.0
+    },
+    {
+      "bid": "b392",
+      "score": 0.0
+    },
+    {
+      "bid": "b393",
+      "score": 0.0
+    },
+    {
+      "bid": "b394",
+      "score": 0.0
+    },
+    {
+      "bid": "b395",
+      "score": 0.0
+    },
+    {
+      "bid": "b396",
+      "score": 0.0
+    },
+    {
+      "bid": "b397",
+      "score": 0.0
+    },
+    {
+      "bid": "b398",
+      "score": 0.0
+    },
+    {
+      "bid": "b399",
+      "score": 0.0
+    },
+    {
+      "bid": "b400",
+      "score": 0.0
+    },
+    {
+      "bid": "b401",
+      "score": 0.0
+    },
+    {
+      "bid": "b402",
+      "score": 0.0
+    },
+    {
+      "bid": "b403",
+      "score": 0.0
+    },
+    {
+      "bid": "b404",
+      "score": 0.0
+    },
+    {
+      "bid": "b405",
+      "score": 0.0
+    },
+    {
+      "bid": "b406",
+      "score": 0.0
+    },
+    {
+      "bid": "b407",
+      "score": 0.0
+    },
+    {
+      "bid": "b408",
+      "score": 0.0
+    },
+    {
+      "bid": "b409",
+      "score": 0.0
+    },
+    {
+      "bid": "b411",
+      "score": 0.0
+    },
+    {
+      "bid": "b412",
+      "score": 0.0
+    },
+    {
+      "bid": "b413",
+      "score": 0.0
+    },
+    {
+      "bid": "b415",
+      "score": 0.0
+    },
+    {
+      "bid": "b416",
+      "score": 0.0
+    },
+    {
+      "bid": "b417",
+      "score": 0.0
+    },
+    {
+      "bid": "b418",
+      "score": 0.0
+    },
+    {
+      "bid": "b419",
+      "score": 0.0
+    },
+    {
+      "bid": "b420",
+      "score": 0.0
+    },
+    {
+      "bid": "b421",
+      "score": 0.0
+    },
+    {
+      "bid": "b422",
+      "score": 0.0
+    },
+    {
+      "bid": "b423",
+      "score": 0.0
+    },
+    {
+      "bid": "b424",
+      "score": 0.0
+    },
+    {
+      "bid": "b425",
+      "score": 0.0
+    },
+    {
+      "bid": "b426",
+      "score": 0.0
+    },
+    {
+      "bid": "b427",
+      "score": 0.0
+    },
+    {
+      "bid": "b428",
+      "score": 0.0
+    },
+    {
+      "bid": "b429",
+      "score": 0.0
+    },
+    {
+      "bid": "b432",
+      "score": 0.0
+    },
+    {
+      "bid": "b433",
+      "score": 0.0
+    },
+    {
+      "bid": "b434",
+      "score": 0.0
+    },
+    {
+      "bid": "b435",
+      "score": 0.0
+    },
+    {
+      "bid": "b436",
+      "score": 0.0
+    },
+    {
+      "bid": "b437",
+      "score": 0.0
+    },
+    {
+      "bid": "b438",
+      "score": 0.0
+    },
+    {
+      "bid": "b439",
+      "score": 0.0
+    },
+    {
+      "bid": "b440",
+      "score": 0.0
+    },
+    {
+      "bid": "b441",
+      "score": 0.0
+    },
+    {
+      "bid": "b442",
+      "score": 0.0
+    },
+    {
+      "bid": "b443",
+      "score": 0.0
+    },
+    {
+      "bid": "b444",
+      "score": 0.0
+    },
+    {
+      "bid": "b445",
+      "score": 0.0
+    },
+    {
+      "bid": "b448",
+      "score": 0.0
+    },
+    {
+      "bid": "b449",
+      "score": 0.0
+    },
+    {
+      "bid": "b450",
+      "score": 0.0
+    },
+    {
+      "bid": "b451",
+      "score": 0.0
+    },
+    {
+      "bid": "b452",
+      "score": 0.0
+    },
+    {
+      "bid": "b453",
+      "score": 0.0
+    },
+    {
+      "bid": "b454",
+      "score": 0.0
+    },
+    {
+      "bid": "b456",
+      "score": 0.0
+    },
+    {
+      "bid": "b458",
+      "score": 0.0
+    },
+    {
+      "bid": "b459",
+      "score": 0.0
+    },
+    {
+      "bid": "b460",
+      "score": 0.0
+    },
+    {
+      "bid": "b464",
+      "score": 0.0
+    },
+    {
+      "bid": "b466",
+      "score": 0.0
+    },
+    {
+      "bid": "b467",
+      "score": 0.0
+    },
+    {
+      "bid": "b468",
+      "score": 0.0
+    },
+    {
+      "bid": "b469",
+      "score": 0.0
+    },
+    {
+      "bid": "b473",
+      "score": 0.0
+    },
+    {
+      "bid": "b474",
+      "score": 0.0
+    },
+    {
+      "bid": "b475",
+      "score": 0.0
+    },
+    {
+      "bid": "b476",
+      "score": 0.0
+    },
+    {
+      "bid": "b477",
+      "score": 0.0
+    },
+    {
+      "bid": "b478",
+      "score": 0.0
+    },
+    {
+      "bid": "b479",
+      "score": 0.0
+    },
+    {
+      "bid": "b482",
+      "score": 0.0
+    },
+    {
+      "bid": "b487",
+      "score": 0.0
+    },
+    {
+      "bid": "b489",
+      "score": 0.0
+    },
+    {
+      "bid": "b491",
+      "score": 0.0
+    },
+    {
+      "bid": "b492",
+      "score": 0.0
+    },
+    {
+      "bid": "b500",
+      "score": 0.0
+    },
+    {
+      "bid": "b502",
+      "score": 0.0
+    },
+    {
+      "bid": "b503",
+      "score": 0.0
+    },
+    {
+      "bid": "b507",
+      "score": 0.0
+    },
+    {
+      "bid": "b512",
+      "score": 0.0
+    },
+    {
+      "bid": "b513",
+      "score": 0.0
+    },
+    {
+      "bid": "b516",
+      "score": 0.0
+    },
+    {
+      "bid": "b517",
+      "score": 0.0
+    },
+    {
+      "bid": "b518",
+      "score": 0.0
+    },
+    {
+      "bid": "b520",
+      "score": 0.0
+    },
+    {
+      "bid": "b521",
+      "score": 0.0
+    },
+    {
+      "bid": "b525",
+      "score": 0.0
+    },
+    {
+      "bid": "b527",
+      "score": 0.0
+    },
+    {
+      "bid": "b529",
+      "score": 0.0
+    },
+    {
+      "bid": "b530",
+      "score": 0.0
+    },
+    {
+      "bid": "b532",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b023",
+      "kind": "text",
+      "section": "1 Introduction",
+      "page": 3,
+      "text": "• Develop an efficient PPO-based VLA fine-tuning recipe, enabled by a shared actor-critic\nbackbone, VLA model warm-up, and minimal PPO training epochs."
+    },
+    {
+      "bid": "b010",
+      "kind": "text",
+      "section": "Abstract",
+      "page": 2,
+      "text": "RL fine-tuning across diverse visual, semantic, and execution dimensions. Our\nextensive experiments reveal that RL fine-tuning, particularly with PPO, signifi-\ncantly enhances generalization in semantic understanding and execution robustness\nover SFT, while maintaining comparable visual robustness. We identify PPO as a\nmore effective RL algorithm for VLAs than LLM-derived methods like DPO and\nGRPO. We also develop a simple recipe for efficient PPO training on VLAs, and\ndemonstrate its practical utility for improving VLA generalization. The project\npage is at https://rlvla.github.io."
+    },
+    {
+      "bid": "b007",
+      "kind": "text",
+      "section": "Abstract",
+      "page": 1,
+      "text": "Large Vision-Language Action (VLA) models have shown significant potential\nfor embodied AI. However, their predominant training via supervised fine-tuning\n(SFT) limits generalization due to susceptibility to compounding errors under\ndistribution shifts. Reinforcement learning (RL) offers a path to overcome these\nlimitations by optimizing for task objectives via trial-and-error, yet a systematic\nunderstanding of its specific generalization benefits for VLAs compared to SFT\nis lacking. To address this, our study introduces a comprehensive benchmark\nfor evaluating VLA generalization and systematically investigates the impact of"
+    },
+    {
+      "bid": "b004",
+      "kind": "text",
+      "section": "Front matter",
+      "page": 1,
+      "text": "2Institute for Interdisciplinary Information Sciences, Tsinghua University\n3Department of Electronic Engineering, Tsinghua University\nVision\nSemantics\nTraining\nTraining\nUnseen Objects\nUnseen\nUnseen\nReceptacles\nInstruction\nPhrasings\n“The $O$ should be\nplaced on the $R$.“\nUnseen\nTable\nMulti-Object\nMulti-Object\nDistractive\nMulti-Receptacle\n(both seen)\n(both unseen)\nReceptacle\n(both unseen)\nDynamic\nTexture\n(weak)\nDynamic\nTexture\nExecution\n(strong)\nRL Fine-tuning\nUnseen Position\nTraining\n(Object & Receptacle)\nDynamic\nfor VLA\nNoise\nUnseen\n(weak)\nRobot Init Pose\nGeneralization\nDynamic\nNoise\nMid-Episode\n(strong)\nObject Reposition\nSFT\nSFT\nSFT\nAvg. OOD Perf.\nRL\nRL\nRL\nAvg. Perf. Drop\nVision: RL😐 SFT😐\nSemantics: RL🙂 SFT☹\nExecution: RL😃 SFT😫\nObjects\nReceptacles\nTables\nTextures"
+    },
+    {
+      "bid": "b091",
+      "kind": "text",
+      "section": "5 Evaluating fine-tuning methods on VLA generalization",
+      "page": 7,
+      "text": "5\nEvaluating fine-tuning methods on VLA generalization"
+    },
+    {
+      "bid": "b089",
+      "kind": "text",
+      "section": "4.2 Design factors of PPO",
+      "page": 7,
+      "text": "1.0\n1.0\n1.0\n1.0\nSFT 16k\nSFT 64k\nNormalized Score\nNormalized Score\n0.75\n0.75\nSFT 1k\nSuccess Rate\n0.75\nSuccess Rate\n0.75\nSFT 64k\n0.5\n0.5\nSFT 16k\n0.5\n0.5\nSFT 1k\nAcc.\nAcc.\n0.25\n0.25\n0.25\n0.25\nCont. Acc.\nCont. Acc.\nPPO\nPPO\nSuc.\nSuc.\n0.0\n0.0\n0\n0\n0.5k 1k\n2k\n4k\n8k 16k 32k 64k\n0.5k 1k\n2k\n4k\n8k 16k 32k 64k\n0\n0.5M\n1.0M\n1.5M\n2M\n0\n0.5M\n1M\n1.5M\n2M\nNumber of Trajectories\nNumber of Trajectories\nEnv. Steps\nEnv. Steps\n(a) SFT@Training\n(b) SFT@OOD Eval\n(c) RL@Training\n(d) RL@OOD Eval"
+    },
+    {
+      "bid": "b001",
+      "kind": "text",
+      "section": "Front matter",
+      "page": 1,
+      "text": "What Can RL Bring to VLA Generalization?\nAn Empirical Study"
+    },
+    {
+      "bid": "b488",
+      "kind": "caption",
+      "section": "B.2 PPO performance on LoRA rank",
+      "page": 27,
+      "text": "Figure 10: PPO performance on generation temperature during training."
+    }
+  ]
+}

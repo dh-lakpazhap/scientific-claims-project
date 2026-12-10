@@ -1,0 +1,53 @@
+{
+  "instance_id": "claim_030",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b425",
+        "b519",
+        "b457",
+        "b098",
+        "b099",
+        "b087",
+        "b463",
+        "b080"
+      ],
+      "preliminary": {
+        "instance_id": "claim_030",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b099"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint)."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that OpenVLA SFT performance plateaus at ~16k trajectories on both training distribution and unseen objects/tables. Block b099 explicitly states: 'We observe that performance plateaus at roughly 16k trajectories in both settings' (training distribution and unseen objects/tables). The block specifies the baseline is '16k-trajectory SFT checkpoint', matching the claim's '16 тысяч траекторий'. The claim uses Russian for '16 thousand trajectories', but the block uses English with '16k' which is equivalent. The block also mentions 'unseen objects/tables' matching the claim's 'проверке на ранее не встречавшихся объектах и столах'. The block's context (Fig. 6a and 6b) confirms this is from the paper's results section. No contradictions found in the provided blocks. The preliminary prediction correctly identifies b099 as the evidence and matches the claim's meaning.",
+        "prediction": {
+          "instance_id": "claim_030",
+          "verdict": "warranted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b099"
+          ],
+          "issue_tags": [],
+          "rationale_short": "В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint)."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_030",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b099"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b099 указано, что при увеличении количества демонстрационных данных для SFT OpenVLA качество выходит на плато примерно при 16 тыс. траекторий как на обучающем распределении, так и при проверке на новых объектах и столах (16k-trajectory SFT checkpoint)."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:31:50.963924+00:00",
+  "instance_id": "claim_014",
+  "paper_id": "P03",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b122\", \"kind\": \"text\", \"section\": \"4.7 RLVR for IF from Base\", \"page\": 8, \"text\": \"In Table 6, we find that IF-RLVR training a base model leads to nearly the same IFEval performance\\nas when using an instruct policy. IF-RLVR training from base, with a reasoning chat template, results\"}, {\"bid\": \"b065\", \"kind\": \"caption\", \"section\": \"2 IFBENCH & IFTRAIN: Measuring and Training Precise IF\", \"page\": 3, \"text\": \"Figure 1: Model performance on IFEval and IFBENCH (single-turn). Left Models: out-of-the-box\\nperformance. Right Models: after IF-RLVR training. IFBENCH has either 1 or 2 constraints per\\ninstruction.\"}, {\"bid\": \"b095\", \"kind\": \"text\", \"section\": \"4.2 Seen vs. Unseen Constraints\", \"page\": 5, \"text\": \"A combination of the full IFTRAIN and IFEval constraints leads to the highest in-domain performance\\non IFEval (see Fig. 4). On the out-of-domain benchmark IFBENCH, on the other hand, performance\\nis less affected by the number of IFEval constraints the model is trained on. Nevertheless, we see that\\ntraining on a larger set and larger variety of constraints is beneficial for generalization.\"}, {\"bid\": \"b092\", \"kind\": \"text\", \"section\": \"4.1 Training on Multiple Constraints\", \"page\": 5, \"text\": \"We find that training on a combination of constraints improves both in-domain and out-of-\\ndomain performance. As displayed in Figure 2, training on a bigger combination of constraints leads\\nto better performance, compared to training on only up to 3 constraints per instance. Interestingly,\\ninstructions in IFEval have up to 3 constraints and up to 2 constraints in IFBENCH, but training\\non up to 5 or 6 constraints still leads to better generalization on these benchmarks. Also on the\\nout-of-domain benchmark IFBENCH, the best performance is achieved when training on more than\\none constraint per instance (Table 1).\"}, {\"bid\": \"b119\", \"kind\": \"text\", \"section\": \"4.6 DPO\", \"page\": 8, \"text\": \"Experiments and Results\\nGiven the strict training data, we train models using either GRPO or\\nDPO, starting from either a model that has been instruction tuned (TÜLU-3-8b-SFT) or one that has\\nbeen instruction tuned and DPO trained (TÜLU-3-8b-DPO). The hyperparameters for DPO training\\nare a learning rate of 5.0e-7, dpo beta of 5, and a batch size of 16. The results in Tab. 5 show that\\ndespite training on the same prompts and starting from the same model, GRPO training with IF\\nverifiable rewards consistently outperforms the model trained with DPO on IFEval and IFBENCH.\\nFurther, starting with a model that has gone through both SFT and DPO training results in higher\\nfinal IF performance.\"}, {\"bid\": \"b102\", \"kind\": \"text\", \"section\": \"4.4 Removing Categories\", \"page\": 6, \"text\": \"Removing the constraints from the LENGTH and the KEYWORDS categories harms IFEval performance\\nthe most, while removing constraints from the CHANGE CASES and DETECTABLE FORMAT categories\\nbarely affect performance with the model achieving an IFEval accuracy of 89.65 (see Fig. 6).\"}, {\"bid\": \"b094\", \"kind\": \"text\", \"section\": \"4.2 Seen vs. Unseen Constraints\", \"page\": 5, \"text\": \"Training on the 25 constraint templates from IFEval directly translates to good performance on IFEval.\\nWe perform multiple GRPO training runs where we take the 29 ‘unseen’ constraint templates from\\nIFTRAIN, which do not overlap with any of the test constraints, and add n ‘seen’ constraint templates\\n(from IFEval), with n ∈{5, 10, 15, 20, 25}.\"}, {\"bid\": \"b018\", \"kind\": \"text\", \"section\": \"1 Introduction\", \"page\": 2, \"text\": \"2. 29 new training constraints and verification functions, IFTRAIN, to enable simple data creation\\nthat improves instruction following performance.\"}], \"paper_id\": \"P03\", \"claim\": \"В эксперименте с поочерёдным исключением категорий ограничений из обучения удаление ограничений на длину и ключевые слова сильнее всего ухудшает результаты на IFEval, тогда как удаление ограничений на регистр и распознаваемый формат почти не влияет на качество.\", \"preliminary_prediction\": {\"instance_id\": \"claim_014\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b102\"], \"issue_tags\": [], \"rationale_short\": \"В блоке b102 указано, что удаление ограничений из категорий LENGTH и KEYWORDS наиболее сильно ухудшает IFEval-показатели, тогда как удаление из CHANGE CASES и DETECTABLE FORMAT почти не влияет на результаты (89.65 точность).\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_014\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b122\\\", \\\"b065\\\", \\\"b095\\\", \\\"b092\\\", \\\"b119\\\", \\\"b102\\\", \\\"b094\\\", \\\"b018\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_014",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b102"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоке b102 указано, что удаление ограничений из категорий LENGTH и KEYWORDS наиболее сильно ухудшает IFEval-показатели, тогда как удаление из CHANGE CASES и DETECTABLE FORMAT почти не влияет на результаты (89.65 точность)."
+  },
+  "candidate_bids": [
+    "b122",
+    "b065",
+    "b095",
+    "b092",
+    "b119",
+    "b102",
+    "b094",
+    "b018"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that removing constraints from LENGTH and KEYWORDS categories most strongly harms IFEval performance, while removing constraints from CHANGE CASES and DETECTABLE FORMAT barely affects results (89.65 accuracy). Block b102 explicitly states: 'Removing the constraints from the LENGTH and the KEYWORDS categories harms IFEval performance the most, while removing constraints from the CHANGE CASES and DETECTABLE FORMAT categories barely affect performance with the model achieving an IFEval accuracy of 89.65 (see Fig. 6).' This matches the claim exactly, including the specific accuracy value (89.65) and the categories mentioned. The preliminary prediction correctly identifies block b102 as the supporting evidence and provides an accurate rationale. No additional blocks are needed to confirm this claim.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_014\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b102\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b102 указано, что удаление ограничений из категорий LENGTH и KEYWORDS наиболее сильно ухудшает IFEval-показатели, тогда как удаление из CHANGE CASES и DETECTABLE FORMAT почти не влияет на результаты (89.65 точность).\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-BCHELXLSXCNILCK2GCXFQB4XSW",
+      "object": "chat.completion",
+      "created": 1796923928,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that removing constraints from LENGTH and KEYWORDS categories most strongly harms IFEval performance, while removing constraints from CHANGE CASES and DETECTABLE FORMAT barely affects results (89.65 accuracy). Block b102 explicitly states: 'Removing the constraints from the LENGTH and the KEYWORDS categories harms IFEval performance the most, while removing constraints from the CHANGE CASES and DETECTABLE FORMAT categories barely affect performance with the model achieving an IFEval accuracy of 89.65 (see Fig. 6).' This matches the claim exactly, including the specific accuracy value (89.65) and the categories mentioned. The preliminary prediction correctly identifies block b102 as the supporting evidence and provides an accurate rationale. No additional blocks are needed to confirm this claim.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_014\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b102\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоке b102 указано, что удаление ограничений из категорий LENGTH и KEYWORDS наиболее сильно ухудшает IFEval-показатели, тогда как удаление из CHANGE CASES и DETECTABLE FORMAT почти не влияет на результаты (89.65 точность).\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1780,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 315,
+        "total_tokens": 2095
+      }
+    },
+    "elapsed_seconds": 17.5,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1780,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 315,
+      "total_tokens": 2095
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that removing constraints from LENGTH and KEYWORDS categories most strongly harms IFEval performance, while removing constraints from CHANGE CASES and DETECTABLE FORMAT barely affects results (89.65 accuracy). Block b102 explicitly states: 'Removing the constraints from the LENGTH and the KEYWORDS categories harms IFEval performance the most, while removing constraints from the CHANGE CASES and DETECTABLE FORMAT categories barely affect performance with the model achieving an IFEval accuracy of 89.65 (see Fig. 6).' This matches the claim exactly, including the specific accuracy value (89.65) and the categories mentioned. The preliminary prediction correctly identifies block b102 as the supporting evidence and provides an accurate rationale. No additional blocks are needed to confirm this claim.",
+    "prediction": {
+      "instance_id": "claim_014",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b102"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоке b102 указано, что удаление ограничений из категорий LENGTH и KEYWORDS наиболее сильно ухудшает IFEval-показатели, тогда как удаление из CHANGE CASES и DETECTABLE FORMAT почти не влияет на результаты (89.65 точность)."
+    }
+  },
+  "changes": {}
+}

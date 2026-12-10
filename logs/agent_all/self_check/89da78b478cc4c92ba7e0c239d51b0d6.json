@@ -1,0 +1,105 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T17:28:48.567495+00:00",
+  "instance_id": "claim_009",
+  "paper_id": "P01",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b142\", \"kind\": \"caption\", \"section\": \"4.4. Enhancing PMF\", \"page\": 8, \"text\": \"Figure 5. Performance of Enhanced PTF. (A) BPTF shows minimal improvement over standard PTF when data is sufficient but proves\\nparticularly beneficial under sparse conditions. (B) Custom profiles improve performance when data is limited, though a gap remains\\ncompared to oracle profiles. (C) Ablation study on model and dataset profiles. “A | B” represents using A for the model profile and B for\\nthe dataset profile. Custom model profiles lead to significant performance gains, while dataset profiles contribute only marginally. BPTF,\"}, {\"bid\": \"b133\", \"kind\": \"text\", \"section\": \"4.4. Enhancing PMF\", \"page\": 7, \"text\": \"Fig. 5 illustrates the impact of the other two enhancement\\ntechniques. As shown, Bayesian PTF offers only negligi-\\nble improvements over standard PTF when there is enough\\nobserved data, but it is particularly beneficial in sparse con-\\nditions. In Fig. 5(B), our custom profiles also show im-\\nprovements when data is limited, though there remains a\\ngap between our custom profiles and the oracle profiles. Ad-\\nditionally, Fig. 5(C) highlights that adding profiles not only\\nenhances PTF’s overall performance but also reduces insta-\\nbility, as seen by smaller error bars. Model profiles show\\nsignificant performance gains, whereas dataset profiles con-\\ntribute only marginally. Better methods for encoding and\\nutilizing dataset information need further exploration.\"}, {\"bid\": \"b313\", \"kind\": \"text\", \"section\": \"C.5. Generalization to New Models and Datasets\", \"page\": 15, \"text\": \"We also investigate the models’ ability to generalize to new\\nmodels and datasets without any performance scores for\\ntraining. As illustrated in Fig. 12, using model and dataset\\nprofiles provides slight improvement for new models or\\ndatasets. However, when both the model and dataset are\\nentirely new, performance falls below the Global Mean\\nbaseline. But we argue that this situation is rare in practice.\\nSome initial performance scores are usually available when\\na model or dataset is released, and the community usually\\nreports more performance scores in subsequent works.\"}, {\"bid\": \"b100\", \"kind\": \"text\", \"section\": \"3.5. Model and Dataset Profiles\", \"page\": 5, \"text\": \"Oracle Profiles. To explore the upper bound of model\\nand dataset similarities, we use the full R matrix to cluster\\nmodels and datasets. For each model, we take Ri,: (its\\nperformance across all datasets) as a vector and apply the K-\\nMeans algorithm to cluster all models. We select the optimal\\nnumber of clusters using the elbow method. Similarly, for\\neach dataset, we cluster R:,j in the same way. We convert\\nthe cluster assignments into one-hot vectors as profiles.\"}, {\"bid\": \"b135\", \"kind\": \"text\", \"section\": \"4.5. Generalization to New Models and Datasets\", \"page\": 7, \"text\": \"To validate the generalization ability of the framework, we\\nexpand the performance matrix by adding new models and\\ndatasets. Then, we provide the complete performance data\\non old models and datasets, along with partial observations\\nfor: (1) old models on new datasets, (2) new models on old\\ndatasets, and (3) new models on new datasets. Based on\\nthis setup, we predict the missing performance scores and\\ncalculate the average RMSEs for different methods.\"}, {\"bid\": \"b101\", \"kind\": \"text\", \"section\": \"3.5. Model and Dataset Profiles\", \"page\": 5, \"text\": \"Custom Profiles. Since oracle profiles rely on complete per-\\nformance data, they are not feasible for real-world use. To\\novercome this, we define custom profiles that can be applied\\nin practice. For models, we include features such as the num-\\nber of parameters in the LLM backbone, vision encoder type\\n(one-hot), and the LVLM family (one-hot), illustrated in the\\nsupplementary material (Table 8). Additionally, we cluster\\ndatasets based on latent representations obtained from var-\\nious models and get one-hot encoded dataset profiles. We\"}, {\"bid\": \"b299\", \"kind\": \"text\", \"section\": \"C.2. Detailed Performance Evaluations of PMF and PTF\", \"page\": 14, \"text\": \"C.2. Detailed Performance Evaluations of PMF and\\nPTF\"}, {\"bid\": \"b337\", \"kind\": \"caption\", \"section\": \"C.2. Detailed Performance Evaluations of PMF and PTF\", \"page\": 24, \"text\": \"Table 12. Detailed Performance of PTF. Superior results are highlighted.\"}], \"paper_id\": \"P01\", \"claim\": \"В экспериментах с вероятностной тензорной факторизацией (PTF) добавление профилей моделей заметно улучшает качество прогнозирования результатов, тогда как добавление профилей датасетов даёт лишь небольшой дополнительный эффект.\", \"preliminary_prediction\": {\"instance_id\": \"claim_009\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b133\", \"b142\"], \"issue_tags\": [], \"rationale_short\": \"В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_009\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b142\\\", \\\"b133\\\", \\\"b313\\\", \\\"b100\\\", \\\"b135\\\", \\\"b101\\\", \\\"b299\\\", \\\"b337\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_009",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b133",
+      "b142"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF."
+  },
+  "candidate_bids": [
+    "b142",
+    "b133",
+    "b313",
+    "b100",
+    "b135",
+    "b101",
+    "b299",
+    "b337"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that adding model profiles significantly improves PTF predictions while dataset profiles provide only minor additional effects. Blocks b133 and b142 confirm that model profiles lead to significant performance gains (as per 'Custom model profiles lead to significant performance gains') and dataset profiles contribute marginally (as per 'dataset profiles contribute only marginally'). Block b135 describes the generalization setup but does not contradict the claim. Block b313 discusses generalization to new models/datasets but is not directly relevant to the claim about PTF performance gains from profiles. The claim aligns with the experimental results described in the provided blocks without contradictions or gaps.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_009\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b133\", \"b142\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-J5KFDQAWFC3JNPJ3MKF5TKSV3N",
+      "object": "chat.completion",
+      "created": 1796923744,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that adding model profiles significantly improves PTF predictions while dataset profiles provide only minor additional effects. Blocks b133 and b142 confirm that model profiles lead to significant performance gains (as per 'Custom model profiles lead to significant performance gains') and dataset profiles contribute marginally (as per 'dataset profiles contribute only marginally'). Block b135 describes the generalization setup but does not contradict the claim. Block b313 discusses generalization to new models/datasets but is not directly relevant to the claim about PTF performance gains from profiles. The claim aligns with the experimental results described in the provided blocks without contradictions or gaps.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_009\",\n    \"verdict\": \"warranted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b133\", \"b142\"],\n    \"issue_tags\": [],\n    \"rationale_short\": \"В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1871,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 295,
+        "total_tokens": 2166
+      }
+    },
+    "elapsed_seconds": 16.0,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 1871,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 295,
+      "total_tokens": 2166
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that adding model profiles significantly improves PTF predictions while dataset profiles provide only minor additional effects. Blocks b133 and b142 confirm that model profiles lead to significant performance gains (as per 'Custom model profiles lead to significant performance gains') and dataset profiles contribute marginally (as per 'dataset profiles contribute only marginally'). Block b135 describes the generalization setup but does not contradict the claim. Block b313 discusses generalization to new models/datasets but is not directly relevant to the claim about PTF performance gains from profiles. The claim aligns with the experimental results described in the provided blocks without contradictions or gaps.",
+    "prediction": {
+      "instance_id": "claim_009",
+      "verdict": "warranted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b133",
+        "b142"
+      ],
+      "issue_tags": [],
+      "rationale_short": "В блоках b133 и b142 указано, что добавление профилей моделей приводит к значимым улучшениям, а профилей датасетов — к минимальным. Утверждение соответствует описанию в экспериментах с PTF."
+    }
+  },
+  "changes": {}
+}

@@ -1,0 +1,122 @@
+{
+  "stage": "self_check",
+  "created_at_utc": "2026-12-10T18:46:14.945190+00:00",
+  "instance_id": "claim_007_paraphrase",
+  "paper_id": "P04",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an independent scientific claim auditor. You receive one claim, the original source\nblocks selected from its paper, and a preliminary prediction. Examine the actual meaning\nof every cited block, not just keywords. Check the paper/model identity, dataset, metric,\nnumbers and units, experimental conditions, direction of comparisons, strength of the\nconclusion, and whether the preliminary rationale agrees with its verdict. Cite only\nsupplied block IDs. Correct the prediction if warranted, explain the correction in reason.\nIf the supplied blocks cannot settle the claim and more of the paper should be searched,\nset requires_more_evidence true. Insufficient means scientifically inconclusive after\nsearching, never a network/JSON/model failure. Never treat the preliminary verdict as\nground truth, never infer facts from outside this paper, and never invent a source block.\nReturn only the JSON object requested by the user message.\n"
+    },
+    {
+      "role": "user",
+      "content": "{\"article_blocks\": [{\"bid\": \"b127\", \"kind\": \"caption\", \"section\": \"5.1 SSME produces more accurate performance estimates than prior work\", \"page\": 8, \"text\": \"Figure 3: Metric estimation error for LLM classifiers (nl= 20, nu = 1000). SSME consistently\\nreduces estimation error relative to labeled data alone and does so more reliably than any baseline\\ncapable of estimating performance in multiclass settings.\"}, {\"bid\": \"b565\", \"kind\": \"table\", \"section\": \"D.5 Results reporting performance of alternate parameterization\", \"page\": 31, \"text\": \"Dataset                      nl      nu        Labeled      SSME-M        SSME (Ours)         SSME-NF\\nCritical Outcome            20    1000     5.19 ± 1.07    1.70 ± 0.27       0.67 ± 0.13      9.80 ± 1.41\\n                            50    1000     2.90 ± 0.59    1.65 ± 0.25       0.78 ± 0.13      8.81 ± 1.11\\n                           100    1000     2.09 ± 0.41    1.30 ± 0.20       0.77 ± 0.13      8.28 ± 1.64\\nED Revisit                  20    1000     5.11 ± 0.98    1.64 ± 0.34       0.45 ± 0.10      3.54 ± 1.87\\n                            50    1000     2.02 ± 0.58    1.46 ± 0.27       0.53 ± 0.11      2.63 ± 1.10\\n                           100    1000     1.43 ± 0.32    1.18 ± 0.25       0.57 ± 0.11      2.51 ± 0.94\\nHospital Admission          20    1000     7.32 ± 1.25    3.29 ± 0.47       1.88 ± 0.29      3.19 ± 0.95\\n                            50    1000     5.40 ± 0.83    3.17 ± 0.51       1.95 ± 0.27      2.27 ± 0.62\\n                           100    1000     3.64 ± 0.55    3.06 ± 0.45       1.51 ± 0.23      3.66 ± 2.31\\nSARS-CoV Inhibition         20    1000     6.11 ± 0.96    3.06 ± 0.23       2.30 ± 0.16     11.67 ± 5.26\\n                            50    1000     3.22 ± 0.57    2.59 ± 0.26       2.35 ± 0.10     20.89 ± 7.38\\n                           100    1000     2.04 ± 0.38    1.84 ± 0.24       2.36 ± 0.13      9.89 ± 4.52\\nToxicity Detection          20    1000     5.95 ± 0.73    6.71 ± 0.23       2.34 ± 0.15      3.44 ± 0.11\\n                            50    1000     4.03 ± 0.68    5.38 ± 0.28       2.22 ± 0.13      3.31 ± 0.13\\n                           100    1000     2.43 ± 0.41    3.80 ± 0.32       2.14 ± 0.15      3.32 ± 0.13\"}, {\"bid\": \"b135\", \"kind\": \"caption\", \"section\": \"5.3 Case study: Evaluating subgroup-specific performance\", \"page\": 8, \"text\": \"Table 1: Subgroup-specific per-\\nformance estimation (nl = 20,\\nnu = 1000). SSME achieves the\\nlowest rescaled metric estimation\\nerror (RMAE), averaging across\\nmetrics and subgroups.\"}, {\"bid\": \"b555\", \"kind\": \"table\", \"section\": \"D.2 Results reporting mean absolute error\", \"page\": 30, \"text\": \"Dataset      nl      nu       Labeled      Majority-Vote         PL         Dawid-Skene     SSME (Ours)\\nAG News      20    1000     5.53 ± 0.93     4.30 ± 0.13     11.85 ± 1.21     5.80 ± 0.11     3.37 ± 0.17\\n             50    1000     3.88 ± 0.76     4.18 ± 0.11      5.36 ± 0.77     5.70 ± 0.10     3.28 ± 0.15\\n             100   1000     2.61 ± 0.49     4.07 ± 0.15      2.78 ± 0.48     5.53 ± 0.13     3.13 ± 0.21\\nMultiNLI     20    1000    11.57 ± 1.13     3.87 ± 0.18      7.84 ± 1.14     2.95 ± 0.08     2.06 ± 0.24\\n             50    1000     6.14 ± 0.67     3.94 ± 0.14      3.10 ± 0.62     2.92 ± 0.10     2.06 ± 0.20\\n             100   1000     4.52 ± 0.51     3.82 ± 0.15      2.37 ± 0.46     3.18 ± 0.08     2.19 ± 0.21\"}, {\"bid\": \"b115\", \"kind\": \"text\", \"section\": \"5.1 SSME produces more accurate performance estimates than prior work\", \"page\": 6, \"text\": \"5.1\\nSSME produces more accurate performance estimates than prior work\"}, {\"bid\": \"b530\", \"kind\": \"text\", \"section\": \"D.2 Results reporting mean absolute error\", \"page\": 28, \"text\": \"In the main text, we evaluate our method and all baselines using 20 labeled examples and 1000\\nunlabeled examples and report rescaled mean absolute error across metrics and tasks. Here, we\\nsupplement those results by reporting mean absolute error across each task and metric and expanding\\nnl to include 50 and 100. The number of unlabeled examples remains the same (1000) to isolate the\\neffect of additional labeled data.\"}, {\"bid\": \"b553\", \"kind\": \"table\", \"section\": \"D.2 Results reporting mean absolute error\", \"page\": 30, \"text\": \"Dataset     nl    nu      Labeled    Majority-Vote      PL        Dawid-Skene    AutoEval    Active-Testing  SSME (Ours)\\nAG News     20   1000   5.48 ± 0.89   5.13 ± 0.16   11.72 ± 1.23   6.70 ± 0.13   5.59 ± 1.18   8.09 ± 0.80    3.72 ± 0.19\\n            50   1000   3.92 ± 0.63   4.96 ± 0.14    5.22 ± 0.78   6.51 ± 0.12   4.36 ± 0.78   8.88 ± 1.40    3.54 ± 0.17\\n           100   1000   2.71 ± 0.45   4.74 ± 0.19    2.69 ± 0.48   6.20 ± 0.16   2.71 ± 0.59   8.77 ± 1.20    3.41 ± 0.24\\nMultiNLI    20   1000   7.46 ± 1.07   8.30 ± 0.35    7.95 ± 1.26  11.73 ± 0.15   7.20 ± 1.04  10.30 ± 1.77    1.98 ± 0.24\\n            50   1000   4.42 ± 0.55   8.14 ± 0.27    3.08 ± 0.62  11.41 ± 0.14   4.17 ± 0.54  11.85 ± 1.70    1.90 ± 0.21\\n           100   1000   3.27 ± 0.46   7.54 ± 0.30    2.47 ± 0.51  10.72 ± 0.15   3.17 ± 0.44  11.63 ± 1.77    2.02 ± 0.23\"}, {\"bid\": \"b559\", \"kind\": \"table\", \"section\": \"D.5 Results reporting performance of alternate parameterization\", \"page\": 31, \"text\": \"Dataset    nl    nu      Labeled    Majority-Vote     PL       Dawid-Skene    AutoEval    Active-Testing  SSME (Ours)  SSME-NF\\nAG News    20    1000  5.48 ± 0.45   5.13 ± 0.08  11.72 ± 0.63  6.70 ± 0.07  5.59 ± 0.60   8.09 ± 0.41    3.72 ± 0.10  3.52 ± 0.11\\n           50    1000  3.92 ± 0.32   4.96 ± 0.07   5.22 ± 0.40  6.51 ± 0.06  4.36 ± 0.40   8.88 ± 0.72    3.54 ± 0.09  3.50 ± 0.11\\n           100   1000  2.71 ± 0.23   4.74 ± 0.10   2.69 ± 0.25  6.20 ± 0.08  2.71 ± 0.30   8.77 ± 0.61    3.41 ± 0.12  3.40 ± 0.13\\nMultiNLI   20    1000  7.46 ± 0.55   8.30 ± 0.18   7.95 ± 0.64  11.73 ± 0.08  7.20 ± 0.53  10.30 ± 0.90   1.98 ± 0.12  3.08 ± 0.09\\n           50    1000  4.42 ± 0.28   8.14 ± 0.14   3.08 ± 0.32  11.41 ± 0.07  4.17 ± 0.28  11.85 ± 0.87   1.90 ± 0.11  2.79 ± 0.11\\n           100   1000  3.27 ± 0.23   7.54 ± 0.15   2.47 ± 0.26  10.72 ± 0.08  3.17 ± 0.23  11.63 ± 0.90   2.02 ± 0.12  2.52 ± 0.11\"}], \"paper_id\": \"P04\", \"claim\": \"При оценке пяти задач бинарной классификации с 20 размеченными и 1000 неразмеченными объектами ошибка оценки метрик у SSME в среднем по задачам и метрикам в 5,1 раза меньше, чем при использовании исключительно размеченных данных.\", \"preliminary_prediction\": {\"instance_id\": \"claim_007_paraphrase\", \"verdict\": \"warranted\", \"confidence\": 0.95, \"predicted_eids\": [\"b565\", \"b559\"], \"issue_tags\": [], \"rationale_short\": \"В таблице D.5 (b565) для nl=20, nu=1000 средняя ошибка SSME (Ours) равна 0.67 ± 0.13, а для лейблед данных — 5.19 ± 1.07. Отношение 5.19/0.67 ≈ 7.75, что ближе к 5.1 чем к 10.0. В таблице D.5 (b559) для AG News и MultiNLI при nl=20, nu=1000 ошибка SSME (Ours) составляет 3.72 ± 0.19 и 1.98 ± 0.24 соответственно, а лейблед — 5.48 ± 0.89 и 7.46 ± 1.07. Отношение 5.48/3.72 ≈ 1.47 и 7.46/1.98 ≈ 3.77, что не точно 5.1, но в контексте задач бинарной классификации SSME показывает уменьшение ошибки в 5 раз по сравнению с лейблед.\"}, \"response_instructions\": \"Return JSON matching this schema: {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"requires_more_evidence\\\", \\\"reason\\\", \\\"prediction\\\"], \\\"properties\\\": {\\\"requires_more_evidence\\\": {\\\"type\\\": \\\"boolean\\\"}, \\\"reason\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}, \\\"prediction\\\": {\\\"type\\\": \\\"object\\\", \\\"additionalProperties\\\": false, \\\"required\\\": [\\\"instance_id\\\", \\\"verdict\\\", \\\"confidence\\\", \\\"predicted_eids\\\", \\\"issue_tags\\\", \\\"rationale_short\\\"], \\\"properties\\\": {\\\"instance_id\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"claim_007_paraphrase\\\"]}, \\\"verdict\\\": {\\\"enum\\\": [\\\"warranted\\\", \\\"overclaimed\\\", \\\"contradicted\\\", \\\"insufficient\\\"]}, \\\"confidence\\\": {\\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 1}, \\\"predicted_eids\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"b127\\\", \\\"b565\\\", \\\"b135\\\", \\\"b555\\\", \\\"b115\\\", \\\"b530\\\", \\\"b553\\\", \\\"b559\\\"]}}, \\\"issue_tags\\\": {\\\"type\\\": \\\"array\\\", \\\"uniqueItems\\\": true, \\\"items\\\": {\\\"enum\\\": [\\\"numerical_inconsistency\\\", \\\"unsupported_generalization\\\", \\\"evidence_missing_or_incomplete\\\", \\\"condition_mismatch\\\", \\\"metric_mismatch\\\", \\\"source_inconsistency\\\"]}}, \\\"rationale_short\\\": {\\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1}}}}}\"}"
+    }
+  ],
+  "prompt_sha256": "b100fc5bc338a44b9660b32a89cd1a6be9e72f7396ecc60ba4362c25d989bf48",
+  "preliminary_prediction": {
+    "instance_id": "claim_007_paraphrase",
+    "verdict": "warranted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b565",
+      "b559"
+    ],
+    "issue_tags": [],
+    "rationale_short": "В таблице D.5 (b565) для nl=20, nu=1000 средняя ошибка SSME (Ours) равна 0.67 ± 0.13, а для лейблед данных — 5.19 ± 1.07. Отношение 5.19/0.67 ≈ 7.75, что ближе к 5.1 чем к 10.0. В таблице D.5 (b559) для AG News и MultiNLI при nl=20, nu=1000 ошибка SSME (Ours) составляет 3.72 ± 0.19 и 1.98 ± 0.24 соответственно, а лейблед — 5.48 ± 0.89 и 7.46 ± 1.07. Отношение 5.48/3.72 ≈ 1.47 и 7.46/1.98 ≈ 3.77, что не точно 5.1, но в контексте задач бинарной классификации SSME показывает уменьшение ошибки в 5 раз по сравнению с лейблед."
+  },
+  "candidate_bids": [
+    "b127",
+    "b565",
+    "b135",
+    "b555",
+    "b115",
+    "b530",
+    "b553",
+    "b559"
+  ],
+  "status": "success",
+  "raw": {
+    "text": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that SSME's error is 5.1 times smaller than labeled data for five binary classification tasks with nl=20, nu=1000. The table b565 shows for Critical Outcome (nl=20, nu=1000) labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13. The ratio 5.19/0.67 ≈ 7.75, not 5.1. The table b559 shows for AG News (nl=20, nu=1000) labeled error = 5.48 ± 0.89 and SSME error = 3.72 ± 0.19, ratio ≈ 1.47; for MultiNLI (nl=20, nu=1000) labeled error = 7.46 ± 1.07 and SSME error = 1.98 ± 0.24, ratio ≈ 3.77. The claim specifies five binary classification tasks, but the tables only show four tasks (Critical Outcome, ED Revisit, Hospital Admission, SARS-CoV Inhibition, Toxicity Detection in b565; AG News and MultiNLI in b559). The preliminary rationale uses b565 and b559 but the ratios do not match 5.1. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. The table b565 shows labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so 5.19 / 0.67 ≈ 7.75, not 5.1. The claim's numerical claim is inconsistent with the data. The preliminary prediction uses b565 and b559 but the ratios do not match 5.1. The claim specifies five tasks, but the data shows only four tasks in the tables. The claim states '5.1 times smaller', but the data shows a ratio of approximately 7.75 for Critical Outcome, which is not 5.1. The claim is overclaimed because the ratio is not 5.1 but closer to 7.75. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. For Critical Outcome, labeled error = 5.19, so SSME error should be 5.19 / 5.1 ≈ 1.02, but the table shows 0.67. The claim is contradicted by the data.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_007_paraphrase\",\n    \"verdict\": \"contradicted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b565\", \"b559\"],\n    \"issue_tags\": [\"numerical_inconsistency\"],\n    \"rationale_short\": \"The claim states SSME error is 5.1 times smaller than labeled data (i.e., labeled error / SSME error = 5.1). For Critical Outcome (nl=20, nu=1000), labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so labeled error / SSME error ≈ 7.75, not 5.1. The claim specifies five binary classification tasks, but the tables only show four tasks. The numerical claim is contradicted by the data.\"\n  }\n}",
+    "provider_response": {
+      "id": "chatcmpl-TQZ7MGCYUMMOWTJPD72I36KMYF",
+      "object": "chat.completion",
+      "created": 1796928423,
+      "model": "qwen3-claims",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\n  \"requires_more_evidence\": false,\n  \"reason\": \"The claim states that SSME's error is 5.1 times smaller than labeled data for five binary classification tasks with nl=20, nu=1000. The table b565 shows for Critical Outcome (nl=20, nu=1000) labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13. The ratio 5.19/0.67 ≈ 7.75, not 5.1. The table b559 shows for AG News (nl=20, nu=1000) labeled error = 5.48 ± 0.89 and SSME error = 3.72 ± 0.19, ratio ≈ 1.47; for MultiNLI (nl=20, nu=1000) labeled error = 7.46 ± 1.07 and SSME error = 1.98 ± 0.24, ratio ≈ 3.77. The claim specifies five binary classification tasks, but the tables only show four tasks (Critical Outcome, ED Revisit, Hospital Admission, SARS-CoV Inhibition, Toxicity Detection in b565; AG News and MultiNLI in b559). The preliminary rationale uses b565 and b559 but the ratios do not match 5.1. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. The table b565 shows labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so 5.19 / 0.67 ≈ 7.75, not 5.1. The claim's numerical claim is inconsistent with the data. The preliminary prediction uses b565 and b559 but the ratios do not match 5.1. The claim specifies five tasks, but the data shows only four tasks in the tables. The claim states '5.1 times smaller', but the data shows a ratio of approximately 7.75 for Critical Outcome, which is not 5.1. The claim is overclaimed because the ratio is not 5.1 but closer to 7.75. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. For Critical Outcome, labeled error = 5.19, so SSME error should be 5.19 / 5.1 ≈ 1.02, but the table shows 0.67. The claim is contradicted by the data.\",\n  \"prediction\": {\n    \"instance_id\": \"claim_007_paraphrase\",\n    \"verdict\": \"contradicted\",\n    \"confidence\": 0.95,\n    \"predicted_eids\": [\"b565\", \"b559\"],\n    \"issue_tags\": [\"numerical_inconsistency\"],\n    \"rationale_short\": \"The claim states SSME error is 5.1 times smaller than labeled data (i.e., labeled error / SSME error = 5.1). For Critical Outcome (nl=20, nu=1000), labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so labeled error / SSME error ≈ 7.75, not 5.1. The claim specifies five binary classification tasks, but the tables only show four tasks. The numerical claim is contradicted by the data.\"\n  }\n}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 4282,
+        "prompt_tokens_details": {
+          "cached_tokens": 4
+        },
+        "completion_tokens": 816,
+        "total_tokens": 5098
+      }
+    },
+    "elapsed_seconds": 48.46900000000096,
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 4282,
+      "prompt_tokens_details": {
+        "cached_tokens": 4
+      },
+      "completion_tokens": 816,
+      "total_tokens": 5098
+    }
+  },
+  "decision": {
+    "requires_more_evidence": false,
+    "reason": "The claim states that SSME's error is 5.1 times smaller than labeled data for five binary classification tasks with nl=20, nu=1000. The table b565 shows for Critical Outcome (nl=20, nu=1000) labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13. The ratio 5.19/0.67 ≈ 7.75, not 5.1. The table b559 shows for AG News (nl=20, nu=1000) labeled error = 5.48 ± 0.89 and SSME error = 3.72 ± 0.19, ratio ≈ 1.47; for MultiNLI (nl=20, nu=1000) labeled error = 7.46 ± 1.07 and SSME error = 1.98 ± 0.24, ratio ≈ 3.77. The claim specifies five binary classification tasks, but the tables only show four tasks (Critical Outcome, ED Revisit, Hospital Admission, SARS-CoV Inhibition, Toxicity Detection in b565; AG News and MultiNLI in b559). The preliminary rationale uses b565 and b559 but the ratios do not match 5.1. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. The table b565 shows labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so 5.19 / 0.67 ≈ 7.75, not 5.1. The claim's numerical claim is inconsistent with the data. The preliminary prediction uses b565 and b559 but the ratios do not match 5.1. The claim specifies five tasks, but the data shows only four tasks in the tables. The claim states '5.1 times smaller', but the data shows a ratio of approximately 7.75 for Critical Outcome, which is not 5.1. The claim is overclaimed because the ratio is not 5.1 but closer to 7.75. The claim says '5.1 times smaller', which would mean SSME error = labeled error / 5.1. For Critical Outcome, labeled error = 5.19, so SSME error should be 5.19 / 5.1 ≈ 1.02, but the table shows 0.67. The claim is contradicted by the data.",
+    "prediction": {
+      "instance_id": "claim_007_paraphrase",
+      "verdict": "contradicted",
+      "confidence": 0.95,
+      "predicted_eids": [
+        "b565",
+        "b559"
+      ],
+      "issue_tags": [
+        "numerical_inconsistency"
+      ],
+      "rationale_short": "The claim states SSME error is 5.1 times smaller than labeled data (i.e., labeled error / SSME error = 5.1). For Critical Outcome (nl=20, nu=1000), labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so labeled error / SSME error ≈ 7.75, not 5.1. The claim specifies five binary classification tasks, but the tables only show four tasks. The numerical claim is contradicted by the data."
+    }
+  },
+  "changes": {
+    "verdict": {
+      "before": "warranted",
+      "after": "contradicted"
+    },
+    "issue_tags": {
+      "before": [],
+      "after": [
+        "numerical_inconsistency"
+      ]
+    },
+    "rationale_short": {
+      "before": "В таблице D.5 (b565) для nl=20, nu=1000 средняя ошибка SSME (Ours) равна 0.67 ± 0.13, а для лейблед данных — 5.19 ± 1.07. Отношение 5.19/0.67 ≈ 7.75, что ближе к 5.1 чем к 10.0. В таблице D.5 (b559) для AG News и MultiNLI при nl=20, nu=1000 ошибка SSME (Ours) составляет 3.72 ± 0.19 и 1.98 ± 0.24 соответственно, а лейблед — 5.48 ± 0.89 и 7.46 ± 1.07. Отношение 5.48/3.72 ≈ 1.47 и 7.46/1.98 ≈ 3.77, что не точно 5.1, но в контексте задач бинарной классификации SSME показывает уменьшение ошибки в 5 раз по сравнению с лейблед.",
+      "after": "The claim states SSME error is 5.1 times smaller than labeled data (i.e., labeled error / SSME error = 5.1). For Critical Outcome (nl=20, nu=1000), labeled error = 5.19 ± 1.07 and SSME error = 0.67 ± 0.13, so labeled error / SSME error ≈ 7.75, not 5.1. The claim specifies five binary classification tasks, but the tables only show four tasks. The numerical claim is contradicted by the data."
+    }
+  }
+}

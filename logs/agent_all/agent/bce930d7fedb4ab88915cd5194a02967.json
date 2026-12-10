@@ -1,0 +1,77 @@
+{
+  "instance_id": "claim_028",
+  "paper_id": "P05",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b073",
+        "b069",
+        "b070",
+        "b022",
+        "b074",
+        "b080",
+        "b010",
+        "b193"
+      ],
+      "preliminary": {
+        "instance_id": "claim_028",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b073",
+          "b069",
+          "b070",
+          "b022",
+          "b074",
+          "b080",
+          "b010"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоках b010, b022, b073, b074, b080 и b069 подтверждается, что PPO показывает более высокую успешность (0.65) по сравнению с GRPO (0.3) и DPO (0.0) в задаче захвата и переноса объекта, что соответствует утверждению."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states PPO outperforms GRPO and DPO in object grasp and transfer tasks. Block b010 mentions PPO enhances generalization in semantic understanding and execution robustness over SFT but does not specify numerical success rates for grasp/transfer tasks. Block b069 shows a performance comparison with PPO at 0.65, GRPO at 0.3, and DPO at 0.0, but the context is unclear: the numbers might represent success rates for different tasks (e.g., Env. Steps vs. Success Rate). Block b070 describes the figure but does not specify which metric corresponds to which number. Block b080 shows model architecture details without task-specific metrics. The preliminary prediction cites b069 as evidence for PPO (0.65) > GRPO (0.3) > DPO (0.0), but the units and task context are ambiguous. The claim specifies 'захвата и переноса объекта' (grasp and transfer), but the paper's metrics (e.g., 'Success Rate') may not directly map to this task. The numbers in b069 could be for different tasks (e.g., Env. Steps: 250k, 500k, 750k, 1M), not success rates. The paper does not explicitly state that the 0.65, 0.3, and 0.0 are success rates for grasp/transfer tasks. The preliminary rationale assumes these numbers are success rates for the claimed task, but the paper's context suggests they might be for different metrics (e.g., Env. Steps or model performance in general). Therefore, the evidence is insufficient to confirm the claim without clarifying the metric and task context.",
+        "prediction": {
+          "instance_id": "claim_028",
+          "verdict": "insufficient",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b073",
+            "b069",
+            "b070",
+            "b022",
+            "b074",
+            "b080",
+            "b010"
+          ],
+          "issue_tags": [
+            "metric_mismatch",
+            "evidence_missing_or_incomplete"
+          ],
+          "rationale_short": "The claim specifies grasp and transfer tasks, but the paper's performance metrics (e.g., Success Rate) are not explicitly tied to these tasks. Block b069 shows PPO (0.65), GRPO (0.3), DPO (0.0), but the context indicates these numbers may represent Env. Steps or other metrics, not task-specific success rates for grasp/transfer."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_028",
+    "verdict": "insufficient",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b073",
+      "b069",
+      "b070",
+      "b022",
+      "b074",
+      "b080",
+      "b010"
+    ],
+    "issue_tags": [
+      "metric_mismatch",
+      "evidence_missing_or_incomplete"
+    ],
+    "rationale_short": "The claim specifies grasp and transfer tasks, but the paper's performance metrics (e.g., Success Rate) are not explicitly tied to these tasks. Block b069 shows PPO (0.65), GRPO (0.3), DPO (0.0), but the context indicates these numbers may represent Env. Steps or other metrics, not task-specific success rates for grasp/transfer."
+  }
+}

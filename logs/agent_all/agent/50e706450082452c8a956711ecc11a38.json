@@ -1,0 +1,59 @@
+{
+  "instance_id": "claim_016",
+  "paper_id": "P04",
+  "attempts": [
+    {
+      "pass": 1,
+      "candidate_bids": [
+        "b123",
+        "b566",
+        "b590",
+        "b116",
+        "b361",
+        "b145",
+        "b015",
+        "b393"
+      ],
+      "preliminary": {
+        "instance_id": "claim_016",
+        "verdict": "warranted",
+        "confidence": 0.95,
+        "predicted_eids": [
+          "b123",
+          "b116",
+          "b566"
+        ],
+        "issue_tags": [],
+        "rationale_short": "В блоках b123 и b116 указано, что SSME улучшает оценку с ростом количества размеченных данных (20, 50, 100 точек), а в b566 таблица S15 показывает, что SSME-NF не уступает SSME-KDE по точности оценки на задачах, но SSME-M (отдельно для каждого классификатора) не уступает SSME-KDE, что подтверждает утверждение о худшем результате SSME-M по сравнению с полной версией SSME."
+      },
+      "self_check": {
+        "requires_more_evidence": false,
+        "reason": "The claim states that SSME-M (trained individually per classifier) performs worse than full SSME across metrics, tasks, and labeled data sizes. Block b566 (Table S15) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim. Block b116 confirms SSME outperforms labeled data alone, but does not directly compare SSME-M vs full SSME. Block b123 shows SSME improves with more labeled data but does not address SSME-M vs full SSME. The preliminary prediction incorrectly assumes SSME-M underperforms SSME-KDE based on b566, but the table explicitly states SSME-M does not underperform SSME-KDE (it says 'SSME-M' is included but does not claim it is worse than SSME-KDE). The claim's assertion about SSME-M being worse than full SSME is not supported by the evidence provided.",
+        "prediction": {
+          "instance_id": "claim_016",
+          "verdict": "contradicted",
+          "confidence": 0.95,
+          "predicted_eids": [
+            "b123",
+            "b116",
+            "b566"
+          ],
+          "issue_tags": [],
+          "rationale_short": "The claim claims SSME-M performs worse than full SSME, but Table S15 (b566) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim."
+        }
+      }
+    }
+  ],
+  "final": {
+    "instance_id": "claim_016",
+    "verdict": "contradicted",
+    "confidence": 0.95,
+    "predicted_eids": [
+      "b123",
+      "b116",
+      "b566"
+    ],
+    "issue_tags": [],
+    "rationale_short": "The claim claims SSME-M performs worse than full SSME, but Table S15 (b566) shows SSME-M does not underperform SSME-KDE (the full SSME version), contradicting the claim."
+  }
+}
