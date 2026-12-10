@@ -22,16 +22,6 @@
 
 Лицензия авторской рукописи: CC BY-NC-ND 4.0; страница с указанием лицензии: https://arxiv.org/abs/2504.10158.
 
-## P03: Generalizing Verifiable Instruction Following
-
-Авторы: Valentina Pyatkin, Saumya Malik, Victoria Graf, Hamish Ivison, Shengyi Huang, Pradeep Dasigi, Nathan Lambert, Hannaneh Hajishirzi. 2025.
-
-Версия: arXiv:2507.02833v3, 2025-11-11.
-
-Источник: https://arxiv.org/abs/2507.02833v3
-
-Лицензия авторской рукописи: CC BY 4.0; страница с указанием лицензии: https://arxiv.org/abs/2507.02833v3.
-
 ## P04: Evaluating multiple models using labeled and unlabeled data
 
 Авторы: Divya Shanmugam, Shuvom Sadhuka, Manish Raghavan, John Guttag, Bonnie Berger, Emma Pierson. 2025.

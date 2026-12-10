@@ -1,22 +1,20 @@
 {
-  "records": 12,
+  "records": 6,
   "annotator_id": "participant_02",
   "method": "llm_corrected",
   "review_status": "resolved",
   "review_scope": "Participant 2 has confirmed their own review of baseline answers; this is not independent cross-review or final gold.",
-  "human_minutes_total": 66.0,
-  "human_minutes_mean": 5.5,
-  "human_minutes_median": 5.5,
-  "human_minutes_min": 4.0,
+  "human_minutes_total": 37.0,
+  "human_minutes_mean": 6.166666666666667,
+  "human_minutes_median": 6.0,
+  "human_minutes_min": 5.0,
   "human_minutes_max": 8.0,
   "changes": {
     "verdict": 1,
-    "evidence_set": 9,
-    "rationale": 12
+    "evidence_set": 5,
+    "rationale": 6
   },
   "time_column_used": "Время проверки, мин (the original Время проверки LLM, мин column is empty)",
-  "input_raw_sha256": "eae57978cc1451d384ad2fee26dcfc0b2e50f8bccced46bd0bf6b2d84c1e0f45",
-  "input_review_sha256": "78e4eed1a8e0a02d1b0b73f713bcd2579ce8c80a5471b452fbbb6ba723d9c806",
   "validation": {
     "expected_ids_present": true,
     "raw_columns_match_original_model_answers": true,
@@ -41,20 +39,6 @@
       "human_minutes": 6.0
     },
     {
-      "instance_id": "claim_005",
-      "verdict_changed": false,
-      "evidence_set_changed": true,
-      "rationale_changed": true,
-      "human_minutes": 4.0
-    },
-    {
-      "instance_id": "claim_006",
-      "verdict_changed": false,
-      "evidence_set_changed": true,
-      "rationale_changed": true,
-      "human_minutes": 5.0
-    },
-    {
       "instance_id": "claim_011",
       "verdict_changed": false,
       "evidence_set_changed": true,
@@ -63,20 +47,6 @@
     },
     {
       "instance_id": "claim_012",
-      "verdict_changed": false,
-      "evidence_set_changed": false,
-      "rationale_changed": true,
-      "human_minutes": 6.0
-    },
-    {
-      "instance_id": "claim_013",
-      "verdict_changed": false,
-      "evidence_set_changed": true,
-      "rationale_changed": true,
-      "human_minutes": 4.0
-    },
-    {
-      "instance_id": "claim_014",
       "verdict_changed": false,
       "evidence_set_changed": false,
       "rationale_changed": true,
@@ -95,20 +65,6 @@
       "evidence_set_changed": true,
       "rationale_changed": true,
       "human_minutes": 8.0
-    },
-    {
-      "instance_id": "claim_023",
-      "verdict_changed": false,
-      "evidence_set_changed": false,
-      "rationale_changed": true,
-      "human_minutes": 4.0
-    },
-    {
-      "instance_id": "claim_024",
-      "verdict_changed": false,
-      "evidence_set_changed": true,
-      "rationale_changed": true,
-      "human_minutes": 6.0
     }
   ]
 }

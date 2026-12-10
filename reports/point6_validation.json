@@ -1,24 +1,23 @@
 {
   "status": "passed",
-  "inputs": 30,
-  "papers": 5,
+  "inputs": 24,
+  "papers": 4,
   "claims_per_paper": {
     "P01": 6,
     "P02": 6,
-    "P03": 6,
     "P04": 6,
     "P05": 6
   },
   "claim_types": {
-    "ablation": 4,
-    "baseline_comparison": 4,
+    "ablation": 2,
+    "baseline_comparison": 3,
     "efficiency": 5,
-    "generalization": 4,
-    "limitation": 2,
-    "numerical_performance": 10,
+    "generalization": 3,
+    "limitation": 1,
+    "numerical_performance": 9,
     "robustness": 1
   },
-  "total_blocks": 1988,
+  "total_blocks": 1762,
   "unique_instance_ids": true,
   "unique_claim_texts": true,
   "all_article_paths_resolve": true,
@@ -29,7 +28,6 @@
   "article_sha256": {
     "P01": "2a11b21a2745c48db27619ee6a8f942821e231ff4dbbfcd11447dc3c45c3e0e8",
     "P02": "0870cdc30f4983f3983a2b9f4445c75adbe4ad57ffa5071c126cc95cd83eae57",
-    "P03": "b34f39a92cfd6c76d5e2fa3b6182df623963067e3d61167e0f111e1c3a793d71",
     "P04": "113443b71c99444cacdc5e2380ba5009d5f2b7c2b8ba97041071971b091e4336",
     "P05": "72108cfe92086a7ff3105935a591ae7a71058aef513784ec9959b642333d87a4"
   }

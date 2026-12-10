@@ -47,30 +47,6 @@
     "license_note": "License of author manuscript; selected conference PDF retained. Format conversion for research; original content is not rewritten."
   },
   {
-    "paper_id": "P03",
-    "title": "Generalizing Verifiable Instruction Following",
-    "authors": [
-      "Valentina Pyatkin",
-      "Saumya Malik",
-      "Victoria Graf",
-      "Hamish Ivison",
-      "Shengyi Huang",
-      "Pradeep Dasigi",
-      "Nathan Lambert",
-      "Hannaneh Hajishirzi"
-    ],
-    "year": 2025,
-    "source": "https://arxiv.org/abs/2507.02833v3",
-    "pdf_url": "https://arxiv.org/pdf/2507.02833v3",
-    "version": "arXiv:2507.02833v3, 2025-11-11",
-    "pdf_path": "data/pdf/P03.pdf",
-    "pdf_sha256": "a998a59fa3697631b508e9555ea5eb7d529f5a52512e65b2ad93882cc591dde9",
-    "retrieved_date": "2026-11-18",
-    "license": "CC BY 4.0",
-    "license_reference": "https://arxiv.org/abs/2507.02833v3",
-    "license_note": "License of author manuscript; selected conference PDF retained. Format conversion for research; original content is not rewritten."
-  },
-  {
     "paper_id": "P04",
     "title": "Evaluating multiple models using labeled and unlabeled data",
     "authors": [

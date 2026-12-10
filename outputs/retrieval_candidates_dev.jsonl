@@ -2,23 +2,17 @@
 {"instance_id": "claim_002", "candidate_bids": ["b124", "b127", "b307", "b145", "b142", "b340", "b126", "b061"]}
 {"instance_id": "claim_003", "candidate_bids": ["b081", "b083", "b086", "b076", "b077", "b017", "b080", "b008"]}
 {"instance_id": "claim_004", "candidate_bids": ["b087", "b003", "b086", "b017", "b029", "b080", "b008", "b023"]}
-{"instance_id": "claim_005", "candidate_bids": ["b019", "b107", "b027", "b124", "b105", "b122", "b065", "b123"]}
-{"instance_id": "claim_006", "candidate_bids": ["b085", "b084", "b097", "b124", "b065", "b107", "b125", "b149"]}
 {"instance_id": "claim_007", "candidate_bids": ["b530", "b565", "b135", "b127", "b555", "b124", "b116", "b115"]}
 {"instance_id": "claim_009", "candidate_bids": ["b142", "b133", "b313", "b100", "b135", "b101", "b299", "b337"]}
 {"instance_id": "claim_010", "candidate_bids": ["b157", "b346", "b326", "b338", "b165", "b124", "b119"]}
 {"instance_id": "claim_011", "candidate_bids": ["b050", "b016", "b075", "b087", "b011", "b051", "b186", "b069"]}
 {"instance_id": "claim_012", "candidate_bids": ["b074", "b069", "b065", "b185", "b202", "b050", "b033", "b051"]}
-{"instance_id": "claim_013", "candidate_bids": ["b097", "b086", "b122", "b109", "b119", "b125", "b107", "b091"]}
-{"instance_id": "claim_014", "candidate_bids": ["b122", "b065", "b095", "b092", "b119", "b102", "b094", "b018"]}
 {"instance_id": "claim_015", "candidate_bids": ["b120", "b530", "b565", "b135", "b127", "b555", "b124", "b116"]}
 {"instance_id": "claim_016", "candidate_bids": ["b123", "b566", "b590", "b116", "b361", "b145", "b015", "b393"]}
 {"instance_id": "claim_019", "candidate_bids": ["b119", "b141", "b118", "b111", "b121", "b117", "b299", "b336"]}
 {"instance_id": "claim_020", "candidate_bids": ["b132", "b340", "b124", "b336", "b343", "b307", "b338", "b131"]}
 {"instance_id": "claim_021", "candidate_bids": ["b065", "b039", "b054", "b075", "b084", "b231", "b066", "b062"]}
 {"instance_id": "claim_022", "candidate_bids": ["b086", "b083", "b077", "b017", "b080", "b058", "b073", "b076"]}
-{"instance_id": "claim_023", "candidate_bids": ["b117", "b119", "b116", "b102", "b221", "b112", "b104", "b108"]}
-{"instance_id": "claim_024", "candidate_bids": ["b107", "b065", "b104", "b086", "b018", "b110", "b122", "b092"]}
 {"instance_id": "claim_025", "candidate_bids": ["b134", "b382", "b393", "b555", "b383", "b001", "b553", "b117"]}
 {"instance_id": "claim_026", "candidate_bids": ["b135", "b138", "b127", "b565", "b555", "b117", "b136", "b530"]}
 {"instance_id": "claim_027", "candidate_bids": ["b124", "b135", "b565", "b555", "b127", "b553", "b539", "b541"]}

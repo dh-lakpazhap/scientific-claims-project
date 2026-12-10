@@ -44,4 +44,4 @@ for meta in sources:
     result={'paper_id':pid,'pages':len(doc),'blocks':len(blocks),'table_blocks':sum(b['kind']=='table' for b in blocks),'unique_tables':len({b['label'] for b in blocks if b['kind']=='table'}),'captions':sum(b['kind']=='caption' for b in blocks),'status':'PASS'}
     results.append(result);print(result)
 (ROOT/'reports/validation.json').write_text(json.dumps({'status':'PASS','papers':results},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print('PASS: 5 papers, all 128 pages, schema, IDs, text-layer character preservation, table inventory, source hashes.')
+print(f"PASS: {len(results)} papers, {sum(r['pages'] for r in results)} pages, schema, IDs, text-layer character preservation, table inventory, source hashes.")
