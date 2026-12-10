@@ -1,0 +1,119 @@
+[
+  {
+    "paper_id": "P01",
+    "title": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+    "authors": [
+      "Qinyu Zhao",
+      "Ming Xu",
+      "Kartik Gupta",
+      "Akshay Asthana",
+      "Liang Zheng",
+      "Stephen Gould"
+    ],
+    "year": 2025,
+    "source": "https://proceedings.mlr.press/v267/zhao25y.html",
+    "pdf_url": "https://raw.githubusercontent.com/mlresearch/v267/main/assets/zhao25y/zhao25y.pdf",
+    "version": "ICML 2025 / PMLR 267 published PDF",
+    "pdf_path": "data/pdf/P01.pdf",
+    "pdf_sha256": "21e3d749353e857df33680381609163ffd453c166656f442c6e3fcb518d68dd7",
+    "retrieved_date": "2026-11-18",
+    "license": "CC BY 4.0",
+    "license_reference": "https://proceedings.mlr.press/pmlr-license-agreement.html",
+    "license_note": "License of author manuscript; selected conference PDF retained. Format conversion for research; original content is not rewritten."
+  },
+  {
+    "paper_id": "P02",
+    "title": "COUNTS: Benchmarking Object Detectors and Multimodal Large Language Models under Distribution Shifts",
+    "authors": [
+      "Jiansheng Li",
+      "Xingxuan Zhang",
+      "Hao Zou",
+      "Yige Guo",
+      "Renzhe Xu",
+      "Yilong Liu",
+      "Chuzhao Zhu",
+      "Yue He",
+      "Peng Cui"
+    ],
+    "year": 2025,
+    "source": "https://openaccess.thecvf.com/content/CVPR2025/html/Li_COUNTS_Benchmarking_Object_Detectors_and_Multimodal_Large_Language_Models_under_CVPR_2025_paper.html",
+    "pdf_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Li_COUNTS_Benchmarking_Object_Detectors_and_Multimodal_Large_Language_Models_under_CVPR_2025_paper.pdf",
+    "version": "CVPR 2025 / CVF Open Access accepted version",
+    "pdf_path": "data/pdf/P02.pdf",
+    "pdf_sha256": "77d74252d2b0147e1cb4018b90a9275e78409851590b662d1f9db92906b71c6d",
+    "retrieved_date": "2026-11-18",
+    "license": "CC BY-NC-ND 4.0",
+    "license_reference": "https://arxiv.org/abs/2504.10158",
+    "license_note": "License of author manuscript; selected conference PDF retained. Format conversion for research; original content is not rewritten."
+  },
+  {
+    "paper_id": "P03",
+    "title": "Generalizing Verifiable Instruction Following",
+    "authors": [
+      "Valentina Pyatkin",
+      "Saumya Malik",
+      "Victoria Graf",
+      "Hamish Ivison",
+      "Shengyi Huang",
+      "Pradeep Dasigi",
+      "Nathan Lambert",
+      "Hannaneh Hajishirzi"
+    ],
+    "year": 2025,
+    "source": "https://arxiv.org/abs/2507.02833v3",
+    "pdf_url": "https://arxiv.org/pdf/2507.02833v3",
+    "version": "arXiv:2507.02833v3, 2025-11-11",
+    "pdf_path": "data/pdf/P03.pdf",
+    "pdf_sha256": "a998a59fa3697631b508e9555ea5eb7d529f5a52512e65b2ad93882cc591dde9",
+    "retrieved_date": "2026-11-18",
+    "license": "CC BY 4.0",
+    "license_reference": "https://arxiv.org/abs/2507.02833v3",
+    "license_note": "License of author manuscript; selected conference PDF retained. Format conversion for research; original content is not rewritten."
+  },
+  {
+    "paper_id": "P04",
+    "title": "Evaluating multiple models using labeled and unlabeled data",
+    "authors": [
+      "Divya Shanmugam",
+      "Shuvom Sadhuka",
+      "Manish Raghavan",
+      "John Guttag",
+      "Bonnie Berger",
+      "Emma Pierson"
+    ],
+    "year": 2025,
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/2c0e78cc177dfeca260ef990a8c99209-Abstract-Conference.html",
+    "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/2c0e78cc177dfeca260ef990a8c99209-Paper-Conference.pdf",
+    "version": "NeurIPS 2025 Main Conference published PDF",
+    "pdf_path": "data/pdf/P04.pdf",
+    "pdf_sha256": "e8bdab35036144ca0d91f4817b684482eba1a4213ac0022cdf34e26fbc9fee95",
+    "retrieved_date": "2026-11-18",
+    "license": "CC BY 4.0",
+    "license_reference": "https://arxiv.org/abs/2501.11866",
+    "license_note": "License of author manuscript; selected conference PDF retained. Format conversion for research; original content is not rewritten."
+  },
+  {
+    "paper_id": "P05",
+    "title": "What Can RL Bring to VLA Generalization? An Empirical Study",
+    "authors": [
+      "Jijia Liu",
+      "Feng Gao",
+      "Bingwen Wei",
+      "Xinlei Chen",
+      "Qingmin Liao",
+      "Yi Wu",
+      "Chao Yu",
+      "Yu Wang"
+    ],
+    "year": 2025,
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/8c0fabe372177d2aded596be2d3b4544-Abstract-Conference.html",
+    "pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/8c0fabe372177d2aded596be2d3b4544-Paper-Conference.pdf",
+    "version": "NeurIPS 2025 Main Conference published PDF",
+    "pdf_path": "data/pdf/P05.pdf",
+    "pdf_sha256": "e4eb1a5bbca73a7289a7742a19af62cde48b2493ee3200944148e43de7435245",
+    "retrieved_date": "2026-11-18",
+    "license": "CC BY 4.0",
+    "license_reference": "https://arxiv.org/abs/2505.19789",
+    "license_note": "License of author manuscript; selected conference PDF retained. Format conversion for research; original content is not rewritten."
+  }
+]

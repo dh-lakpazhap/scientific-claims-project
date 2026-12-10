@@ -1,0 +1,64 @@
+{
+  "verification_source": "actual supplied run logs, not reconstruction",
+  "requests": 12,
+  "successful_schema_valid_responses": 12,
+  "raw_file_predictions_match_logs": true,
+  "raw_response_json_matches_prediction": true,
+  "same_model_and_settings": true,
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "same_system_prompt_hash": true,
+  "system_prompt_sha256": "8500d8a949638377b879b38c679d741615bcedb431f76efaa94e1077be02f491",
+  "latency_seconds": {
+    "sum": 481.8440062000009,
+    "mean": 40.153667183333404,
+    "median": 30.358980850003718,
+    "min": 19.11487710000074,
+    "max": 100.96967330000189
+  },
+  "usage": {
+    "prompt_tokens": 29750,
+    "completion_tokens": 1858,
+    "total_tokens": 31608
+  },
+  "cached_prompt_tokens": 4200,
+  "cached_tokens_note": "Cached tokens are already part of prompt_tokens; do not add them again. Cache reuse affects timing.",
+  "cost": "Local Ollama execution; no billed cloud API usage is present in these logs. Electricity/hardware costs not estimated.",
+  "factual_context": {
+    "strategy": "bm25",
+    "top_k": 8,
+    "max_chars": 12000,
+    "blocks_per_request": 8,
+    "min_actual_context_chars": 1528,
+    "max_actual_context_chars": 10510,
+    "selected_ids_match_messages": true,
+    "all_cited_ids_were_supplied": true
+  },
+  "confirmed_retrieval_findings": {
+    "claim_004": "b087 and b076 absent from actual supplied blocks",
+    "claim_011": "Every BM25 score equals zero; selected blocks b001-b008",
+    "claim_013": "b098 absent; supplied b099 caption alone does not provide plotted data",
+    "claim_022": "b076 absent; supplied b083 concerns another task"
+  },
+  "limitations": [
+    "Schema success is not scientific correctness.",
+    "Provided logs confirm request settings, not the exact Ollama software version or immutable model weights digest.",
+    "No independent final annotations or completed human correction times were supplied.",
+    "Agreement with manual is preliminary, not final evaluation.",
+    "This is a fixed lexical-context baseline, not whole-paper-in-context and not the multi-stage agent."
+  ],
+  "files_sha256": {
+    "input_log_archive": "2f8929cec02af0110787e99f8c0fc01d00e389b827674861236941c98bbc7909",
+    "input_raw_jsonl": "eae57978cc1451d384ad2fee26dcfc0b2e50f8bccced46bd0bf6b2d84c1e0f45"
+  }
+}

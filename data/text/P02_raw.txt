@@ -1,0 +1,2268 @@
+=== PDF PAGE 1 ===
+COUNTS: Benchmarking Object Detectors and Multimodal Large Language
+Models under Distribution Shifts
+Jiansheng Li†, Xingxuan Zhang†, Hao Zou, Yige Guo, Renzhe Xu, Yilong Liu
+Chuzhao Zhu, Yue He, Peng Cui*
+Department of Computer Science, Tsinghua University
+lijs23@mails.tsinghua.edu.cn,cuip@tsinghua.edu.cn
+Abstract
+Current object detectors often suffer significant perfor-
+mance degradation in real-world applications when en-
+countering distributional shifts. Consequently, the out-of-
+distribution (OOD) generalization capability of object de-
+tectors has garnered increasing attention from researchers.
+Despite this growing interest, there remains a lack of a
+large-scale, comprehensive dataset and evaluation bench-
+mark with fine-grained annotations tailored to assess the
+OOD generalization on more intricate tasks like object de-
+tection and grounding.
+To address this gap, we intro-
+duce COUNTS, a large-scale OOD dataset with object-level
+annotations. COUNTS encompasses 14 natural distribu-
+tional shifts, over 222K samples, and more than 1,196K
+labeled bounding boxes. Leveraging COUNTS, we intro-
+duce two novel benchmarks: O(OD)2 and OODG. O(OD)2
+is designed to comprehensively evaluate the OOD gener-
+alization capabilities of object detectors by utilizing con-
+trolled distribution shifts between training and testing data.
+OODG, on the other hand, aims to assess the OOD general-
+ization of grounding abilities in multimodal large language
+models (MLLMs).
+Our findings reveal that, while large
+models and extensive pre-training data substantially en-
+hance performance in in-distribution (IID) scenarios, sig-
+nificant limitations and opportunities for improvement per-
+sist in OOD contexts for both object detectors and MLLMs.
+In visual grounding tasks, even the advanced GPT-4o and
+Gemini-1.5 only achieve 56.7% and 28.0% accuracy, re-
+spectively. We hope COUNTS facilitates advancements in
+the development and assessment of robust object detectors
+and MLLMs capable of maintaining high performance un-
+der distributional shifts.
+1†Equal Contribution, ∗Corresponding Author
+2Code and Dataset are available at https://github.com/
+jiansheng-li/COUNTS_benchmark.
+1. Introduction
+Extensive literature demonstrates that when the indepen-
+dent and identically distributed (IID) assumption between
+training and test data is violated, existing models may
+experience significant performance degradation [27, 36,
+79, 99].
+Even current multimodal large language mod-
+els (MLLMs)[1, 3, 15, 61, 73] exhibit limited out-of-
+distribution generalization capabilities, severely hindering
+their usability and trustworthiness in specific domains [22,
+86, 95].
+The challenges inherent in out-of-distribution (OOD)
+generalization have spurred significant research interest.
+However, existing efforts have predominantly centered on
+image classification tasks [21, 36, 43], leaving a consid-
+erable gap in our understanding of how models perform
+on more intricate, real-world tasks.
+Furthermore, while
+recent works on MLLMs have aimed for comprehensive
+evaluation [4, 53, 91], they often neglect the crucial aspect
+of grounding model responses within the visual context.
+This grounding is indispensable for sophisticated applica-
+tions such as detailed visual comprehension, interactive em-
+bodied agents, and localized content manipulation. Recent
+advancements allowing models to process user-specified
+regions via bounding boxes represent a promising direc-
+tion [66], but a thorough investigation of grounding abilities
+from an OOD generalization perspective remains an open
+research area. This underscores the need for novel bench-
+marks and datasets specifically designed to rigorously as-
+sess these critical facets of model performance.
+This discrepancy can be attributed to the scarcity of
+suitable benchmark datasets. While comprehensive bench-
+marks for classification tasks abound [26, 28, 36, 63], there
+is a dearth of robust benchmarks offering finer-grained
+annotations.
+Previous studies have often relied on syn-
+thetically corrupted data for robustness evaluation [59],
+but the extent to which such simulations accurately re-
+flect real-world scenarios remains debatable. Consequently,
+other research has turned to collecting images from the
+This CVPR paper is the Open Access version, provided by the Computer Vision Foundation.
+Except for this watermark, it is identical to the accepted version;
+the final published version of the proceedings is available on IEEE Xplore.
+9186
+
+
+=== PDF PAGE 2 ===
+internet to construct datasets.
+For example, road scene
+datasets [11, 16, 33, 87] have been employed to benchmark
+the domain generalization of detectors [25, 35, 45, 102].
+However, such scene-specific datasets lack generalizability
+and domain diversity, potentially leading to biased robust-
+ness assessments. Moreover, recent efforts have sought to
+analyze the out-of-distribution generalization capabilities of
+MLLMs [22, 95]. Nonetheless, due to the absence of ap-
+propriate benchmarks, these studies have primarily focused
+on simple image-level classification tasks [32], neglecting
+the investigation of fine-grained visual grounding general-
+ization in large models.
+In this work, we introduce Common Objects UNder
+disTribution Shifts (COUNTS), a large-scale finely anno-
+tated dataset designed for OOD generalization research.
+COUNTS comprises 14 distinct domains, 35 categories,
+and 222,234 samples, all derived from real-world images
+and meticulously labeled through a combination of auto-
+mated pipelines and human annotation. As the first real-
+world dataset to support both training and testing of OOD
+generalization for object detection and grounding tasks,
+COUNTS enables us to propose two novel benchmarks:
+OOD in Object Detection (O(OD)2) for evaluating object
+detectors and OOD Grounding (OODG) for assessing the
+grounding generalization capabilities of MLLMs.
+In OODG, given the lack of transparency regarding
+MLLMs’ training data, we define distribution shift as the
+discrepancy between few-shot examples (in-context learn-
+ing) and test samples. This definition reflects the real-world
+usage of MLLMs, where users typically provide prompts
+and examples before deployment, underscoring the impor-
+tance of generalization based on given information.
+We propose five settings in OODG:
+1. Zero-shot capability assesses the MLLM’s zero-shot
+grounding ability across diverse domains.
+2. ICL with IID samples evaluates the MLLM’s perfor-
+mance when the in-context examples (ICE) and test samples
+are independent and identically distributed.
+3. Generalization under covariate shifts examines the
+MLLM’s generalization ability when faced with unknown
+input sample distributions.
+4. Generalization under label shifts investigates the
+MLLM’s generalization ability when faced with unknown
+test label distributions.
+5. Generalization under spurious correlation shifts
+assesses the MLLM’s generalization ability on unknown
+test sample distributions when spurious correlations be-
+tween visual features and labels exist in the ICE.
+Our contributions are summarized as follows:
+• We introduce COUNTS, the first large-scale dataset
+with fine-grained annotations specifically designed to
+support both object detection and grounding tasks un-
+der natural distribution shifts.
+• We propose O(OD)2, a benchmark for evaluating the
+OOD generalization capabilities of object detectors us-
+ing COUNTS. Through comprehensive analysis, we
+identify common factors that contribute to model ro-
+bustness, providing insights that can inform the devel-
+opment of more resilient detection algorithms.
+• We introduce OODG, a benchmark with five distinct
+settings designed to assess the OOD generalization of
+grounding abilities in MLLMs. Leveraging COUNTS,
+we investigate the impact of ICL distribution shifts on
+the grounding performance of MLLMs.
+2. Related Works
+In this section, we briefly review the previous works on ob-
+ject detection and multimodal large language models.
+Object Detection There have been large amounts of lit-
+erature proposing the models and benchmarks of object de-
+tectors. The models of object detectors can be categorized
+into two classes, that are single-stage detectors [48, 50,
+72, 74, 100] and two-stage detectors [18, 19, 24, 47, 68].
+They usually relies on the convolutional layer [39] to ex-
+tract the representation of images. Recently, motivated by
+the advancement of transformer architecture [75], many
+transformer-based object detectors [7, 103] are proposed.
+To evaluate the performance of the various object detec-
+tor, several datasets are proposed, such as COCO [46] and
+VOC [13].
+However, in the wild scenarios, the object
+detectors may face the impact of corruption and distribu-
+tion shifts.
+To incorporate these factors into considera-
+tion, COCO-C [59] and COCO-O [55] are sequentially pro-
+posed. COCO-C adds synthetic corruptions into the images
+of COCO to obtain the perturbated images. COCO-O aims
+to evaluate the out-of-distribution generalization of detec-
+tors and account for natural distribution shift.
+Multimodal Large Language Models In recent years,
+many multimodal large language models are developed to
+jointly encode vision and language [10, 44, 65, 71, 92].
+They are pre-trained with massive amount of vision data and
+text on the web. As these multimodal large language mod-
+els evolve, they are becoming increasingly excelling in un-
+derstanding the content combining visual and textual infor-
+mation. Based on the pre-trained large models, instruction-
+tuning [2, 29, 41, 60, 97] can be applied and improve their
+capability of instruction following. Researchers can harness
+the power of multimodal large language models to conduct
+grounding [66] and provide insightful answers to questions
+pertaining to images, such as the object information in the
+images.
+Benchmark of MLLM To assess the capabilities of
+multimodal large language models, the research commu-
+nity has developed massive amount of benchmarks. Some
+benchmarks focus on the single-task evaluation. For ex-
+ample, VQA [20], OK-VQA [56], and GQA [30] are all
+9187
+
+
+=== PDF PAGE 3 ===
+dedicated to the pursuit of excellence in the domain of vi-
+sual question answering. To compensate the insufficiency
+of these benchmarks in holistical assessment of multimodal
+large language models [40, 51, 51, 85, 90, 90], numerous
+benchmarks are proposed to evaluate the other aspect of
+the models, including adversarial robustness [98], halluci-
+nation [12], mathematical ability [53] and multimodality
+handling [57, 91]. Although these benchmarks inspect the
+capabilities of multimodal large language models in differ-
+ent tasks, they neglect the impact of distribution shift, which
+is the focus of this paper.
+3. The COUNTS Dataset
+3.1. Overview of COUNTS
+We introduce Common Objects UNder disTribution Shifts
+(COUNTS), a large-scale, fine-grained annotated dataset
+designed to facilitate the training and evaluation of tradi-
+tional object detectors, as well as to assess the OOD ground-
+ing capabilities of MLLMs.
+COUNTS encompasses 35
+object categories (visual concepts), 14 distinct domains,
+222,234 images, and 1,196,114 annotated bounding boxes.
+All images in COUNTS are sourced from real-world scenes,
+ensuring the absence of artificially generated samples. As
+noted in prior work [55, 94], naturally occurring distribution
+shifts more accurately reflect the challenges encountered in
+real-world applications, while also presenting greater po-
+tential for meaningful solutions. Furthermore, each domain
+within COUNTS includes the full spectrum of object cate-
+gories, guaranteeing the validity of cross-distribution test-
+ing.
+COUNTS provides significant distribution shifts to sup-
+port the evaluation of OOD generalization abilities. Exam-
+ple images are shown in Figure 1. Existing OOD general-
+ization datasets primarily focus on classification tasks, lim-
+iting their ability to examine fine-grained spatial visual in-
+formation. Different domains may differentially impact var-
+ious regions within the same image (e.g., areas with vary-
+ing snow thickness), posing greater challenges for models
+to perceive visual information at a spatially granular level.
+Additionally, COUNTS’s ability to support the training of
+detectors, coupled with its abundance of domains and cat-
+egories, allows for the creation of controlled distribution
+shifts by adjusting the training and testing distributions.
+3.2. domain Selection
+To ensure that the selected domains accurately reflect the
+data distributions likely encountered in real-world model
+deployment, we focused on domains that are prevalent in
+real-world scenarios and have the potential to significantly
+impact image pixel distributions, while also striving for mu-
+tual independence among the chosen domains. Ultimately,
+we identified 14 domains: dim, painting, snow, sand, hand-
+made, street, road, water, grass, indoor, mountain, sky, tree,
+and occlusion. These domains are frequently encountered
+in daily life and are likely to exhibit distinct associations
+with objects.
+It is important to note that objects within
+the samples are typically in the foreground, while domains
+often serve as background elements or overall image at-
+tributes. Therefore, we annotate domains at the image level,
+while bounding boxes are provided at the object level. A
+more comprehensive description and additional information
+regarding these domains can be found in Appendix A.
+3.3. Data Collection
+We primarily employed a three-stage data selection and an-
+notation process.
+In the first stage, we conduct an ini-
+tial screening of publicly available image datasets con-
+taining image captions, based on our predefined do-
+main space.
+We consider Open Images [38], Visual
+Genome (VG) [37], RefCOCO [34], RefCOCO+ [34], Re-
+fCOCOg [89], Flickr30K [64], and GranD [66].
+In to-
+tal, more than 5 million images with domains are initially
+screened. In the second stage, we engaged human annota-
+tors to verify and annotate the domain information of the
+selected images. Only samples that were consistently iden-
+tified as belonging to the same domain by two independent
+annotators were retained and the labeled domain is consid-
+ered as the ground-truth domain for each image. In the third
+stage, we randomly sampled 10% of the data within each
+domain to form the test and validation sets. We observe that
+datasets such as Open Images and GranD contained auto-
+matically annotated data, resulting in incomplete or inaccu-
+rate bounding box annotations for some objects. Our exper-
+iments reveal that training detectors on data with incomplete
+bounding box annotations did not significantly impact their
+performance. Conversely, incomplete or inaccurate annota-
+tions in the test or validation sets notably affected the re-
+liability of the test results. Therefore, we employ human
+annotators to meticulously re-annotate the bounding boxes
+in the test and validation sets, ensuring that each object is
+labeled and verified by two independent annotators. A total
+of 23,000 images are re-annotated with bounding boxes by
+annotators. Please see more details in Appendix A.
+3.4. Comparison with Existing Benchmarks
+To further distinguish COUNTS from existing OOD gen-
+eralization benchmarks, Table 1 provides a comparative
+overview of relevant dataset characteristics. While current
+large-scale OOD benchmarks predominantly focus on im-
+age classification, those offering finer-grained annotations
+(e.g., object detection) tend to be limited in scope. Existing
+datasets often lack either a sufficient diversity of domains
+to thoroughly assess OOD generalization capabilities or the
+scale necessary to support robust detector training and con-
+trolled experimentation with distribution shifts. COUNTS
+9188
+
+
+=== PDF PAGE 4 ===
+Figure 1. Examples of images in COUNTS. Each image is annotated with domain and objects.
+addresses these limitations by offering a substantial num-
+ber of diverse domains, a vast corpus of natural images, and
+high-quality fine-grained annotations. This unique combi-
+nation enables researchers to explore a wider range of ad-
+vanced and complex OOD generalization tasks within the
+visual domain, including those requiring precise object lo-
+calization and detection under varying conditions.
+4. Benchmarks
+4.1. OOD in Object Detection (O(OD)2)
+O(OD)2 is designed to assess the OOD generalization ca-
+pabilities of existing object detectors and to investigate the
+key factors that influence their generalization performance,
+thereby providing insights for future advancements.
+Given the strong performance of current detectors under
+IID conditions, we specifically focus on their performance
+in unknown domains where the test domains do not overlap
+with the training domains. As COUNTS maintains a con-
+sistent category space across all domains, we utilize the full
+set of categories for both training and testing phases.
+Furthermore, prior research suggests that evaluating
+models on multiple target distributions, rather than a sin-
+gle one, more accurately reflects real-world scenarios with
+numerous potential unknown distributions and mitigates the
+risk of unfairness caused by target distribution information
+leakage [88, 94]. Consequently, we employ multiple do-
+mains as target domains, with the remaining domains serv-
+ing as the training set. Specifically, in the main paper, we
+adopt sky, occlusion, grass, water, dim, and handmake as the
+target domains due to their representation of diverse distri-
+bution shift patterns. For example, the sky domain presents
+challenges due to the high variability in angle and light-
+ing conditions. The occlusion domain tests the model’s ro-
+bustness to partial or complete object obstruction, while the
+grass and water domains introduce complex backgrounds
+with varying textures and reflections.
+The dim domain
+evaluates performance under low-light conditions, and the
+handmake domain assesses generalization to artistic rendi-
+tions or sketches of objects.
+4.2. OOD in Grounding (OODG)
+With OODG, we investigate the generalization abilities of
+MLLMs in the context of grounding tasks, a critical compo-
+nent for various real-world applications such as autonomous
+driving and visual perception in autonomous systems.
+Currently, there is no universally accepted definition for
+OOD generalization in MLLMs. Traditional OOD gener-
+alization approaches rely on artificially constructed distri-
+bution shifts between training and test data. However, due
+to the unknown nature of current MLLMs’ pre-training and
+fine-tuning data, it is challenging to characterize the distri-
+bution shifts between their training and test data.
+Given the limited information available regarding the
+pre-training and fine-tuning data of many MLLMs, we pro-
+pose to define distribution shifts within the ICL stage. This
+approach allows us to examine the generalization capabili-
+ties of MLLMs when there are distribution shifts between
+the ICE and the actual test samples. This setting is well-
+justified, as MLLM parameters remain fixed in many appli-
+cations, and defining distribution shifts during ICL enables
+assessment of their generalization to diverse scenarios in
+real-world deployment. It is worth noting that COUNTS
+contains a sufficient amount of high-quality data to sup-
+port fine-tuning the grounding capabilities of MLLMs. This
+opens up the possibility of investigating the models’ gener-
+alization abilities when distribution shifts occur between the
+fine-tuning data and test data. However, this is not the pri-
+mary focus of this work.
+We utilize data from the human-annotated test and val-
+idation sets to construct the evaluation framework for this
+problem. We primarily consider three testing scenarios:
+1. Visual Grounding. Given an image and a region of
+interest, we query the multimodal large language model and
+assess the accuracy of its textual response.
+2. Recognition and Localization. Given an image and a
+question, we evaluate the accuracy of the model’s predicted
+bounding box coordinates for the relevant region.
+3. Visual and Semantic Mapping. Given an image and
+a sequence of textual descriptions, we assess the accuracy
+of the model’s ability to map the descriptions to the corre-
+sponding regions in the image.
+For generalization evaluation, we consider five distinct
+settings:
+9189
+
+
+=== PDF PAGE 5 ===
+Datasets
+Task
+Domain Num.
+Class Num.
+Natural Images
+Images / Domain
+PACS[42]
+Classification
+4
+7
+9,991
+2,497
+VLCS[14]
+4
+5
+10,729
+2,682
+Officehome[76]
+4
+65
+15,588
+3,897
+DomainNet[63]
+6
+345
+586,575
+97,762
+OOD-CV[96]
+5
+10
+2,632
+526
+Comic2k[31]
+1
+6
+2,000
+2,000
+Clipart[31]
+Object
+1
+20
+1,000
+1,000
+Watercolor[31]
+Detection&
+1
+6
+2,000
+2,000
+COCO-C[58]
+Grounding
+15
+80
+0
+0
+COCO-O[54]
+6
+80
+6,782
+1,130
+COUNTS (ours)
+14
+35
+222,234
+15,874
+Table 1. Overview of current OOD generalization and robust detection benchmarks.
+1. Zero-shot Generalization. This setting investigates
+the ability of MLLMs to recognize visual concepts across
+various domains without any prior examples.
+2.
+I.I.D.
+ICL. This setting examines the i.i.d. generalization capa-
+bility of MLLMs when provided with examples drawn from
+the same distribution as the test data. 3. ICL with Co-
+variate Shifts. This setting explores the impact of covari-
+ate shifts between in-context examples and test samples on
+model performance. It aligns with existing OOD general-
+ization research, where examples and test samples originate
+from different domains, to assess the model’s ability to gen-
+eralize to unseen sample distributions. 4. ICL with Label
+Shifts. This setting investigates the generalization capabil-
+ity of MLLMs when label shifts exist between in-context
+examples and test samples. It aims to determine whether the
+distribution of labels in the examples significantly affects
+model performance when the distribution of visual concepts
+in the test data is unknown. 5. ICL with Spurious Corre-
+lation Shifts. This setting examines whether MLLMs are
+misled by spurious correlations between image features and
+descriptions in the in-context examples, causing them to
+overlook more fundamental relationships. Specifically, due
+to sampling bias, providing ICL samples may introduce sta-
+tistical associations between irrelevant features and descrip-
+tions. For instance, if the concept cat frequently appears
+in darker indoor settings while dog appears predominantly
+outdoors in the ICL samples, a spurious correlation may
+arise between dim lighting and the concept cat or between
+outdoor environments and the concept dog. This could lead
+to erroneous predictions when the model encounters a cat in
+an outdoor setting.
+5. Experiments
+5.1. OOD in Object Detection
+For O(OD)2, we employ representative object detectors
+spanning two distinct architectures: the two-stage Faster R-
+CNN [68] and the one-stage detectors RetinaNet [48] and
+YOLOv9 [77]. All experiments were conducted using the
+MMDetection framework, adhering to the optimal training
+configurations specified in the respective original publica-
+tions. The computational resources for this benchmark con-
+sisted of NVIDIA RTX 4090 GPUs. We investigate the im-
+pact of various advanced model architectures on the OOD
+generalization capabilities of object detectors, focusing on
+the backbone, neck, and head components. All experiments
+investigating model structures begin by training detectors
+from initial parameters pre-trained on ImageNet, ensuring
+a fair comparison across architectures. To further explore
+the influence of pre-training data on a detector’s OOD gen-
+eralization ability, we utilize diverse pre-training datasets
+for model initialization on representative model structures.
+Introduction of the evaluated models and more experimen-
+tal setups such as training hyperparameter selection are de-
+tailed in Appendix B.
+The main results of O(OD)2 with various detector ar-
+chitectures and models are shown in Table 2. Existing de-
+tectors exhibit limited OOD generalization capabilities and
+improvements in IID performance do not necessarily trans-
+late to enhanced OOD generalization. Performance across
+various OOD scenarios was notably suboptimal compared
+with their performance on IID benchmarks. In some cases,
+IID improvements may even negatively impact OOD per-
+formance. For example, with stronger neck NAS-FPN and
+head FreeAnchor, the detectors show weaker generalization
+across domains.
+For two-stage detectors, modifications to the head archi-
+tecture yield more significant improvements than strength-
+ening the backbone. For one-stage detectors, both stronger
+backbones and heads contribute to improved results. This
+suggests that the head can be the key to learning strong
+local representations and reducing environmental impacts.
+Thus optimizing the head design may be a more effective
+strategy for enhancing OOD generalization. Moreover, im-
+provements in the neck architecture have limited impacts on
+OOD generalization. Among all evaluated models, DINO
+and DINOv2 demonstrated the most favorable performance,
+9190
+
+
+=== PDF PAGE 6 ===
+VAL
+Test mAP
+mAP
+Sky
+Occlusion
+Grass
+Water
+Dim
+Handmake
+Avg
+Two-stage Detector
+Faster R-CNN
+Backbone
+RN-50 [23]
+0.279
+0.178
+0.139
+0.156
+0.103
+0.140
+0.134
+0.135
+RN-101 [23]
+0.325
+0.212
+0.143
+0.166
+0.110
+0.152
+0.144
+0.148
+RX-101-32x4d [84]
+0.310
+0.200
+0.163
+0.179
+0.109
+0.159
+0.132
+0.150
+Swin-T [52]
+0.308
+0.192
+0.158
+0.163
+0.102
+0.155
+0.129
+0.142
+PVTv2-B2 [81]
+0.303
+0.189
+0.156
+0.161
+0.103
+0.153
+0.126
+0.141
+Neck
+FPN [47]
+0.279
+0.178
+0.139
+0.156
+0.103
+0.140
+0.134
+0.135
+PAFPN [49]
+0.309
+0.184
+0.148
+0.158
+0.140
+0.109
+0.119
+0.140
+NAS-FPN [17]
+0.298
+0.186
+0.141
+0.153
+0.143
+0.108
+0.113
+0.136
+Head
+Standard
+0.279
+0.178
+0.139
+0.156
+0.103
+0.140
+0.134
+0.135
+Cascade [5]
+0.339
+0.193
+0.162
+0.172
+0.111
+0.154
+0.146
+0.149
+SABL [78]
+0.347
+0.218
+0.177
+0.182
+0.135
+0.165
+0.158
+0.162
+2_Heads [83]
+0.308
+0.197
+0.163
+0.163
+0.120
+0.150
+0.133
+0.149
+Groie [70]
+0.309
+0.188
+0.153
+0.164
+0.148
+0.150
+0.131
+0.141
+One-stage Detector
+RetinaNet
+Backbone
+RN-50 [23]
+0.331
+0.199
+0.189
+0.166
+0.108
+0.179
+0.149
+0.156
+RN-101 [23]
+0.342
+0.203
+0.194
+0.175
+0.110
+0.192
+0.149
+0.162
+RX-101-32x4d [84]
+0.302
+0.189
+0.158
+0.169
+0.104
+0.147
+0.131
+0.144
+Swin-T [52]
+0.340
+0.201
+0.191
+0.179
+0.117
+0.188
+0.146
+0.162
+PVTv2-B2 [81]
+0.338
+0.192
+0.184
+0.175
+0.109
+0.183
+0.143
+0.158
+Neck
+FPN [47]
+0.331
+0.199
+0.189
+0.166
+0.108
+0.179
+0.149
+0.156
+PAFPN [49]
+0.339
+0.205
+0.178
+0.166
+0.123
+0.162
+0.138
+0.157
+NAS-FPN [17]
+0.306
+0.146
+0.141
+0.157
+0.113
+0.128
+0.127
+0.133
+Head
+Standard
+0.331
+0.199
+0.189
+0.166
+0.108
+0.179
+0.149
+0.156
+SABL [78]
+0.345
+0.214
+0.189
+0.180
+0.141
+0.168
+0.156
+0.161
+FSAF [101]
+0.332
+0.174
+0.172
+0.168
+0.123
+0.162
+0.127
+0.153
+FreeAnchor [93]
+0.298
+0.166
+0.115
+0.163
+0.111
+0.138
+0.116
+0.131
+YOLO V9 [77]
+0.282
+0.190
+0.118
+0.160
+0.120
+0.153
+0.121
+0.150
+DETR [6]
+0.348
+0.211
+0.183
+0.185
+0.121
+0.209
+0.159
+0.168
+DINO [8]
+0.384
+0.250
+0.250
+0.229
+0.169
+0.212
+0.181
+0.213
+DINO V2 [62]
+0.389
+0.252
+0.249
+0.231
+0.165
+0.213
+0.181
+0.213
+Table 2. Comparison of object detectors with different backbone, neck, and head. The best results of components for each detector are
+highlighted in bold font.
+significantly outperforming other detectors. This suggests
+that, in addition to model architecture, training strategies
+can exert a substantial influence on a model’s OOD gener-
+alization capabilities.
+In Table 3, we analyze the impact of pre-training data
+and methods on the OOD generalization capabilities of ob-
+ject detectors. Our findings reveal that increasing the size of
+pre-training data or employing self-supervised pre-training
+methods does not yield significant improvements in gen-
+eralization. However, utilizing advanced training method-
+ologies can substantially enhance model performance. For
+instance, Sup_timm [82], when trained on the same data,
+achieves a 2.67% absolute improvement in mean average
+precision (mAP) and an 18.9% relative improvement com-
+pared to traditional ImageNet pre-training.
+5.2. OOD in Grounding
+For OODG, we evaluated state-of-the-art multimodal large
+models including GPT-4, Gemini 1.5, and Claude 3. Due
+to space constraints, we focus on Visual Grounding and
+Recognition and Localization and primarily present results
+for GPT-4 and Gemini 1.5 Flash in the main body of this
+paper, with additional findings provided in Appendix C.
+• Visual Grounding.
+In order to study the ability of
+multimodal large models to perform grounding within
+given regions, we implemented a methodology involv-
+ing the use of highlighted bounding boxes to delin-
+eate objects or backgrounds within images. We then
+assessed the accuracy of the models’ returned visual
+concepts. To ensure a thorough evaluation of visual
+recognition across a wide range of region types, we in-
+cluded all categories and domains as potential visual
+concepts, reporting accuracy rates for small (<32×32),
+medium (from 32×32 to 96×96), and large (>96×96)
+bounding boxes. A multiple-choice approach was em-
+ployed, wherein all possible answers were presented in
+the prompt, and the accuracy of the model’s selected
+visual concept was verified. Further details regarding
+prompt design and experimental specifics can be found
+in Appendix B.
+9191
+
+
+=== PDF PAGE 7 ===
+Backbone method
+Pretraining Data
+VAL
+mAP on COUNTS
+mAP
+Sky
+Occlusion
+Grass
+Water
+Dim
+Handmake
+Avg
+Two-stage
+Faster R-CNN
+Supervised
+IN-1k
+0.301
+0.193
+0.140
+0.153
+0.112
+0.148
+0.136
+0.141
+Sup_timm [82]
+IN-1k
+0.323
+0.210
+0.147
+0.161
+0.118
+0.165
+0.139
+0.167
+MoCov2 [9]
+IN-1k
+0.298
+0.193
+0.136
+0.148
+0.114
+0.139
+0.118
+0.136
+Supervised
+IN-21k [69]
+0.313
+0.201
+0.142
+0.158
+0.114
+0.152
+0.134
+0.146
+One-stage
+RetinaNet
+Supervised
+IN-1k
+0.309
+0.197
+0.143
+0.156
+0.113
+0.151
+0.139
+0.145
+Sup_timm [82]
+IN-1k
+0.325
+0.214
+0.149
+0.162
+0.123
+0.170
+0.142
+0.170
+MoCov2 [9]
+IN-1k
+0.303
+0.189
+0.131
+0.144
+0.112
+0.135
+0.116
+0.133
+Supervised
+IN-21k [69]
+0.313
+0.201
+0.142
+0.158
+0.114
+0.152
+0.134
+0.146
+Table 3. Comparison of object detectors with different backbone and pretraining methods.
+Setting
+Model
+ICE
+Sky
+Occlusion
+Water
+Dim
+Handmake
+Overall
+S
+M
+L
+S
+M
+L
+S
+M
+L
+S
+M
+L
+S
+M
+L
+1
+GPT-4o
+0
+0.434
+0.727
+0.889
+0.362
+0.891
+0.805
+0.554
+0.797
+0.860
+0.626
+0.727
+0.737
+0.353
+0.595
+0.535
+0.659
+Gemini-1.5-Flash
+0
+0.444
+0.667
+0.778
+0.355
+0.674
+0.628
+0.533
+0.783
+0.858
+0.347
+0.716
+0.570
+0.333
+0.608
+0.575
+0.591
+GLaMM [67]
+0
+0.333
+0.667
+1.000
+0.387
+0.714
+0.444
+0.554
+0.857
+1.000
+0.429
+0.857
+0.857
+0.333
+0.429
+0.513
+0.625
+Qwen2-VL [80]
+0
+0.286
+0.667
+0.889
+0.333
+0.667
+0.355
+0.533
+0.667
+0.750
+0.385
+0.625
+0.714
+0.286
+0.444
+0.555
+0.544
+2
+GPT-4o
+1
+0.445
+0.778
+0.778
+0.571
+1.000
+1.000
+0.143
+0.429
+1.000
+0.333
+0.771
+0.750
+0.000
+0.680
+1.000
+0.646
+2
+0.445
+0.667
+0.778
+0.143
+0.857
+1.000
+0.554
+0.797
+0.860
+0.333
+0.778
+0.778
+0.000
+0.825
+1.000
+0.654
+Gemini-1.5-Flash
+1
+0.444
+0.714
+1.000
+0.143
+1.000
+0.857
+0.286
+0.857
+1.000
+0.222
+1.000
+0.889
+0.000
+0.637
+1.000
+0.670
+2
+0.444
+0.857
+1.000
+0.143
+1.000
+1.000
+0.143
+0.857
+1.000
+0.333
+1.000
+0.889
+0.000
+0.671
+1.000
+0.689
+3
+GPT-4o
+1
+0.143
+0.357
+0.857
+0.357
+0.786
+0.929
+0.143
+0.429
+0.786
+0.222
+0.722
+0.667
+0.000
+0.889
+1.000
+0.552
+2
+0.429
+0.556
+0.492
+0.385
+1.000
+0.929
+0.143
+0.429
+0.929
+0.278
+0.778
+0.778
+0.000
+0.714
+1.000
+0.589
+Gemini-1.5-Flash
+1
+0.222
+0.143
+0.143
+0.143
+0.143
+0.143
+0.286
+0.714
+0.857
+0.111
+0.444
+0.444
+0.000
+0.571
+1.000
+0.358
+2
+0.000
+0.000
+0.222
+0.143
+0.143
+0.143
+0.286
+0.714
+0.857
+0.222
+0.444
+0.444
+0.000
+0.571
+1.000
+0.346
+4
+GPT-4o
+1
+0.133
+0.286
+1.000
+0.429
+0.857
+0.857
+0.286
+0.429
+0.857
+0.000
+0.556
+0.667
+0.342
+0.432
+1.000
+0.533
+2
+0.143
+0.286
+1.000
+0.286
+0.571
+0.857
+0.286
+0.429
+0.857
+0.111
+0.667
+0.778
+0.000
+0.424
+1.000
+0.503
+Gemini-1.5-Flash
+1
+0.000
+0.111
+0.143
+0.111
+0.133
+0.127
+0.286
+0.857
+0.857
+0.111
+0.222
+0.222
+0.000
+0.714
+1.000
+0.317
+2
+0.111
+0.111
+0.143
+0.111
+0.137
+0.111
+0.286
+1.000
+0.714
+0.000
+0.222
+0.222
+0.000
+0.424
+1.000
+0.297
+5
+GPT-4o
+4
+0.286
+0.500
+0.917
+0.308
+0.444
+0.833
+0.375
+0.556
+0.750
+0.333
+0.588
+0.769
+0.133
+0.352
+0.462
+0.507
+8
+0.714
+0.875
+0.833
+0.311
+0.556
+0.833
+0.313
+0.778
+0.750
+0.143
+0.800
+0.923
+0.266
+0.412
+0.625
+0.609
+Gemini-1.5-Flash
+4
+0.500
+0.875
+0.888
+0.534
+0.473
+0.500
+0.375
+0.556
+0.750
+0.347
+0.716
+0.570
+0.400
+0.313
+0.769
+0.571
+8
+0.467
+0.889
+0.875
+0.690
+0.544
+0.812
+0.313
+0.778
+0.750
+0.347
+0.716
+0.570
+0.467
+0.353
+0.462
+0.602
+Table 4. Results of Visual Grounding. The selection accuracy of MLLMs is reported. S, M, and L indicate small, medium, and large
+objects, respectively.
+• Recognition and Localization. To assess the capability
+of MLLMs to perceive and comprehend comprehensive
+visual information within images, we designed a task
+wherein the MLLM is prompted to return the bound-
+ing box coordinates of specified visual elements. Input
+images were uniformly resized to a standardized resolu-
+tion (448×448) to mitigate potential errors arising from
+variations in image resolution and dimensions. We re-
+port the model’s performance across all categories and
+domains, as well as its mean average precision (mAP)
+on small, medium, and large bounding boxes.
+Zero-shot Generalization.
+We show the main results of
+Visual Grounding and Recognition and Localization in Ta-
+ble 4 and 5, respectively. While current MLLMs demon-
+strate strong performance on image-level tasks, their per-
+formance on fine-grained grounding tasks remains subopti-
+mal. Notably, both GPT-4o and Gemini-1.5 exhibit limita-
+tions when dealing with objects characterized by very small
+or very large bounding boxes, indicating a need for fur-
+ther enhancement of their localized perception capabilities.
+For instance, in the visual grounding task, GPT and Gemini
+achieve recognition accuracies of 35.3% and 33.3%, respec-
+tively, on small-sized bounding boxes within the handmake
+domain, markedly lower than other results. In the Recog-
+nition and Localization task, both GPT-4o and Gemini-1.5-
+Flash show weak generalization and are still quite far from
+being usable.
+ICL with IID Samples.
+Our findings reveal that incor-
+porating ICE drawn from the same distribution as the test
+samples significantly enhances Gemini’s performance on
+visual grounding tasks. This improvement becomes more
+pronounced with increasing ICE quantity (see Appendix C
+9192
+
+
+=== PDF PAGE 8 ===
+Setting
+Model
+ICE
+Occlusion
+Dim
+Handmake
+Overall
+S
+M
+L
+S
+M
+L
+S
+M
+L
+1
+GPT-4o
+0
+0.108
+0.099
+0.112
+0.108
+0.099
+0.112
+0.108
+0.099
+0.112
+0.106
+Gemini-1.5-Flash
+0
+0.083
+0.091
+0.090
+0.101
+0.099
+0.083
+0.100
+0.002
+0.089
+0.082
+2
+GPT-4o
+1
+0.113
+0.068
+0.101
+0.079
+0.101
+0.086
+0.099
+0.071
+0.100
+0.091
+2
+0.108
+0.059
+0.099
+0.083
+0.098
+0.083
+0.099
+0.068
+0.101
+0.089
+Gemini-1.5-Flash
+1
+0.107
+0.058
+0.099
+0.068
+0.106
+0.097
+0.068
+0.054
+0.093
+0.083
+2
+0.101
+0.048
+0.088
+0.079
+0.101
+0.086
+0.099
+0.079
+0.081
+0.085
+3
+GPT-4o
+1
+0.041
+0.035
+0.016
+0.008
+0.001
+0.072
+0.000
+0.019
+0.053
+0.027
+2
+0.040
+0.015
+0.032
+0.006
+0.004
+0.065
+0.000
+0.011
+0.038
+0.023
+Gemini-1.5-Flash
+1
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+2
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+4
+GPT-4o
+1
+0.036
+0.020
+0.101
+0.009
+0.014
+0.003
+0.100
+0.018
+0.101
+0.045
+2
+0.029
+0.018
+0.029
+0.019
+0.010
+0.013
+0.049
+0.058
+0.017
+0.027
+Gemini-1.5-Flash
+1
+0.008
+0.074
+0.036
+0.019
+0.006
+0.018
+0.071
+0.028
+0.011
+0.030
+2
+0.002
+0.101
+0.019
+0.008
+0.038
+0.009
+0.101
+0.020
+0.099
+0.044
+5
+GPT-4o
+4
+0.019
+0.028
+0.013
+0.025
+0.010
+0.009
+0.053
+0.091
+0.008
+0.028
+8
+0.002
+0.104
+0.016
+0.018
+0.010
+0.029
+0.084
+0.016
+0.009
+0.032
+Gemini-1.5-Flash
+4
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+8
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+0.000
+Table 5. Results of Recognition and Localization. mAP is reported.
+for results with varying ICE counts). Conversely, GPT does
+not exhibit a similar enhancement.
+ICL under Covariate / Concept / Spurious Correlation
+Shifts.
+Introducing distribution shifts, such as covariate
+and label shifts, into the ICE leads to a notable degrada-
+tion in Gemini’s performance compared to zero-shot learn-
+ing. In the Visual Grounding task, average accuracy drops
+from a maximum of 57.0% to 28.0%, representing a rela-
+tive decrease of 50.88%. While GPT-4o also experiences
+a performance decline, it is less severe, with a maximum
+decrease of 12.1%.
+These results highlight two critical conclusions:
+1. Defining distribution shifts within the ICL phase is
+both valid and impactful. This aligns with typical MLLM
+usage scenarios and is supported by our empirical findings,
+which demonstrate the substantial influence of ICL distribu-
+tion shifts on model performance. Notably, covariate shift,
+a non-adversarial and naturally occurring distribution shift,
+closely approximates real-world applications [94].
+The
+presence of such shifts within ICL can lead to model per-
+formance significantly below zero-shot levels, underscoring
+the importance of careful ICE data preparation and further
+research to mitigate the negative impact of ICL distribution
+shifts on generalization.
+2. How MLLMs leverage ICL to learn reliable knowl-
+edge is a crucial question. Consistent with our findings in
+IID experiments, Gemini appears to extract more informa-
+tion from ICE compared to GPT-4o. While beneficial under
+IID ICL conditions, this becomes detrimental when distri-
+bution shifts occur, potentially leading to the acquisition of
+spurious knowledge and severe performance degradation.
+This raises a critical question: How should MLLMs and
+LLMs learn and utilize knowledge from ICE, discerning be-
+tween factual information and statistical biases introduced
+by small sample sizes? When ICE and test data are from
+the same distribution, models should maximize knowledge
+extraction from ICE to efficiently acquire core knowledge.
+However, when distribution shifts are present, indiscrim-
+inate learning from ICE may be counterproductive. This
+provides a crucial research direction for improving MLLM
+generalization through ICL.
+6. Conclusion
+We introduce COUNTS, a comprehensive benchmark
+dataset designed to address the critical gap in evaluating and
+improving the OOD generalization capabilities of object de-
+tectors and MLLMs on fine-grained visual grounding tasks.
+By providing a large-scale dataset with diverse real-world
+distribution shifts and fine-grained annotations, COUNTS
+facilitates the development of more robust and reliable mod-
+els for complex visual tasks. The proposed benchmarks,
+O(OD)2 and OODG, enable a thorough investigation of the
+factors influencing OOD generalization and offer insights
+for advancing research in this crucial area.
+Acknowledgement
+This work was supported in part by China National Post-
+doctoral Program for Innovative Talents (BX20240203),
+Beijing Municipal Science and Technology Project (No.
+Z241100004224009), NSFC(No. 62425206, 62141607).
+9193
+
+
+=== PDF PAGE 9 ===
+References
+[1] Jean-Baptiste Alayrac, Jeff Donahue, Pauline Luc, Antoine
+Miech, Iain Barr, and et al. Flamingo: a visual language
+model for few-shot learning. Advances in Neural Informa-
+tion Processing Systems, 35:23716–23736, 2022. 1
+[2] Anas Awadalla, Irena Gao, Josh Gardner, Jack Hessel,
+Yusuf Hanafy, Wanrong Zhu, Kalyani Marathe, Yonatan
+Bitton, Samir Gadre, Shiori Sagawa, et al. Openflamingo:
+An open-source framework for training large autoregressive
+vision-language models. arXiv preprint arXiv:2308.01390,
+2023. 2
+[3] Jinze Bai, Shuai Bai, Shusheng Yang, Shijie Wang, Sinan
+Tan, and et al.
+Qwen-vl:
+A frontier large vision-
+language model with versatile abilities.
+arXiv preprint
+arXiv:2308.12966, 2023. 1
+[4] Shuai Bai, Shusheng Yang, Jinze Bai, Peng Wang, Xingx-
+uan Zhang, Junyang Lin, Xinggang Wang, Chang Zhou,
+and Jingren Zhou.
+Touchstone:
+Evaluating vision-
+language models by language models.
+arXiv preprint
+arXiv:2308.16890, 2023. 1
+[5] Zhaowei Cai and Nuno Vasconcelos. Cascade r-cnn: High
+quality object detection and instance segmentation. IEEE
+transactions on pattern analysis and machine intelligence,
+43(5):1483–1498, 2019. 6
+[6] Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nico-
+las Usunier, Alexander Kirillov, and Sergey Zagoruyko.
+End-to-end object detection with transformers.
+CoRR,
+abs/2005.12872, 2020. 6
+[7] Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nico-
+las Usunier, Alexander Kirillov, and Sergey Zagoruyko.
+End-to-end object detection with transformers. In European
+conference on computer vision, pages 213–229. Springer,
+2020. 2
+[8] Mathilde Caron, Hugo Touvron, Ishan Misra, Hervé Jé-
+gou, Julien Mairal, Piotr Bojanowski, and Armand Joulin.
+Emerging properties in self-supervised vision transformers.
+CoRR, abs/2104.14294, 2021. 6
+[9] Xinlei Chen, Haoqi Fan, Ross Girshick, and Kaiming He.
+Improved baselines with momentum contrastive learning.
+arXiv preprint arXiv:2003.04297, 2020. 7
+[10] Yen-Chun Chen, Linjie Li, Licheng Yu, Ahmed El Kholy,
+Faisal Ahmed, Zhe Gan, Yu Cheng, and Jingjing Liu.
+Uniter: Universal image-text representation learning.
+In
+European conference on computer vision, pages 104–120.
+Springer, 2020. 2
+[11] Marius Cordts, Mohamed Omran, Sebastian Ramos, Timo
+Rehfeld, Markus Enzweiler, Rodrigo Benenson, Uwe
+Franke, Stefan Roth, and Bernt Schiele.
+The cityscapes
+dataset for semantic urban scene understanding. In 2016
+IEEE Conference on Computer Vision and Pattern Recog-
+nition (CVPR), pages 3213–3223, 2016. 2
+[12] Chenhang Cui, Yiyang Zhou, Xinyu Yang, Shirley Wu, Lin-
+jun Zhang, James Zou, and Huaxiu Yao. Holistic analysis of
+hallucination in gpt-4v (ision): Bias and interference chal-
+lenges. arXiv preprint arXiv:2311.03287, 2023. 3
+[13] Mark Everingham, SM Ali Eslami, Luc Van Gool, Christo-
+pher KI Williams, John Winn, and Andrew Zisserman. The
+pascal visual object classes challenge: A retrospective. In-
+ternational journal of computer vision, 111:98–136, 2015.
+2
+[14] Chen Fang, Ye Xu, and Daniel N. Rockmore. Unbiased
+metric learning: On the utilization of multiple datasets and
+web images for softening bias. In 2013 IEEE International
+Conference on Computer Vision, pages 1657–1664, 2013.
+5
+[15] Peng Gao, Jiaming Han, Renrui Zhang, Ziyi Lin, Shijie
+Geng, Aojun Zhou, Wei Zhang, Pan Lu, Conghui He, Xi-
+angyu Yue, et al.
+Llama-adapter v2: Parameter-efficient
+visual instruction model. arXiv preprint arXiv:2304.15010,
+2023. 1
+[16] Andreas Geiger, Philip Lenz, and Raquel Urtasun. Are we
+ready for autonomous driving? the kitti vision benchmark
+suite. In 2012 IEEE Conference on Computer Vision and
+Pattern Recognition, pages 3354–3361, 2012. 2
+[17] Golnaz Ghiasi, Tsung-Yi Lin, and Quoc V Le. Nas-fpn:
+Learning scalable feature pyramid architecture for object
+detection. In Proceedings of the IEEE/CVF conference on
+computer vision and pattern recognition, pages 7036–7045,
+2019. 6
+[18] Ross Girshick.
+Fast r-cnn.
+In Proceedings of the IEEE
+international conference on computer vision, pages 1440–
+1448, 2015. 2
+[19] Ross Girshick, Jeff Donahue, Trevor Darrell, and Jitendra
+Malik.
+Rich feature hierarchies for accurate object de-
+tection and semantic segmentation. In Proceedings of the
+IEEE conference on computer vision and pattern recogni-
+tion, pages 580–587, 2014. 2
+[20] Yash Goyal, Tejas Khot, Douglas Summers-Stay, Dhruv
+Batra, and Devi Parikh. Making the v in vqa matter: El-
+evating the role of image understanding in visual ques-
+tion answering. In Proceedings of the IEEE conference on
+computer vision and pattern recognition, pages 6904–6913,
+2017. 2
+[21] Ishaan Gulrajani and David Lopez-Paz. In search of lost
+domain generalization. arXiv preprint arXiv:2007.01434,
+2020. 1
+[22] Zhongyi Han, Guanglin Zhou, Rundong He, Jindong Wang,
+Xing Xie, Tailin Wu, Yilong Yin, Salman Khan, Lina Yao,
+Tongliang Liu, et al. How well does gpt-4v (ision) adapt
+to distribution shifts? a preliminary investigation. arXiv
+preprint arXiv:2312.07424, 2023. 1, 2
+[23] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+Deep residual learning for image recognition. In Proceed-
+ings of the IEEE conference on computer vision and pattern
+recognition, pages 770–778, 2016. 6
+[24] Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross Gir-
+shick. Mask r-cnn. In Proceedings of the IEEE interna-
+tional conference on computer vision, pages 2961–2969,
+2017. 2
+[25] Zhenwei He and Lei Zhang. Multi-adversarial faster-rcnn
+for unrestricted object detection. In 2019 IEEE/CVF In-
+ternational Conference on Computer Vision (ICCV), pages
+6667–6676, 2019. 2
+9194
+
+
+=== PDF PAGE 10 ===
+[26] Dan Hendrycks and Thomas Dietterich.
+Benchmarking
+neural network robustness to common corruptions and per-
+turbations. arXiv preprint arXiv:1903.12261, 2019. 1
+[27] Dan Hendrycks, Steven Basart, Norman Mu, Saurav Kada-
+vath, Frank Wang, Evan Dorundo, Rahul Desai, Tyler Zhu,
+Samyak Parajuli, Mike Guo, et al. The many faces of ro-
+bustness: A critical analysis of out-of-distribution gener-
+alization. In Proceedings of the IEEE/CVF international
+conference on computer vision, pages 8340–8349, 2021. 1
+[28] Dan Hendrycks, Kevin Zhao, Steven Basart, Jacob Stein-
+hardt, and Dawn Song. Natural adversarial examples. In
+Proceedings of the IEEE/CVF conference on computer vi-
+sion and pattern recognition, pages 15262–15271, 2021. 1
+[29] Yupan Huang, Zaiqiao Meng, Fangyu Liu, Yixuan Su,
+Nigel Collier, and Yutong Lu.
+Sparkles:
+Unlocking
+chats across multiple images for multimodal instruction-
+following models. arXiv preprint arXiv:2308.16463, 2023.
+2
+[30] Drew A Hudson and Christopher D Manning. Gqa: A new
+dataset for real-world visual reasoning and compositional
+question answering. In Proceedings of the IEEE/CVF con-
+ference on computer vision and pattern recognition, pages
+6700–6709, 2019. 2
+[31] Naoto Inoue, Ryosuke Furuta, Toshihiko Yamasaki, and
+Kiyoharu Aizawa. Cross-domain weakly-supervised object
+detection through progressive domain adaptation. In Pro-
+ceedings of the IEEE Conference on Computer Vision and
+Pattern Recognition (CVPR), 2018. 5
+[32] Yixing Jiang, Jeremy Irvin, Ji Hun Wang, Muham-
+mad Ahmed Chaudhry, Jonathan H Chen, and Andrew Y
+Ng. Many-shot in-context learning in multimodal founda-
+tion models. arXiv preprint arXiv:2405.09798, 2024. 2
+[33] Matthew
+Johnson-Roberson,
+Charles
+Barto,
+Rounak
+Mehta, Sharath Nittur Sridhar, Karl Rosaen, and Ram Va-
+sudevan. Driving in the matrix: Can virtual worlds replace
+human-generated annotations for real world tasks? In 2017
+IEEE International Conference on Robotics and Automa-
+tion (ICRA), pages 746–753, 2017. 2
+[34] Sahar Kazemzadeh, Vicente Ordonez, Mark Matten, and
+Tamara Berg. Referitgame: Referring to objects in pho-
+tographs of natural scenes. In Proceedings of the 2014 con-
+ference on empirical methods in natural language process-
+ing (EMNLP), pages 787–798, 2014. 3
+[35] Mehran Khodabandeh, Arash Vahdat, Mani Ranjbar, and
+William Macready. A robust learning approach to domain
+adaptive object detection. In 2019 IEEE/CVF International
+Conference on Computer Vision (ICCV), pages 480–490,
+2019. 2
+[36] Pang
+Wei
+Koh,
+Shiori
+Sagawa,
+Henrik
+Marklund,
+Sang Michael Xie, Marvin Zhang, Akshay Balsubramani,
+Weihua Hu, Michihiro Yasunaga, Richard Lanas Phillips,
+Irena Gao, et al. Wilds: A benchmark of in-the-wild distri-
+bution shifts. In International conference on machine learn-
+ing, pages 5637–5664. PMLR, 2021. 1
+[37] Ranjay Krishna, Yuke Zhu, Oliver Groth, Justin Johnson,
+Kenji Hata, Joshua Kravitz, Stephanie Chen, Yannis Kalan-
+tidis, Li-Jia Li, David A Shamma, et al. Visual genome:
+Connecting language and vision using crowdsourced dense
+image annotations. International journal of computer vi-
+sion, 123:32–73, 2017. 3
+[38] Alina Kuznetsova, Hassan Rom, Neil Alldrin, Jasper Ui-
+jlings, Ivan Krasin, Jordi Pont-Tuset, Shahab Kamali, Ste-
+fan Popov, Matteo Malloci, Alexander Kolesnikov, et al.
+The open images dataset v4:
+Unified image classifica-
+tion, object detection, and visual relationship detection at
+scale.
+International journal of computer vision, 128(7):
+1956–1981, 2020. 3
+[39] Yann LeCun, Léon Bottou, Yoshua Bengio, and Patrick
+Haffner.
+Gradient-based learning applied to document
+recognition. Proceedings of the IEEE, 86(11):2278–2324,
+1998. 2
+[40] Bohao Li, Rui Wang, Guangzhi Wang, Yuying Ge, Yix-
+iao Ge, and Ying Shan. Seed-bench: Benchmarking multi-
+modal llms with generative comprehension. arXiv preprint
+arXiv:2307.16125, 2023. 3
+[41] Bo Li, Yuanhan Zhang, Liangyu Chen, Jinghao Wang,
+Fanyi Pu, Jingkang Yang, Chunyuan Li, and Ziwei Liu.
+Mimic-it: Multi-modal in-context instruction tuning. arXiv
+preprint arXiv:2306.05425, 2023. 2
+[42] Da Li, Yongxin Yang, Yi-Zhe Song, and Timothy M.
+Hospedales. Deeper, broader and artier domain generaliza-
+tion. In 2017 IEEE International Conference on Computer
+Vision (ICCV), pages 5543–5551, 2017. 5
+[43] Da Li, Yongxin Yang, Yi-Zhe Song, and Timothy M
+Hospedales. Deeper, broader and artier domain generaliza-
+tion. In Proceedings of the IEEE international conference
+on computer vision, pages 5542–5550, 2017. 1
+[44] Xiujun Li, Xi Yin, Chunyuan Li, Pengchuan Zhang, Xi-
+aowei Hu, Lei Zhang, Lijuan Wang, Houdong Hu, Li Dong,
+Furu Wei, et al.
+Oscar: Object-semantics aligned pre-
+training for vision-language tasks.
+In Computer Vision–
+ECCV 2020: 16th European Conference, Glasgow, UK,
+August 23–28, 2020, Proceedings, Part XXX 16, pages 121–
+137. Springer, 2020. 2
+[45] Chuang Lin, Zehuan Yuan, Sicheng Zhao, Peize Sun,
+Changhu Wang, and Jianfei Cai. Domain-invariant disen-
+tangled network for generalizable object detection. In 2021
+IEEE/CVF International Conference on Computer Vision
+(ICCV), pages 8751–8760, 2021. 2
+[46] Tsung-Yi Lin, Michael Maire, Serge Belongie, James
+Hays, Pietro Perona, Deva Ramanan, Piotr Dollár, and
+C Lawrence Zitnick. Microsoft coco: Common objects in
+context. In Computer Vision–ECCV 2014: 13th European
+Conference, Zurich, Switzerland, September 6-12, 2014,
+Proceedings, Part V 13, pages 740–755. Springer, 2014. 2
+[47] Tsung-Yi Lin, Piotr Dollár, Ross Girshick, Kaiming He,
+Bharath Hariharan, and Serge Belongie.
+Feature pyra-
+mid networks for object detection. In Proceedings of the
+IEEE conference on computer vision and pattern recogni-
+tion, pages 2117–2125, 2017. 2, 6
+[48] Tsung-Yi Lin, Priya Goyal, Ross Girshick, Kaiming He,
+and Piotr Dollár. Focal loss for dense object detection. In
+Proceedings of the IEEE international conference on com-
+puter vision, pages 2980–2988, 2017. 2, 5
+9195
+
+
+=== PDF PAGE 11 ===
+[49] Shu Liu, Lu Qi, Haifang Qin, Jianping Shi, and Jiaya Jia.
+Path aggregation network for instance segmentation.
+In
+Proceedings of the IEEE conference on computer vision
+and pattern recognition, pages 8759–8768, 2018. 6
+[50] Wei Liu, Dragomir Anguelov, Dumitru Erhan, Christian
+Szegedy, Scott Reed, Cheng-Yang Fu, and Alexander C
+Berg. Ssd: Single shot multibox detector. In Computer
+Vision–ECCV 2016: 14th European Conference, Amster-
+dam, The Netherlands, October 11–14, 2016, Proceedings,
+Part I 14, pages 21–37. Springer, 2016. 2
+[51] Yuan Liu,
+Haodong Duan,
+Yuanhan Zhang,
+Bo Li,
+Songyang Zhang, Wangbo Zhao, Yike Yuan, Jiaqi Wang,
+Conghui He, Ziwei Liu, et al. Mmbench: Is your multi-
+modal model an all-around player?
+arXiv preprint
+arXiv:2307.06281, 2023. 3
+[52] Ze Liu, Yutong Lin, Yue Cao, Han Hu, Yixuan Wei, Zheng
+Zhang, Stephen Lin, and Baining Guo. Swin transformer:
+Hierarchical vision transformer using shifted windows. In
+Proceedings of the IEEE/CVF international conference on
+computer vision, pages 10012–10022, 2021. 6
+[53] Pan Lu, Hritik Bansal, Tony Xia, Jiacheng Liu, Chun-
+yuan Li, Hannaneh Hajishirzi, Hao Cheng, Kai-Wei Chang,
+Michel Galley, and Jianfeng Gao. Mathvista: Evaluating
+mathematical reasoning of foundation models in visual con-
+texts. arXiv preprint arXiv:2310.02255, 2023. 1, 3
+[54] Xiaofeng Mao, Yuefeng Chen, Yao Zhu, Da Chen, Hang
+Su, Rong Zhang, and Hui Xue. Coco-o: A benchmark for
+object detectors under natural distribution shifts. In 2023
+IEEE/CVF International Conference on Computer Vision
+(ICCV), pages 6316–6327, 2023. 5
+[55] Xiaofeng Mao, Yuefeng Chen, Yao Zhu, Da Chen, Hang
+Su, Rong Zhang, and Hui Xue.
+Coco-o: A benchmark
+for object detectors under natural distribution shifts.
+In
+Proceedings of the IEEE/CVF International Conference on
+Computer Vision, pages 6339–6350, 2023. 2, 3
+[56] Kenneth Marino, Mohammad Rastegari, Ali Farhadi, and
+Roozbeh Mottaghi. Ok-vqa: A visual question answering
+benchmark requiring external knowledge. In Proceedings
+of the IEEE/cvf conference on computer vision and pattern
+recognition, pages 3195–3204, 2019. 2
+[57] Grégoire Mialon,
+Clémentine Fourrier,
+Craig Swift,
+Thomas Wolf, Yann LeCun, and Thomas Scialom. Gaia:
+a benchmark for general ai assistants.
+arXiv preprint
+arXiv:2311.12983, 2023. 3
+[58] Claudio Michaelis, Benjamin Mitzkus, Robert Geirhos,
+Evgenia Rusak, Oliver Bringmann, Alexander S. Ecker,
+Matthias Bethge, and Wieland Brendel. Benchmarking ro-
+bustness in object detection: Autonomous driving when
+winter is coming. CoRR, abs/1907.07484, 2019. 5
+[59] Claudio Michaelis, Benjamin Mitzkus, Robert Geirhos,
+Evgenia Rusak, Oliver Bringmann, Alexander S Ecker,
+Matthias Bethge, and Wieland Brendel. Benchmarking ro-
+bustness in object detection: Autonomous driving when
+winter is coming. arXiv preprint arXiv:1907.07484, 2019.
+1, 2
+[60] Masoud Monajatipoor,
+Liunian Harold Li,
+Mozhdeh
+Rouhsedaghat, Lin F Yang, and Kai-Wei Chang. Metavl:
+Transferring in-context learning ability from language
+models to vision-language models.
+arXiv preprint
+arXiv:2306.01311, 2023. 2
+[61] OpenAI. Gpt-4 technical report, 2023. 1
+[62] Maxime Oquab, Timothée Darcet, Théo Moutakanni, Huy
+Vo, Marc Szafraniec, Vasil Khalidov, Pierre Fernandez,
+Daniel Haziza, Francisco Massa, Alaaeldin El-Nouby,
+Mahmoud Assran, Nicolas Ballas, Wojciech Galuba, Rus-
+sell Howes, Po-Yao Huang, Shang-Wen Li, Ishan Misra,
+Michael Rabbat, Vasu Sharma, Gabriel Synnaeve, Hu
+Xu, Hervé Jegou, Julien Mairal, Patrick Labatut, Armand
+Joulin, and Piotr Bojanowski.
+Dinov2:
+Learning ro-
+bust visual features without supervision.
+arXiv preprint
+arXiv:2304.07193, 2023. 6
+[63] Xingchao Peng, Qinxun Bai, Xide Xia, Zijun Huang, Kate
+Saenko, and Bo Wang. Moment matching for multi-source
+domain adaptation. In 2019 IEEE/CVF International Con-
+ference on Computer Vision (ICCV), pages 1406–1415,
+2019. 1, 5
+[64] Bryan A Plummer, Liwei Wang, Chris M Cervantes,
+Juan C Caicedo, Julia Hockenmaier, and Svetlana Lazeb-
+nik. Flickr30k entities: Collecting region-to-phrase corre-
+spondences for richer image-to-sentence models. In Pro-
+ceedings of the IEEE international conference on computer
+vision, pages 2641–2649, 2015. 3
+[65] Alec Radford, Jong Wook Kim, Chris Hallacy, Aditya
+Ramesh, Gabriel Goh, Sandhini Agarwal, Girish Sastry,
+Amanda Askell, Pamela Mishkin, Jack Clark, et al. Learn-
+ing transferable visual models from natural language super-
+vision. In International conference on machine learning,
+pages 8748–8763. PMLR, 2021. 2
+[66] Hanoona Rasheed, Muhammad Maaz, Sahal Shaji, Abdel-
+rahman Shaker, Salman Khan, Hisham Cholakkal, Rao M
+Anwer, Erix Xing, Ming-Hsuan Yang, and Fahad S Khan.
+Glamm: Pixel grounding large multimodal model. arXiv
+preprint arXiv:2311.03356, 2023. 1, 2, 3
+[67] Hanoona Rasheed, Muhammad Maaz, Sahal Shaji, Abdel-
+rahman Shaker, Salman Khan, Hisham Cholakkal, Rao M
+Anwer, Eric Xing, Ming-Hsuan Yang, and Fahad S Khan.
+Glamm: Pixel grounding large multimodal model. In Pro-
+ceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition, pages 13009–13018, 2024. 7
+[68] Shaoqing Ren, Kaiming He, Ross Girshick, and Jian Sun.
+Faster r-cnn: Towards real-time object detection with re-
+gion proposal networks. Advances in neural information
+processing systems, 28, 2015. 2, 5
+[69] Tal Ridnik, Emanuel Ben-Baruch, Asaf Noy, and Lihi
+Zelnik-Manor.
+Imagenet-21k pretraining for the masses.
+arXiv preprint arXiv:2104.10972, 2021. 7
+[70] Leonardo Rossi, Akbar Karimi, and Andrea Prati. A novel
+region of interest extraction layer for instance segmenta-
+tion.
+In 2020 25th international conference on pattern
+recognition (ICPR), pages 2203–2209. IEEE, 2021. 6
+[71] Hao Tan and Mohit Bansal.
+Lxmert: Learning cross-
+modality encoder representations from transformers. arXiv
+preprint arXiv:1908.07490, 2019. 2
+[72] Mingxing Tan, Ruoming Pang, and Quoc V Le. Efficient-
+det: Scalable and efficient object detection. In Proceedings
+9196
+
+
+=== PDF PAGE 12 ===
+of the IEEE/CVF conference on computer vision and pat-
+tern recognition, pages 10781–10790, 2020. 2
+[73] Gemini Team, Rohan Anil, Sebastian Borgeaud, Yonghui
+Wu, Jean-Baptiste Alayrac, and et al.
+Gemini: a fam-
+ily of highly capable multimodal models. arXiv preprint
+arXiv:2312.11805, 2023. 1
+[74] Zhi Tian, Xiangxiang Chu, Xiaoming Wang, Xiaolin Wei,
+and Chunhua Shen. Fully convolutional one-stage 3d ob-
+ject detection on lidar range images. Advances in Neural
+Information Processing Systems, 35:34899–34911, 2022. 2
+[75] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob
+Uszkoreit, Llion Jones, Aidan N Gomez, Łukasz Kaiser,
+and Illia Polosukhin. Attention is all you need. Advances
+in neural information processing systems, 30, 2017. 2
+[76] Hemanth
+Venkateswara,
+Jose
+Eusebio,
+Shayok
+Chakraborty,
+and Sethuraman Panchanathan.
+Deep
+hashing network for unsupervised domain adaptation. In
+2017 IEEE Conference on Computer Vision and Pattern
+Recognition (CVPR), pages 5385–5394, 2017. 5
+[77] Chien-Yao Wang,
+I-Hau Yeh,
+and Hong-Yuan Mark
+Liao.
+Yolov9:
+Learning what you want to learn us-
+ing programmable gradient information.
+arXiv preprint
+arXiv:2402.13616, 2024. 5, 6
+[78] Jiaqi Wang, Wenwei Zhang, Yuhang Cao, Kai Chen, Jiang-
+miao Pang, Tao Gong, Jianping Shi, Chen Change Loy, and
+Dahua Lin. Side-aware boundary localization for more pre-
+cise object detection.
+In Computer Vision–ECCV 2020:
+16th European Conference, Glasgow, UK, August 23–28,
+2020, Proceedings, Part IV 16, pages 403–419. Springer,
+2020. 6
+[79] Jindong Wang, Cuiling Lan, Chang Liu, Yidong Ouyang,
+Tao Qin, Wang Lu, Yiqiang Chen, Wenjun Zeng, and S Yu
+Philip. Generalizing to unseen domains: A survey on do-
+main generalization. IEEE transactions on knowledge and
+data engineering, 35(8):8052–8072, 2022. 1
+[80] Peng Wang, Shuai Bai, Sinan Tan, Shijie Wang, Zhihao
+Fan, Jinze Bai, Keqin Chen, Xuejing Liu, Jialin Wang,
+Wenbin Ge, et al. Qwen2-vl: Enhancing vision-language
+model’s perception of the world at any resolution. arXiv
+preprint arXiv:2409.12191, 2024. 7
+[81] Wenhai Wang, Enze Xie, Xiang Li, Deng-Ping Fan, Kaitao
+Song, Ding Liang, Tong Lu, Ping Luo, and Ling Shao. Pvt
+v2: Improved baselines with pyramid vision transformer.
+Computational Visual Media, 8(3):415–424, 2022. 6
+[82] Ross Wightman, Hugo Touvron, and Hervé Jégou. Resnet
+strikes back: An improved training procedure in timm.
+arXiv preprint arXiv:2110.00476, 2021. 6, 7
+[83] Yue Wu, Yinpeng Chen, Lu Yuan, Zicheng Liu, Lijuan
+Wang, Hongzhi Li, and Yun Fu.
+Rethinking classifica-
+tion and localization for object detection. In Proceedings
+of the IEEE/CVF conference on computer vision and pat-
+tern recognition, pages 10186–10195, 2020. 6
+[84] Saining Xie, Ross Girshick, Piotr Dollar, Zhuowen Tu, and
+Kaiming He. Aggregated residual transformations for deep
+neural networks. In Proceedings of the IEEE conference on
+computer vision and pattern recognition, pages 1492–1500,
+2017. 6
+[85] Peng Xu, Wenqi Shao, Kaipeng Zhang, Peng Gao, Shuo
+Liu, Meng Lei, Fanqing Meng, Siyuan Huang, Yu Qiao, and
+Ping Luo. Lvlm-ehub: A comprehensive evaluation bench-
+mark for large vision-language models.
+arXiv preprint
+arXiv:2306.09265, 2023. 3
+[86] Zhengyuan Yang, Linjie Li, Kevin Lin, Jianfeng Wang,
+Chung-Ching Lin, and et al.
+The dawn of lmms: Pre-
+liminary explorations with gpt-4v (ision). arXiv preprint
+arXiv:2309.17421, 9(1):1, 2023. 1
+[87] Fisher Yu, Haofeng Chen, Xin Wang, Wenqi Xian, Yingy-
+ing Chen, Fangchen Liu, Vashisht Madhavan, and Trevor
+Darrell. Bdd100k: A diverse driving dataset for heteroge-
+neous multitask learning. In Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition
+(CVPR), 2020. 2
+[88] Han Yu, Xingxuan Zhang, Renzhe Xu, Jiashuo Liu, Yue
+He, and Peng Cui. Rethinking the evaluation protocol of
+domain generalization. arXiv preprint arXiv:2305.15253,
+2023. 4
+[89] Licheng Yu, Patrick Poirson, Shan Yang, Alexander C Berg,
+and Tamara L Berg. Modeling context in referring expres-
+sions.
+In Computer Vision–ECCV 2016: 14th European
+Conference, Amsterdam, The Netherlands, October 11-14,
+2016, Proceedings, Part II 14, pages 69–85. Springer, 2016.
+3
+[90] Weihao Yu, Zhengyuan Yang, Linjie Li, Jianfeng Wang,
+Kevin Lin, Zicheng Liu, Xinchao Wang, and Lijuan Wang.
+Mm-vet:
+Evaluating large multimodal models for inte-
+grated capabilities. arXiv preprint arXiv:2308.02490, 2023.
+3
+[91] Xiang Yue, Yuansheng Ni, Kai Zhang, Tianyu Zheng,
+Ruoqi Liu, Ge Zhang, Samuel Stevens, Dongfu Jiang,
+Weiming Ren, Yuxuan Sun, et al. Mmmu: A massive multi-
+discipline multimodal understanding and reasoning bench-
+mark for expert agi.
+arXiv preprint arXiv:2311.16502,
+2023. 1, 3
+[92] Pengchuan Zhang, Xiujun Li, Xiaowei Hu, Jianwei Yang,
+Lei Zhang, Lijuan Wang, Yejin Choi, and Jianfeng Gao.
+Vinvl: Revisiting visual representations in vision-language
+models. In Proceedings of the IEEE/CVF conference on
+computer vision and pattern recognition, pages 5579–5588,
+2021. 2
+[93] Xiaosong Zhang, Fang Wan, Chang Liu, Rongrong Ji, and
+Qixiang Ye. Freeanchor: Learning to match anchors for
+visual object detection. In Advances in Neural Information
+Processing Systems, pages 147–155, 2019. 6
+[94] Xingxuan Zhang, Yue He, Renzhe Xu, Han Yu, Zheyan
+Shen, and Peng Cui. Nico++: Towards better benchmarking
+for domain generalization. In Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition,
+pages 16036–16047, 2023. 3, 4, 8
+[95] Xingxuan Zhang, Jiansheng Li, Wenjing Chu, Junjia Hai,
+Renzhe Xu, Yuqing Yang, Shikai Guan, Jiazheng Xu,
+and Peng Cui.
+On the out-of-distribution generalization
+of multimodal large language models.
+arXiv preprint
+arXiv:2402.06599, 2024. 1, 2
+[96] Bingchen Zhao, Shaozuo Yu, Wufei Ma, Mingxin Yu,
+Shenxiao Mei, Angtian Wang, Ju He, Alan Yuille, and
+9197
+
+
+=== PDF PAGE 13 ===
+Adam Kortylewski. Ood-cv: A benchmark for robustness
+to out-of-distribution shifts of individual nuisances in natu-
+ral images. In Computer Vision – ECCV 2022, pages 163–
+180, Cham, 2022. Springer Nature Switzerland. 5
+[97] Haozhe Zhao, Zefan Cai, Shuzheng Si, Xiaojian Ma, Kaikai
+An, Liang Chen, Zixuan Liu, Sheng Wang, Wenjuan Han,
+and Baobao Chang. Mmicl: Empowering vision-language
+model with multi-modal in-context learning. arXiv preprint
+arXiv:2309.07915, 2023. 2
+[98] Yunqing Zhao, Tianyu Pang, Chao Du, Xiao Yang, Chongx-
+uan Li, Ngai-Man Man Cheung, and Min Lin. On evaluat-
+ing adversarial robustness of large vision-language models.
+Advances in Neural Information Processing Systems, 36,
+2024. 3
+[99] Kaiyang Zhou, Ziwei Liu, Yu Qiao, Tao Xiang, and
+Chen Change Loy. Domain generalization: A survey. IEEE
+Transactions on Pattern Analysis and Machine Intelligence,
+45(4):4396–4415, 2022. 1
+[100] Xingyi Zhou, Dequan Wang, and Philipp Krähenbühl. Ob-
+jects as points. arXiv preprint arXiv:1904.07850, 2019. 2
+[101] Chenchen Zhu, Yihui He, and Marios Savvides. Feature se-
+lective anchor-free module for single-shot object detection.
+In Proceedings of the IEEE/CVF conference on computer
+vision and pattern recognition, pages 840–849, 2019. 6
+[102] Xinge Zhu, Jiangmiao Pang, Ceyuan Yang, Jianping Shi,
+and Dahua Lin.
+Adapting object detectors via selective
+cross-domain alignment. In Proceedings of the IEEE/CVF
+Conference on Computer Vision and Pattern Recognition
+(CVPR), 2019. 2
+[103] Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang
+Wang, and Jifeng Dai. Deformable detr: Deformable trans-
+formers for end-to-end object detection.
+arXiv preprint
+arXiv:2010.04159, 2020. 2
+9198

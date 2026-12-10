@@ -1,0 +1,1015 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T14:32:40.222351+00:00",
+  "instance_id": "claim_021",
+  "paper_id": "P02",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "counts",
+    "dino",
+    "map",
+    "0.213",
+    "detr",
+    "0.168",
+    "comparison",
+    "model"
+  ],
+  "article_blocks_scanned": 231,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b065",
+    "b039",
+    "b054",
+    "b075",
+    "b084",
+    "b231",
+    "b066",
+    "b062"
+  ],
+  "selected_context_chars": 7687,
+  "ranking": [
+    {
+      "bid": "b065",
+      "score": 17.372233
+    },
+    {
+      "bid": "b039",
+      "score": 6.517169
+    },
+    {
+      "bid": "b054",
+      "score": 6.229434
+    },
+    {
+      "bid": "b075",
+      "score": 5.781736
+    },
+    {
+      "bid": "b084",
+      "score": 5.417141
+    },
+    {
+      "bid": "b231",
+      "score": 5.214617
+    },
+    {
+      "bid": "b066",
+      "score": 5.049168
+    },
+    {
+      "bid": "b062",
+      "score": 4.949328
+    },
+    {
+      "bid": "b074",
+      "score": 4.744714
+    },
+    {
+      "bid": "b023",
+      "score": 4.251704
+    },
+    {
+      "bid": "b030",
+      "score": 4.16909
+    },
+    {
+      "bid": "b031",
+      "score": 4.16909
+    },
+    {
+      "bid": "b069",
+      "score": 3.865525
+    },
+    {
+      "bid": "b079",
+      "score": 3.809919
+    },
+    {
+      "bid": "b003",
+      "score": 3.631418
+    },
+    {
+      "bid": "b068",
+      "score": 3.606101
+    },
+    {
+      "bid": "b085",
+      "score": 3.517992
+    },
+    {
+      "bid": "b041",
+      "score": 3.463896
+    },
+    {
+      "bid": "b009",
+      "score": 3.411438
+    },
+    {
+      "bid": "b032",
+      "score": 3.238961
+    },
+    {
+      "bid": "b181",
+      "score": 3.193716
+    },
+    {
+      "bid": "b015",
+      "score": 3.006112
+    },
+    {
+      "bid": "b064",
+      "score": 2.985692
+    },
+    {
+      "bid": "b007",
+      "score": 2.806375
+    },
+    {
+      "bid": "b022",
+      "score": 2.779938
+    },
+    {
+      "bid": "b040",
+      "score": 2.756888
+    },
+    {
+      "bid": "b183",
+      "score": 2.725503
+    },
+    {
+      "bid": "b053",
+      "score": 2.689656
+    },
+    {
+      "bid": "b091",
+      "score": 2.58302
+    },
+    {
+      "bid": "b097",
+      "score": 2.555226
+    },
+    {
+      "bid": "b095",
+      "score": 2.433595
+    },
+    {
+      "bid": "b120",
+      "score": 2.377021
+    },
+    {
+      "bid": "b223",
+      "score": 2.377021
+    },
+    {
+      "bid": "b163",
+      "score": 2.323017
+    },
+    {
+      "bid": "b033",
+      "score": 2.293707
+    },
+    {
+      "bid": "b199",
+      "score": 2.246461
+    },
+    {
+      "bid": "b087",
+      "score": 2.19398
+    },
+    {
+      "bid": "b046",
+      "score": 2.165331
+    },
+    {
+      "bid": "b052",
+      "score": 2.024109
+    },
+    {
+      "bid": "b058",
+      "score": 1.9421
+    },
+    {
+      "bid": "b035",
+      "score": 1.892955
+    },
+    {
+      "bid": "b012",
+      "score": 1.752211
+    },
+    {
+      "bid": "b056",
+      "score": 1.732371
+    },
+    {
+      "bid": "b008",
+      "score": 1.286985
+    },
+    {
+      "bid": "b051",
+      "score": 1.204412
+    },
+    {
+      "bid": "b073",
+      "score": 1.099271
+    },
+    {
+      "bid": "b047",
+      "score": 0.987768
+    },
+    {
+      "bid": "b083",
+      "score": 0.732889
+    },
+    {
+      "bid": "b076",
+      "score": 0.47225
+    },
+    {
+      "bid": "b001",
+      "score": 0.0
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b004",
+      "score": 0.0
+    },
+    {
+      "bid": "b005",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b010",
+      "score": 0.0
+    },
+    {
+      "bid": "b011",
+      "score": 0.0
+    },
+    {
+      "bid": "b013",
+      "score": 0.0
+    },
+    {
+      "bid": "b014",
+      "score": 0.0
+    },
+    {
+      "bid": "b016",
+      "score": 0.0
+    },
+    {
+      "bid": "b017",
+      "score": 0.0
+    },
+    {
+      "bid": "b018",
+      "score": 0.0
+    },
+    {
+      "bid": "b019",
+      "score": 0.0
+    },
+    {
+      "bid": "b020",
+      "score": 0.0
+    },
+    {
+      "bid": "b021",
+      "score": 0.0
+    },
+    {
+      "bid": "b024",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b026",
+      "score": 0.0
+    },
+    {
+      "bid": "b027",
+      "score": 0.0
+    },
+    {
+      "bid": "b028",
+      "score": 0.0
+    },
+    {
+      "bid": "b029",
+      "score": 0.0
+    },
+    {
+      "bid": "b034",
+      "score": 0.0
+    },
+    {
+      "bid": "b036",
+      "score": 0.0
+    },
+    {
+      "bid": "b037",
+      "score": 0.0
+    },
+    {
+      "bid": "b038",
+      "score": 0.0
+    },
+    {
+      "bid": "b042",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b048",
+      "score": 0.0
+    },
+    {
+      "bid": "b049",
+      "score": 0.0
+    },
+    {
+      "bid": "b050",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b060",
+      "score": 0.0
+    },
+    {
+      "bid": "b061",
+      "score": 0.0
+    },
+    {
+      "bid": "b063",
+      "score": 0.0
+    },
+    {
+      "bid": "b067",
+      "score": 0.0
+    },
+    {
+      "bid": "b070",
+      "score": 0.0
+    },
+    {
+      "bid": "b071",
+      "score": 0.0
+    },
+    {
+      "bid": "b072",
+      "score": 0.0
+    },
+    {
+      "bid": "b077",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b080",
+      "score": 0.0
+    },
+    {
+      "bid": "b081",
+      "score": 0.0
+    },
+    {
+      "bid": "b082",
+      "score": 0.0
+    },
+    {
+      "bid": "b086",
+      "score": 0.0
+    },
+    {
+      "bid": "b088",
+      "score": 0.0
+    },
+    {
+      "bid": "b089",
+      "score": 0.0
+    },
+    {
+      "bid": "b090",
+      "score": 0.0
+    },
+    {
+      "bid": "b092",
+      "score": 0.0
+    },
+    {
+      "bid": "b093",
+      "score": 0.0
+    },
+    {
+      "bid": "b094",
+      "score": 0.0
+    },
+    {
+      "bid": "b096",
+      "score": 0.0
+    },
+    {
+      "bid": "b098",
+      "score": 0.0
+    },
+    {
+      "bid": "b099",
+      "score": 0.0
+    },
+    {
+      "bid": "b100",
+      "score": 0.0
+    },
+    {
+      "bid": "b101",
+      "score": 0.0
+    },
+    {
+      "bid": "b102",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b104",
+      "score": 0.0
+    },
+    {
+      "bid": "b105",
+      "score": 0.0
+    },
+    {
+      "bid": "b106",
+      "score": 0.0
+    },
+    {
+      "bid": "b107",
+      "score": 0.0
+    },
+    {
+      "bid": "b108",
+      "score": 0.0
+    },
+    {
+      "bid": "b109",
+      "score": 0.0
+    },
+    {
+      "bid": "b110",
+      "score": 0.0
+    },
+    {
+      "bid": "b111",
+      "score": 0.0
+    },
+    {
+      "bid": "b112",
+      "score": 0.0
+    },
+    {
+      "bid": "b113",
+      "score": 0.0
+    },
+    {
+      "bid": "b114",
+      "score": 0.0
+    },
+    {
+      "bid": "b115",
+      "score": 0.0
+    },
+    {
+      "bid": "b116",
+      "score": 0.0
+    },
+    {
+      "bid": "b117",
+      "score": 0.0
+    },
+    {
+      "bid": "b118",
+      "score": 0.0
+    },
+    {
+      "bid": "b119",
+      "score": 0.0
+    },
+    {
+      "bid": "b121",
+      "score": 0.0
+    },
+    {
+      "bid": "b122",
+      "score": 0.0
+    },
+    {
+      "bid": "b123",
+      "score": 0.0
+    },
+    {
+      "bid": "b124",
+      "score": 0.0
+    },
+    {
+      "bid": "b125",
+      "score": 0.0
+    },
+    {
+      "bid": "b126",
+      "score": 0.0
+    },
+    {
+      "bid": "b127",
+      "score": 0.0
+    },
+    {
+      "bid": "b128",
+      "score": 0.0
+    },
+    {
+      "bid": "b129",
+      "score": 0.0
+    },
+    {
+      "bid": "b130",
+      "score": 0.0
+    },
+    {
+      "bid": "b131",
+      "score": 0.0
+    },
+    {
+      "bid": "b132",
+      "score": 0.0
+    },
+    {
+      "bid": "b133",
+      "score": 0.0
+    },
+    {
+      "bid": "b134",
+      "score": 0.0
+    },
+    {
+      "bid": "b135",
+      "score": 0.0
+    },
+    {
+      "bid": "b136",
+      "score": 0.0
+    },
+    {
+      "bid": "b137",
+      "score": 0.0
+    },
+    {
+      "bid": "b138",
+      "score": 0.0
+    },
+    {
+      "bid": "b139",
+      "score": 0.0
+    },
+    {
+      "bid": "b140",
+      "score": 0.0
+    },
+    {
+      "bid": "b141",
+      "score": 0.0
+    },
+    {
+      "bid": "b142",
+      "score": 0.0
+    },
+    {
+      "bid": "b143",
+      "score": 0.0
+    },
+    {
+      "bid": "b144",
+      "score": 0.0
+    },
+    {
+      "bid": "b145",
+      "score": 0.0
+    },
+    {
+      "bid": "b146",
+      "score": 0.0
+    },
+    {
+      "bid": "b147",
+      "score": 0.0
+    },
+    {
+      "bid": "b148",
+      "score": 0.0
+    },
+    {
+      "bid": "b149",
+      "score": 0.0
+    },
+    {
+      "bid": "b150",
+      "score": 0.0
+    },
+    {
+      "bid": "b151",
+      "score": 0.0
+    },
+    {
+      "bid": "b152",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b155",
+      "score": 0.0
+    },
+    {
+      "bid": "b156",
+      "score": 0.0
+    },
+    {
+      "bid": "b157",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b160",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b162",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b165",
+      "score": 0.0
+    },
+    {
+      "bid": "b166",
+      "score": 0.0
+    },
+    {
+      "bid": "b167",
+      "score": 0.0
+    },
+    {
+      "bid": "b168",
+      "score": 0.0
+    },
+    {
+      "bid": "b169",
+      "score": 0.0
+    },
+    {
+      "bid": "b170",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b172",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b176",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b178",
+      "score": 0.0
+    },
+    {
+      "bid": "b179",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b184",
+      "score": 0.0
+    },
+    {
+      "bid": "b185",
+      "score": 0.0
+    },
+    {
+      "bid": "b186",
+      "score": 0.0
+    },
+    {
+      "bid": "b187",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b189",
+      "score": 0.0
+    },
+    {
+      "bid": "b190",
+      "score": 0.0
+    },
+    {
+      "bid": "b191",
+      "score": 0.0
+    },
+    {
+      "bid": "b192",
+      "score": 0.0
+    },
+    {
+      "bid": "b193",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b195",
+      "score": 0.0
+    },
+    {
+      "bid": "b196",
+      "score": 0.0
+    },
+    {
+      "bid": "b197",
+      "score": 0.0
+    },
+    {
+      "bid": "b198",
+      "score": 0.0
+    },
+    {
+      "bid": "b200",
+      "score": 0.0
+    },
+    {
+      "bid": "b201",
+      "score": 0.0
+    },
+    {
+      "bid": "b202",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b204",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b210",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b212",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b214",
+      "score": 0.0
+    },
+    {
+      "bid": "b215",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b217",
+      "score": 0.0
+    },
+    {
+      "bid": "b218",
+      "score": 0.0
+    },
+    {
+      "bid": "b219",
+      "score": 0.0
+    },
+    {
+      "bid": "b220",
+      "score": 0.0
+    },
+    {
+      "bid": "b221",
+      "score": 0.0
+    },
+    {
+      "bid": "b222",
+      "score": 0.0
+    },
+    {
+      "bid": "b224",
+      "score": 0.0
+    },
+    {
+      "bid": "b225",
+      "score": 0.0
+    },
+    {
+      "bid": "b226",
+      "score": 0.0
+    },
+    {
+      "bid": "b227",
+      "score": 0.0
+    },
+    {
+      "bid": "b228",
+      "score": 0.0
+    },
+    {
+      "bid": "b229",
+      "score": 0.0
+    },
+    {
+      "bid": "b230",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b065",
+      "kind": "table",
+      "section": "5.1. OOD in Object Detection",
+      "page": 6,
+      "text": "                                                                            VAL                                           Test mAP\n                                                                           mAP         Sky       Occlusion       Grass      Water       Dim       Handmake          Avg\n                                                   RN-50 [23]              0.279      0.178         0.139        0.156      0.103      0.140         0.134         0.135\n                                                   RN-101 [23]             0.325      0.212         0.143        0.166      0.110      0.152         0.144         0.148\n                              Backbone        RX-101-32x4d [84]            0.310      0.200         0.163        0.179      0.109      0.159         0.132         0.150\nTwo-stage Detector\n                                                   Swin-T [52]             0.308      0.192         0.158        0.163      0.102      0.155         0.129         0.142\n                                                PVTv2-B2 [81]              0.303      0.189         0.156        0.161      0.103      0.153         0.126         0.141\n                                                     FPN [47]              0.279      0.178         0.139        0.156      0.103      0.140         0.134         0.135\n       Faster R-CNN\n                                 Neck              PAFPN [49]              0.309      0.184         0.148        0.158      0.140      0.109         0.119         0.140\n                                                 NAS-FPN [17]              0.298      0.186         0.141        0.153      0.143      0.108         0.113         0.136\n                                                     Standard              0.279      0.178         0.139        0.156      0.103      0.140         0.134         0.135\n                                                   Cascade [5]             0.339      0.193         0.162        0.172      0.111      0.154         0.146         0.149\n                                 Head               SABL [78]              0.347      0.218         0.177        0.182      0.135      0.165         0.158         0.162\n                                                  2_Heads [83]             0.308      0.197         0.163        0.163      0.120      0.150         0.133         0.149\n                                                    Groie [70]             0.309      0.188         0.153        0.164      0.148      0.150         0.131         0.141\n                                                   RN-50 [23]              0.331      0.199         0.189        0.166      0.108      0.179         0.149         0.156\n                                                  RN-101 [23]              0.342      0.203         0.194        0.175      0.110      0.192         0.149         0.162\n                              Backbone        RX-101-32x4d [84]            0.302      0.189         0.158        0.169      0.104      0.147         0.131         0.144\nOne-stage Detector\n                                                   Swin-T [52]             0.340      0.201         0.191        0.179      0.117      0.188         0.146         0.162\n                                                PVTv2-B2 [81]              0.338      0.192         0.184        0.175      0.109      0.183         0.143         0.158\n          RetinaNet                                  FPN [47]              0.331      0.199         0.189        0.166      0.108      0.179         0.149         0.156\n                                 Neck              PAFPN [49]              0.339      0.205         0.178        0.166      0.123      0.162         0.138         0.157\n                                                 NAS-FPN [17]              0.306      0.146         0.141        0.157      0.113      0.128         0.127         0.133\n                                                     Standard              0.331      0.199         0.189        0.166      0.108      0.179         0.149         0.156\n                                                    SABL [78]              0.345      0.214         0.189        0.180      0.141      0.168         0.156         0.161\n                                 Head\n                                                   FSAF [101]              0.332      0.174         0.172        0.168      0.123      0.162         0.127         0.153\n                                                FreeAnchor [93]            0.298      0.166         0.115        0.163      0.111      0.138         0.116         0.131\n            YOLO V9 [77]                                                   0.282      0.190         0.118        0.160      0.120      0.153         0.121         0.150\n               DETR [6]                                                    0.348      0.211         0.183        0.185      0.121      0.209         0.159         0.168\n               DINO [8]                                                    0.384      0.250         0.250        0.229      0.169      0.212         0.181         0.213\n            DINO V2 [62]                                                    0.389     0.252         0.249        0.231      0.165      0.213         0.181         0.213"
+    },
+    {
+      "bid": "b039",
+      "kind": "text",
+      "section": "3.4. Comparison with Existing Benchmarks",
+      "page": 3,
+      "text": "3.4. Comparison with Existing Benchmarks"
+    },
+    {
+      "bid": "b054",
+      "kind": "text",
+      "section": "4.2. OOD in Grounding (OODG)",
+      "page": 4,
+      "text": "3. Visual and Semantic Mapping. Given an image and\na sequence of textual descriptions, we assess the accuracy\nof the model’s ability to map the descriptions to the corre-\nsponding regions in the image."
+    },
+    {
+      "bid": "b075",
+      "kind": "caption",
+      "section": "5.1. OOD in Object Detection",
+      "page": 7,
+      "text": "Table 3. Comparison of object detectors with different backbone and pretraining methods."
+    },
+    {
+      "bid": "b084",
+      "kind": "caption",
+      "section": "5.2. OOD in Grounding",
+      "page": 8,
+      "text": "Table 5. Results of Recognition and Localization. mAP is reported."
+    },
+    {
+      "bid": "b231",
+      "kind": "text",
+      "section": "References",
+      "page": 13,
+      "text": "[103] Xizhou Zhu, Weijie Su, Lewei Lu, Bin Li, Xiaogang\nWang, and Jifeng Dai. Deformable detr: Deformable trans-\nformers for end-to-end object detection.\narXiv preprint\narXiv:2010.04159, 2020. 2"
+    },
+    {
+      "bid": "b066",
+      "kind": "caption",
+      "section": "5.1. OOD in Object Detection",
+      "page": 6,
+      "text": "Table 2. Comparison of object detectors with different backbone, neck, and head. The best results of components for each detector are"
+    },
+    {
+      "bid": "b062",
+      "kind": "text",
+      "section": "5.1. OOD in Object Detection",
+      "page": 5,
+      "text": "MMDetection framework, adhering to the optimal training\nconfigurations specified in the respective original publica-\ntions. The computational resources for this benchmark con-\nsisted of NVIDIA RTX 4090 GPUs. We investigate the im-\npact of various advanced model architectures on the OOD\ngeneralization capabilities of object detectors, focusing on\nthe backbone, neck, and head components. All experiments\ninvestigating model structures begin by training detectors\nfrom initial parameters pre-trained on ImageNet, ensuring\na fair comparison across architectures. To further explore\nthe influence of pre-training data on a detector’s OOD gen-\neralization ability, we utilize diverse pre-training datasets\nfor model initialization on representative model structures.\nIntroduction of the evaluated models and more experimen-\ntal setups such as training hyperparameter selection are de-\ntailed in Appendix B."
+    }
+  ]
+}

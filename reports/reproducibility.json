@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "description": "Byte-identical paper JSON files after rebuilding from frozen PDF sources.",
+  "paper_sha256": {
+    "P01.json": "2a11b21a2745c48db27619ee6a8f942821e231ff4dbbfcd11447dc3c45c3e0e8",
+    "P02.json": "0870cdc30f4983f3983a2b9f4445c75adbe4ad57ffa5071c126cc95cd83eae57",
+    "P03.json": "b34f39a92cfd6c76d5e2fa3b6182df623963067e3d61167e0f111e1c3a793d71",
+    "P04.json": "113443b71c99444cacdc5e2380ba5009d5f2b7c2b8ba97041071971b091e4336",
+    "P05.json": "72108cfe92086a7ff3105935a591ae7a71058aef513784ec9959b642333d87a4"
+  }
+}

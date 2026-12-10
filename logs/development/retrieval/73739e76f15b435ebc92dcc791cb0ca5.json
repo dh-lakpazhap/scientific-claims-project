@@ -1,0 +1,1472 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T14:32:40.141699+00:00",
+  "instance_id": "claim_009",
+  "paper_id": "P01",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "ptf",
+    "profiles",
+    "models",
+    "performance",
+    "datasets"
+  ],
+  "article_blocks_scanned": 346,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b142",
+    "b133",
+    "b313",
+    "b100",
+    "b135",
+    "b101",
+    "b299",
+    "b337"
+  ],
+  "selected_context_chars": 4294,
+  "ranking": [
+    {
+      "bid": "b142",
+      "score": 11.65723
+    },
+    {
+      "bid": "b133",
+      "score": 10.791261
+    },
+    {
+      "bid": "b313",
+      "score": 9.661288
+    },
+    {
+      "bid": "b100",
+      "score": 9.623959
+    },
+    {
+      "bid": "b135",
+      "score": 9.415404
+    },
+    {
+      "bid": "b101",
+      "score": 8.666948
+    },
+    {
+      "bid": "b299",
+      "score": 7.847653
+    },
+    {
+      "bid": "b337",
+      "score": 7.610997
+    },
+    {
+      "bid": "b319",
+      "score": 7.536898
+    },
+    {
+      "bid": "b091",
+      "score": 7.528318
+    },
+    {
+      "bid": "b130",
+      "score": 7.136476
+    },
+    {
+      "bid": "b132",
+      "score": 7.028983
+    },
+    {
+      "bid": "b036",
+      "score": 6.999204
+    },
+    {
+      "bid": "b136",
+      "score": 6.663463
+    },
+    {
+      "bid": "b145",
+      "score": 6.511868
+    },
+    {
+      "bid": "b143",
+      "score": 6.500895
+    },
+    {
+      "bid": "b134",
+      "score": 6.452415
+    },
+    {
+      "bid": "b312",
+      "score": 6.452415
+    },
+    {
+      "bid": "b038",
+      "score": 6.301823
+    },
+    {
+      "bid": "b344",
+      "score": 6.254855
+    },
+    {
+      "bid": "b288",
+      "score": 6.1942
+    },
+    {
+      "bid": "b289",
+      "score": 6.131199
+    },
+    {
+      "bid": "b110",
+      "score": 6.069033
+    },
+    {
+      "bid": "b300",
+      "score": 6.016507
+    },
+    {
+      "bid": "b014",
+      "score": 5.793686
+    },
+    {
+      "bid": "b118",
+      "score": 5.761918
+    },
+    {
+      "bid": "b020",
+      "score": 5.736165
+    },
+    {
+      "bid": "b131",
+      "score": 5.728655
+    },
+    {
+      "bid": "b090",
+      "score": 5.421657
+    },
+    {
+      "bid": "b017",
+      "score": 5.222375
+    },
+    {
+      "bid": "b155",
+      "score": 5.164071
+    },
+    {
+      "bid": "b001",
+      "score": 5.149016
+    },
+    {
+      "bid": "b169",
+      "score": 5.072532
+    },
+    {
+      "bid": "b170",
+      "score": 5.058415
+    },
+    {
+      "bid": "b141",
+      "score": 4.907364
+    },
+    {
+      "bid": "b108",
+      "score": 4.822011
+    },
+    {
+      "bid": "b007",
+      "score": 4.788042
+    },
+    {
+      "bid": "b150",
+      "score": 4.631071
+    },
+    {
+      "bid": "b013",
+      "score": 4.594771
+    },
+    {
+      "bid": "b273",
+      "score": 4.416497
+    },
+    {
+      "bid": "b147",
+      "score": 4.316847
+    },
+    {
+      "bid": "b119",
+      "score": 4.282044
+    },
+    {
+      "bid": "b318",
+      "score": 4.191389
+    },
+    {
+      "bid": "b162",
+      "score": 4.012833
+    },
+    {
+      "bid": "b298",
+      "score": 3.99723
+    },
+    {
+      "bid": "b092",
+      "score": 3.815221
+    },
+    {
+      "bid": "b168",
+      "score": 3.779086
+    },
+    {
+      "bid": "b172",
+      "score": 3.739877
+    },
+    {
+      "bid": "b332",
+      "score": 3.721847
+    },
+    {
+      "bid": "b005",
+      "score": 3.651252
+    },
+    {
+      "bid": "b148",
+      "score": 3.530016
+    },
+    {
+      "bid": "b018",
+      "score": 3.381423
+    },
+    {
+      "bid": "b010",
+      "score": 3.376619
+    },
+    {
+      "bid": "b285",
+      "score": 3.21186
+    },
+    {
+      "bid": "b028",
+      "score": 3.077858
+    },
+    {
+      "bid": "b066",
+      "score": 2.933805
+    },
+    {
+      "bid": "b035",
+      "score": 2.856508
+    },
+    {
+      "bid": "b113",
+      "score": 2.856508
+    },
+    {
+      "bid": "b138",
+      "score": 2.809925
+    },
+    {
+      "bid": "b105",
+      "score": 2.758931
+    },
+    {
+      "bid": "b156",
+      "score": 2.728938
+    },
+    {
+      "bid": "b317",
+      "score": 2.680143
+    },
+    {
+      "bid": "b251",
+      "score": 2.630252
+    },
+    {
+      "bid": "b003",
+      "score": 2.608712
+    },
+    {
+      "bid": "b335",
+      "score": 2.598083
+    },
+    {
+      "bid": "b080",
+      "score": 2.593051
+    },
+    {
+      "bid": "b015",
+      "score": 2.550785
+    },
+    {
+      "bid": "b029",
+      "score": 2.506383
+    },
+    {
+      "bid": "b121",
+      "score": 2.492123
+    },
+    {
+      "bid": "b116",
+      "score": 2.456593
+    },
+    {
+      "bid": "b139",
+      "score": 2.415943
+    },
+    {
+      "bid": "b196",
+      "score": 2.405831
+    },
+    {
+      "bid": "b280",
+      "score": 2.405831
+    },
+    {
+      "bid": "b026",
+      "score": 2.372099
+    },
+    {
+      "bid": "b019",
+      "score": 2.362719
+    },
+    {
+      "bid": "b024",
+      "score": 2.352275
+    },
+    {
+      "bid": "b109",
+      "score": 2.349889
+    },
+    {
+      "bid": "b054",
+      "score": 2.318423
+    },
+    {
+      "bid": "b107",
+      "score": 2.281879
+    },
+    {
+      "bid": "b222",
+      "score": 2.246126
+    },
+    {
+      "bid": "b060",
+      "score": 2.191069
+    },
+    {
+      "bid": "b104",
+      "score": 2.172281
+    },
+    {
+      "bid": "b126",
+      "score": 2.145236
+    },
+    {
+      "bid": "b212",
+      "score": 2.132859
+    },
+    {
+      "bid": "b016",
+      "score": 2.097708
+    },
+    {
+      "bid": "b290",
+      "score": 2.090903
+    },
+    {
+      "bid": "b221",
+      "score": 2.055132
+    },
+    {
+      "bid": "b223",
+      "score": 2.006386
+    },
+    {
+      "bid": "b111",
+      "score": 1.977345
+    },
+    {
+      "bid": "b224",
+      "score": 1.9599
+    },
+    {
+      "bid": "b321",
+      "score": 1.915519
+    },
+    {
+      "bid": "b063",
+      "score": 1.886834
+    },
+    {
+      "bid": "b193",
+      "score": 1.873103
+    },
+    {
+      "bid": "b146",
+      "score": 1.846396
+    },
+    {
+      "bid": "b244",
+      "score": 1.832525
+    },
+    {
+      "bid": "b197",
+      "score": 1.793668
+    },
+    {
+      "bid": "b282",
+      "score": 1.793668
+    },
+    {
+      "bid": "b272",
+      "score": 1.774851
+    },
+    {
+      "bid": "b129",
+      "score": 1.770508
+    },
+    {
+      "bid": "b253",
+      "score": 1.738377
+    },
+    {
+      "bid": "b334",
+      "score": 1.717562
+    },
+    {
+      "bid": "b191",
+      "score": 1.686392
+    },
+    {
+      "bid": "b011",
+      "score": 1.669748
+    },
+    {
+      "bid": "b027",
+      "score": 1.653429
+    },
+    {
+      "bid": "b056",
+      "score": 1.621731
+    },
+    {
+      "bid": "b039",
+      "score": 1.620635
+    },
+    {
+      "bid": "b012",
+      "score": 1.609085
+    },
+    {
+      "bid": "b190",
+      "score": 1.606333
+    },
+    {
+      "bid": "b030",
+      "score": 1.605535
+    },
+    {
+      "bid": "b163",
+      "score": 1.590713
+    },
+    {
+      "bid": "b315",
+      "score": 1.322179
+    },
+    {
+      "bid": "b061",
+      "score": 1.1776
+    },
+    {
+      "bid": "b114",
+      "score": 1.061524
+    },
+    {
+      "bid": "b065",
+      "score": 1.023685
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b004",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b008",
+      "score": 0.0
+    },
+    {
+      "bid": "b009",
+      "score": 0.0
+    },
+    {
+      "bid": "b021",
+      "score": 0.0
+    },
+    {
+      "bid": "b022",
+      "score": 0.0
+    },
+    {
+      "bid": "b023",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b031",
+      "score": 0.0
+    },
+    {
+      "bid": "b032",
+      "score": 0.0
+    },
+    {
+      "bid": "b033",
+      "score": 0.0
+    },
+    {
+      "bid": "b034",
+      "score": 0.0
+    },
+    {
+      "bid": "b037",
+      "score": 0.0
+    },
+    {
+      "bid": "b040",
+      "score": 0.0
+    },
+    {
+      "bid": "b041",
+      "score": 0.0
+    },
+    {
+      "bid": "b042",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b046",
+      "score": 0.0
+    },
+    {
+      "bid": "b047",
+      "score": 0.0
+    },
+    {
+      "bid": "b048",
+      "score": 0.0
+    },
+    {
+      "bid": "b049",
+      "score": 0.0
+    },
+    {
+      "bid": "b050",
+      "score": 0.0
+    },
+    {
+      "bid": "b051",
+      "score": 0.0
+    },
+    {
+      "bid": "b052",
+      "score": 0.0
+    },
+    {
+      "bid": "b053",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b058",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b062",
+      "score": 0.0
+    },
+    {
+      "bid": "b064",
+      "score": 0.0
+    },
+    {
+      "bid": "b067",
+      "score": 0.0
+    },
+    {
+      "bid": "b068",
+      "score": 0.0
+    },
+    {
+      "bid": "b069",
+      "score": 0.0
+    },
+    {
+      "bid": "b070",
+      "score": 0.0
+    },
+    {
+      "bid": "b071",
+      "score": 0.0
+    },
+    {
+      "bid": "b072",
+      "score": 0.0
+    },
+    {
+      "bid": "b073",
+      "score": 0.0
+    },
+    {
+      "bid": "b074",
+      "score": 0.0
+    },
+    {
+      "bid": "b075",
+      "score": 0.0
+    },
+    {
+      "bid": "b076",
+      "score": 0.0
+    },
+    {
+      "bid": "b077",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b079",
+      "score": 0.0
+    },
+    {
+      "bid": "b081",
+      "score": 0.0
+    },
+    {
+      "bid": "b082",
+      "score": 0.0
+    },
+    {
+      "bid": "b083",
+      "score": 0.0
+    },
+    {
+      "bid": "b084",
+      "score": 0.0
+    },
+    {
+      "bid": "b085",
+      "score": 0.0
+    },
+    {
+      "bid": "b086",
+      "score": 0.0
+    },
+    {
+      "bid": "b087",
+      "score": 0.0
+    },
+    {
+      "bid": "b088",
+      "score": 0.0
+    },
+    {
+      "bid": "b089",
+      "score": 0.0
+    },
+    {
+      "bid": "b093",
+      "score": 0.0
+    },
+    {
+      "bid": "b094",
+      "score": 0.0
+    },
+    {
+      "bid": "b095",
+      "score": 0.0
+    },
+    {
+      "bid": "b096",
+      "score": 0.0
+    },
+    {
+      "bid": "b097",
+      "score": 0.0
+    },
+    {
+      "bid": "b098",
+      "score": 0.0
+    },
+    {
+      "bid": "b099",
+      "score": 0.0
+    },
+    {
+      "bid": "b102",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b106",
+      "score": 0.0
+    },
+    {
+      "bid": "b112",
+      "score": 0.0
+    },
+    {
+      "bid": "b115",
+      "score": 0.0
+    },
+    {
+      "bid": "b117",
+      "score": 0.0
+    },
+    {
+      "bid": "b120",
+      "score": 0.0
+    },
+    {
+      "bid": "b122",
+      "score": 0.0
+    },
+    {
+      "bid": "b123",
+      "score": 0.0
+    },
+    {
+      "bid": "b124",
+      "score": 0.0
+    },
+    {
+      "bid": "b125",
+      "score": 0.0
+    },
+    {
+      "bid": "b127",
+      "score": 0.0
+    },
+    {
+      "bid": "b128",
+      "score": 0.0
+    },
+    {
+      "bid": "b137",
+      "score": 0.0
+    },
+    {
+      "bid": "b140",
+      "score": 0.0
+    },
+    {
+      "bid": "b144",
+      "score": 0.0
+    },
+    {
+      "bid": "b149",
+      "score": 0.0
+    },
+    {
+      "bid": "b151",
+      "score": 0.0
+    },
+    {
+      "bid": "b152",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b157",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b160",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b165",
+      "score": 0.0
+    },
+    {
+      "bid": "b166",
+      "score": 0.0
+    },
+    {
+      "bid": "b167",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b176",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b178",
+      "score": 0.0
+    },
+    {
+      "bid": "b179",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b181",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b183",
+      "score": 0.0
+    },
+    {
+      "bid": "b184",
+      "score": 0.0
+    },
+    {
+      "bid": "b185",
+      "score": 0.0
+    },
+    {
+      "bid": "b186",
+      "score": 0.0
+    },
+    {
+      "bid": "b187",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b189",
+      "score": 0.0
+    },
+    {
+      "bid": "b192",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b195",
+      "score": 0.0
+    },
+    {
+      "bid": "b198",
+      "score": 0.0
+    },
+    {
+      "bid": "b199",
+      "score": 0.0
+    },
+    {
+      "bid": "b200",
+      "score": 0.0
+    },
+    {
+      "bid": "b201",
+      "score": 0.0
+    },
+    {
+      "bid": "b202",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b204",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b210",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b214",
+      "score": 0.0
+    },
+    {
+      "bid": "b215",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b217",
+      "score": 0.0
+    },
+    {
+      "bid": "b218",
+      "score": 0.0
+    },
+    {
+      "bid": "b219",
+      "score": 0.0
+    },
+    {
+      "bid": "b220",
+      "score": 0.0
+    },
+    {
+      "bid": "b225",
+      "score": 0.0
+    },
+    {
+      "bid": "b226",
+      "score": 0.0
+    },
+    {
+      "bid": "b227",
+      "score": 0.0
+    },
+    {
+      "bid": "b228",
+      "score": 0.0
+    },
+    {
+      "bid": "b229",
+      "score": 0.0
+    },
+    {
+      "bid": "b230",
+      "score": 0.0
+    },
+    {
+      "bid": "b231",
+      "score": 0.0
+    },
+    {
+      "bid": "b232",
+      "score": 0.0
+    },
+    {
+      "bid": "b233",
+      "score": 0.0
+    },
+    {
+      "bid": "b234",
+      "score": 0.0
+    },
+    {
+      "bid": "b235",
+      "score": 0.0
+    },
+    {
+      "bid": "b236",
+      "score": 0.0
+    },
+    {
+      "bid": "b237",
+      "score": 0.0
+    },
+    {
+      "bid": "b238",
+      "score": 0.0
+    },
+    {
+      "bid": "b239",
+      "score": 0.0
+    },
+    {
+      "bid": "b240",
+      "score": 0.0
+    },
+    {
+      "bid": "b241",
+      "score": 0.0
+    },
+    {
+      "bid": "b242",
+      "score": 0.0
+    },
+    {
+      "bid": "b243",
+      "score": 0.0
+    },
+    {
+      "bid": "b245",
+      "score": 0.0
+    },
+    {
+      "bid": "b246",
+      "score": 0.0
+    },
+    {
+      "bid": "b247",
+      "score": 0.0
+    },
+    {
+      "bid": "b248",
+      "score": 0.0
+    },
+    {
+      "bid": "b249",
+      "score": 0.0
+    },
+    {
+      "bid": "b250",
+      "score": 0.0
+    },
+    {
+      "bid": "b252",
+      "score": 0.0
+    },
+    {
+      "bid": "b254",
+      "score": 0.0
+    },
+    {
+      "bid": "b255",
+      "score": 0.0
+    },
+    {
+      "bid": "b256",
+      "score": 0.0
+    },
+    {
+      "bid": "b257",
+      "score": 0.0
+    },
+    {
+      "bid": "b258",
+      "score": 0.0
+    },
+    {
+      "bid": "b259",
+      "score": 0.0
+    },
+    {
+      "bid": "b260",
+      "score": 0.0
+    },
+    {
+      "bid": "b261",
+      "score": 0.0
+    },
+    {
+      "bid": "b262",
+      "score": 0.0
+    },
+    {
+      "bid": "b263",
+      "score": 0.0
+    },
+    {
+      "bid": "b264",
+      "score": 0.0
+    },
+    {
+      "bid": "b265",
+      "score": 0.0
+    },
+    {
+      "bid": "b266",
+      "score": 0.0
+    },
+    {
+      "bid": "b267",
+      "score": 0.0
+    },
+    {
+      "bid": "b268",
+      "score": 0.0
+    },
+    {
+      "bid": "b269",
+      "score": 0.0
+    },
+    {
+      "bid": "b270",
+      "score": 0.0
+    },
+    {
+      "bid": "b271",
+      "score": 0.0
+    },
+    {
+      "bid": "b274",
+      "score": 0.0
+    },
+    {
+      "bid": "b275",
+      "score": 0.0
+    },
+    {
+      "bid": "b276",
+      "score": 0.0
+    },
+    {
+      "bid": "b277",
+      "score": 0.0
+    },
+    {
+      "bid": "b278",
+      "score": 0.0
+    },
+    {
+      "bid": "b279",
+      "score": 0.0
+    },
+    {
+      "bid": "b281",
+      "score": 0.0
+    },
+    {
+      "bid": "b283",
+      "score": 0.0
+    },
+    {
+      "bid": "b284",
+      "score": 0.0
+    },
+    {
+      "bid": "b286",
+      "score": 0.0
+    },
+    {
+      "bid": "b287",
+      "score": 0.0
+    },
+    {
+      "bid": "b291",
+      "score": 0.0
+    },
+    {
+      "bid": "b292",
+      "score": 0.0
+    },
+    {
+      "bid": "b293",
+      "score": 0.0
+    },
+    {
+      "bid": "b294",
+      "score": 0.0
+    },
+    {
+      "bid": "b295",
+      "score": 0.0
+    },
+    {
+      "bid": "b296",
+      "score": 0.0
+    },
+    {
+      "bid": "b297",
+      "score": 0.0
+    },
+    {
+      "bid": "b301",
+      "score": 0.0
+    },
+    {
+      "bid": "b302",
+      "score": 0.0
+    },
+    {
+      "bid": "b303",
+      "score": 0.0
+    },
+    {
+      "bid": "b304",
+      "score": 0.0
+    },
+    {
+      "bid": "b305",
+      "score": 0.0
+    },
+    {
+      "bid": "b306",
+      "score": 0.0
+    },
+    {
+      "bid": "b307",
+      "score": 0.0
+    },
+    {
+      "bid": "b308",
+      "score": 0.0
+    },
+    {
+      "bid": "b309",
+      "score": 0.0
+    },
+    {
+      "bid": "b310",
+      "score": 0.0
+    },
+    {
+      "bid": "b311",
+      "score": 0.0
+    },
+    {
+      "bid": "b314",
+      "score": 0.0
+    },
+    {
+      "bid": "b316",
+      "score": 0.0
+    },
+    {
+      "bid": "b320",
+      "score": 0.0
+    },
+    {
+      "bid": "b322",
+      "score": 0.0
+    },
+    {
+      "bid": "b323",
+      "score": 0.0
+    },
+    {
+      "bid": "b324",
+      "score": 0.0
+    },
+    {
+      "bid": "b325",
+      "score": 0.0
+    },
+    {
+      "bid": "b326",
+      "score": 0.0
+    },
+    {
+      "bid": "b327",
+      "score": 0.0
+    },
+    {
+      "bid": "b328",
+      "score": 0.0
+    },
+    {
+      "bid": "b329",
+      "score": 0.0
+    },
+    {
+      "bid": "b330",
+      "score": 0.0
+    },
+    {
+      "bid": "b331",
+      "score": 0.0
+    },
+    {
+      "bid": "b333",
+      "score": 0.0
+    },
+    {
+      "bid": "b336",
+      "score": 0.0
+    },
+    {
+      "bid": "b338",
+      "score": 0.0
+    },
+    {
+      "bid": "b339",
+      "score": 0.0
+    },
+    {
+      "bid": "b340",
+      "score": 0.0
+    },
+    {
+      "bid": "b341",
+      "score": 0.0
+    },
+    {
+      "bid": "b342",
+      "score": 0.0
+    },
+    {
+      "bid": "b343",
+      "score": 0.0
+    },
+    {
+      "bid": "b345",
+      "score": 0.0
+    },
+    {
+      "bid": "b346",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b142",
+      "kind": "caption",
+      "section": "4.4. Enhancing PMF",
+      "page": 8,
+      "text": "Figure 5. Performance of Enhanced PTF. (A) BPTF shows minimal improvement over standard PTF when data is sufficient but proves\nparticularly beneficial under sparse conditions. (B) Custom profiles improve performance when data is limited, though a gap remains\ncompared to oracle profiles. (C) Ablation study on model and dataset profiles. “A | B” represents using A for the model profile and B for\nthe dataset profile. Custom model profiles lead to significant performance gains, while dataset profiles contribute only marginally. BPTF,"
+    },
+    {
+      "bid": "b133",
+      "kind": "text",
+      "section": "4.4. Enhancing PMF",
+      "page": 7,
+      "text": "Fig. 5 illustrates the impact of the other two enhancement\ntechniques. As shown, Bayesian PTF offers only negligi-\nble improvements over standard PTF when there is enough\nobserved data, but it is particularly beneficial in sparse con-\nditions. In Fig. 5(B), our custom profiles also show im-\nprovements when data is limited, though there remains a\ngap between our custom profiles and the oracle profiles. Ad-\nditionally, Fig. 5(C) highlights that adding profiles not only\nenhances PTF’s overall performance but also reduces insta-\nbility, as seen by smaller error bars. Model profiles show\nsignificant performance gains, whereas dataset profiles con-\ntribute only marginally. Better methods for encoding and\nutilizing dataset information need further exploration."
+    },
+    {
+      "bid": "b313",
+      "kind": "text",
+      "section": "C.5. Generalization to New Models and Datasets",
+      "page": 15,
+      "text": "We also investigate the models’ ability to generalize to new\nmodels and datasets without any performance scores for\ntraining. As illustrated in Fig. 12, using model and dataset\nprofiles provides slight improvement for new models or\ndatasets. However, when both the model and dataset are\nentirely new, performance falls below the Global Mean\nbaseline. But we argue that this situation is rare in practice.\nSome initial performance scores are usually available when\na model or dataset is released, and the community usually\nreports more performance scores in subsequent works."
+    },
+    {
+      "bid": "b100",
+      "kind": "text",
+      "section": "3.5. Model and Dataset Profiles",
+      "page": 5,
+      "text": "Oracle Profiles. To explore the upper bound of model\nand dataset similarities, we use the full R matrix to cluster\nmodels and datasets. For each model, we take Ri,: (its\nperformance across all datasets) as a vector and apply the K-\nMeans algorithm to cluster all models. We select the optimal\nnumber of clusters using the elbow method. Similarly, for\neach dataset, we cluster R:,j in the same way. We convert\nthe cluster assignments into one-hot vectors as profiles."
+    },
+    {
+      "bid": "b135",
+      "kind": "text",
+      "section": "4.5. Generalization to New Models and Datasets",
+      "page": 7,
+      "text": "To validate the generalization ability of the framework, we\nexpand the performance matrix by adding new models and\ndatasets. Then, we provide the complete performance data\non old models and datasets, along with partial observations\nfor: (1) old models on new datasets, (2) new models on old\ndatasets, and (3) new models on new datasets. Based on\nthis setup, we predict the missing performance scores and\ncalculate the average RMSEs for different methods."
+    },
+    {
+      "bid": "b101",
+      "kind": "text",
+      "section": "3.5. Model and Dataset Profiles",
+      "page": 5,
+      "text": "Custom Profiles. Since oracle profiles rely on complete per-\nformance data, they are not feasible for real-world use. To\novercome this, we define custom profiles that can be applied\nin practice. For models, we include features such as the num-\nber of parameters in the LLM backbone, vision encoder type\n(one-hot), and the LVLM family (one-hot), illustrated in the\nsupplementary material (Table 8). Additionally, we cluster\ndatasets based on latent representations obtained from var-\nious models and get one-hot encoded dataset profiles. We"
+    },
+    {
+      "bid": "b299",
+      "kind": "text",
+      "section": "C.2. Detailed Performance Evaluations of PMF and PTF",
+      "page": 14,
+      "text": "C.2. Detailed Performance Evaluations of PMF and\nPTF"
+    },
+    {
+      "bid": "b337",
+      "kind": "caption",
+      "section": "C.2. Detailed Performance Evaluations of PMF and PTF",
+      "page": 24,
+      "text": "Table 12. Detailed Performance of PTF. Superior results are highlighted."
+    }
+  ]
+}

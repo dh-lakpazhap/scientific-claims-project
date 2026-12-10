@@ -1,0 +1,1016 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T14:32:40.227854+00:00",
+  "instance_id": "claim_022",
+  "paper_id": "P02",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "visual",
+    "grounding",
+    "gemini-1.5-flash",
+    "59.1",
+    "zero-shot",
+    "68.9",
+    "examples",
+    "distribution",
+    "accuracy"
+  ],
+  "article_blocks_scanned": 231,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b086",
+    "b083",
+    "b077",
+    "b017",
+    "b080",
+    "b058",
+    "b073",
+    "b076"
+  ],
+  "selected_context_chars": 11871,
+  "ranking": [
+    {
+      "bid": "b086",
+      "score": 9.966334
+    },
+    {
+      "bid": "b083",
+      "score": 9.706571
+    },
+    {
+      "bid": "b077",
+      "score": 9.458044
+    },
+    {
+      "bid": "b017",
+      "score": 9.367688
+    },
+    {
+      "bid": "b080",
+      "score": 8.827188
+    },
+    {
+      "bid": "b058",
+      "score": 8.143748
+    },
+    {
+      "bid": "b073",
+      "score": 7.961786
+    },
+    {
+      "bid": "b076",
+      "score": 7.122978
+    },
+    {
+      "bid": "b016",
+      "score": 6.814059
+    },
+    {
+      "bid": "b052",
+      "score": 6.743221
+    },
+    {
+      "bid": "b082",
+      "score": 6.30105
+    },
+    {
+      "bid": "b008",
+      "score": 5.813229
+    },
+    {
+      "bid": "b054",
+      "score": 5.649882
+    },
+    {
+      "bid": "b041",
+      "score": 5.234318
+    },
+    {
+      "bid": "b087",
+      "score": 5.022348
+    },
+    {
+      "bid": "b022",
+      "score": 5.002475
+    },
+    {
+      "bid": "b071",
+      "score": 4.919203
+    },
+    {
+      "bid": "b091",
+      "score": 4.865822
+    },
+    {
+      "bid": "b018",
+      "score": 4.597985
+    },
+    {
+      "bid": "b049",
+      "score": 4.445244
+    },
+    {
+      "bid": "b053",
+      "score": 4.105956
+    },
+    {
+      "bid": "b015",
+      "score": 4.025564
+    },
+    {
+      "bid": "b134",
+      "score": 4.003173
+    },
+    {
+      "bid": "b023",
+      "score": 3.960182
+    },
+    {
+      "bid": "b051",
+      "score": 3.835648
+    },
+    {
+      "bid": "b033",
+      "score": 3.795321
+    },
+    {
+      "bid": "b070",
+      "score": 3.717446
+    },
+    {
+      "bid": "b012",
+      "score": 3.67489
+    },
+    {
+      "bid": "b048",
+      "score": 3.649895
+    },
+    {
+      "bid": "b003",
+      "score": 3.296687
+    },
+    {
+      "bid": "b181",
+      "score": 3.136883
+    },
+    {
+      "bid": "b032",
+      "score": 2.986344
+    },
+    {
+      "bid": "b201",
+      "score": 2.849929
+    },
+    {
+      "bid": "b183",
+      "score": 2.677001
+    },
+    {
+      "bid": "b081",
+      "score": 2.654763
+    },
+    {
+      "bid": "b014",
+      "score": 2.635805
+    },
+    {
+      "bid": "b116",
+      "score": 2.5098
+    },
+    {
+      "bid": "b089",
+      "score": 2.414132
+    },
+    {
+      "bid": "b007",
+      "score": 2.412397
+    },
+    {
+      "bid": "b166",
+      "score": 2.246461
+    },
+    {
+      "bid": "b217",
+      "score": 2.242202
+    },
+    {
+      "bid": "b127",
+      "score": 2.222051
+    },
+    {
+      "bid": "b027",
+      "score": 2.209738
+    },
+    {
+      "bid": "b167",
+      "score": 2.198166
+    },
+    {
+      "bid": "b144",
+      "score": 2.183987
+    },
+    {
+      "bid": "b147",
+      "score": 2.155998
+    },
+    {
+      "bid": "b021",
+      "score": 2.10212
+    },
+    {
+      "bid": "b218",
+      "score": 2.026168
+    },
+    {
+      "bid": "b095",
+      "score": 2.002057
+    },
+    {
+      "bid": "b120",
+      "score": 1.955514
+    },
+    {
+      "bid": "b168",
+      "score": 1.933045
+    },
+    {
+      "bid": "b079",
+      "score": 1.918114
+    },
+    {
+      "bid": "b137",
+      "score": 1.889622
+    },
+    {
+      "bid": "b165",
+      "score": 1.848106
+    },
+    {
+      "bid": "b011",
+      "score": 1.825369
+    },
+    {
+      "bid": "b179",
+      "score": 1.751882
+    },
+    {
+      "bid": "b125",
+      "score": 1.733827
+    },
+    {
+      "bid": "b040",
+      "score": 1.609828
+    },
+    {
+      "bid": "b042",
+      "score": 1.571836
+    },
+    {
+      "bid": "b056",
+      "score": 1.5447
+    },
+    {
+      "bid": "b029",
+      "score": 1.450023
+    },
+    {
+      "bid": "b176",
+      "score": 1.413373
+    },
+    {
+      "bid": "b047",
+      "score": 0.987768
+    },
+    {
+      "bid": "b026",
+      "score": 0.955462
+    },
+    {
+      "bid": "b038",
+      "score": 0.540898
+    },
+    {
+      "bid": "b001",
+      "score": 0.0
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b004",
+      "score": 0.0
+    },
+    {
+      "bid": "b005",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b009",
+      "score": 0.0
+    },
+    {
+      "bid": "b010",
+      "score": 0.0
+    },
+    {
+      "bid": "b013",
+      "score": 0.0
+    },
+    {
+      "bid": "b019",
+      "score": 0.0
+    },
+    {
+      "bid": "b020",
+      "score": 0.0
+    },
+    {
+      "bid": "b024",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b028",
+      "score": 0.0
+    },
+    {
+      "bid": "b030",
+      "score": 0.0
+    },
+    {
+      "bid": "b031",
+      "score": 0.0
+    },
+    {
+      "bid": "b034",
+      "score": 0.0
+    },
+    {
+      "bid": "b035",
+      "score": 0.0
+    },
+    {
+      "bid": "b036",
+      "score": 0.0
+    },
+    {
+      "bid": "b037",
+      "score": 0.0
+    },
+    {
+      "bid": "b039",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b046",
+      "score": 0.0
+    },
+    {
+      "bid": "b050",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b060",
+      "score": 0.0
+    },
+    {
+      "bid": "b061",
+      "score": 0.0
+    },
+    {
+      "bid": "b062",
+      "score": 0.0
+    },
+    {
+      "bid": "b063",
+      "score": 0.0
+    },
+    {
+      "bid": "b064",
+      "score": 0.0
+    },
+    {
+      "bid": "b065",
+      "score": 0.0
+    },
+    {
+      "bid": "b066",
+      "score": 0.0
+    },
+    {
+      "bid": "b067",
+      "score": 0.0
+    },
+    {
+      "bid": "b068",
+      "score": 0.0
+    },
+    {
+      "bid": "b069",
+      "score": 0.0
+    },
+    {
+      "bid": "b072",
+      "score": 0.0
+    },
+    {
+      "bid": "b074",
+      "score": 0.0
+    },
+    {
+      "bid": "b075",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b084",
+      "score": 0.0
+    },
+    {
+      "bid": "b085",
+      "score": 0.0
+    },
+    {
+      "bid": "b088",
+      "score": 0.0
+    },
+    {
+      "bid": "b090",
+      "score": 0.0
+    },
+    {
+      "bid": "b092",
+      "score": 0.0
+    },
+    {
+      "bid": "b093",
+      "score": 0.0
+    },
+    {
+      "bid": "b094",
+      "score": 0.0
+    },
+    {
+      "bid": "b096",
+      "score": 0.0
+    },
+    {
+      "bid": "b097",
+      "score": 0.0
+    },
+    {
+      "bid": "b098",
+      "score": 0.0
+    },
+    {
+      "bid": "b099",
+      "score": 0.0
+    },
+    {
+      "bid": "b100",
+      "score": 0.0
+    },
+    {
+      "bid": "b101",
+      "score": 0.0
+    },
+    {
+      "bid": "b102",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b104",
+      "score": 0.0
+    },
+    {
+      "bid": "b105",
+      "score": 0.0
+    },
+    {
+      "bid": "b106",
+      "score": 0.0
+    },
+    {
+      "bid": "b107",
+      "score": 0.0
+    },
+    {
+      "bid": "b108",
+      "score": 0.0
+    },
+    {
+      "bid": "b109",
+      "score": 0.0
+    },
+    {
+      "bid": "b110",
+      "score": 0.0
+    },
+    {
+      "bid": "b111",
+      "score": 0.0
+    },
+    {
+      "bid": "b112",
+      "score": 0.0
+    },
+    {
+      "bid": "b113",
+      "score": 0.0
+    },
+    {
+      "bid": "b114",
+      "score": 0.0
+    },
+    {
+      "bid": "b115",
+      "score": 0.0
+    },
+    {
+      "bid": "b117",
+      "score": 0.0
+    },
+    {
+      "bid": "b118",
+      "score": 0.0
+    },
+    {
+      "bid": "b119",
+      "score": 0.0
+    },
+    {
+      "bid": "b121",
+      "score": 0.0
+    },
+    {
+      "bid": "b122",
+      "score": 0.0
+    },
+    {
+      "bid": "b123",
+      "score": 0.0
+    },
+    {
+      "bid": "b124",
+      "score": 0.0
+    },
+    {
+      "bid": "b126",
+      "score": 0.0
+    },
+    {
+      "bid": "b128",
+      "score": 0.0
+    },
+    {
+      "bid": "b129",
+      "score": 0.0
+    },
+    {
+      "bid": "b130",
+      "score": 0.0
+    },
+    {
+      "bid": "b131",
+      "score": 0.0
+    },
+    {
+      "bid": "b132",
+      "score": 0.0
+    },
+    {
+      "bid": "b133",
+      "score": 0.0
+    },
+    {
+      "bid": "b135",
+      "score": 0.0
+    },
+    {
+      "bid": "b136",
+      "score": 0.0
+    },
+    {
+      "bid": "b138",
+      "score": 0.0
+    },
+    {
+      "bid": "b139",
+      "score": 0.0
+    },
+    {
+      "bid": "b140",
+      "score": 0.0
+    },
+    {
+      "bid": "b141",
+      "score": 0.0
+    },
+    {
+      "bid": "b142",
+      "score": 0.0
+    },
+    {
+      "bid": "b143",
+      "score": 0.0
+    },
+    {
+      "bid": "b145",
+      "score": 0.0
+    },
+    {
+      "bid": "b146",
+      "score": 0.0
+    },
+    {
+      "bid": "b148",
+      "score": 0.0
+    },
+    {
+      "bid": "b149",
+      "score": 0.0
+    },
+    {
+      "bid": "b150",
+      "score": 0.0
+    },
+    {
+      "bid": "b151",
+      "score": 0.0
+    },
+    {
+      "bid": "b152",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b155",
+      "score": 0.0
+    },
+    {
+      "bid": "b156",
+      "score": 0.0
+    },
+    {
+      "bid": "b157",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b160",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b162",
+      "score": 0.0
+    },
+    {
+      "bid": "b163",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b169",
+      "score": 0.0
+    },
+    {
+      "bid": "b170",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b172",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b178",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b184",
+      "score": 0.0
+    },
+    {
+      "bid": "b185",
+      "score": 0.0
+    },
+    {
+      "bid": "b186",
+      "score": 0.0
+    },
+    {
+      "bid": "b187",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b189",
+      "score": 0.0
+    },
+    {
+      "bid": "b190",
+      "score": 0.0
+    },
+    {
+      "bid": "b191",
+      "score": 0.0
+    },
+    {
+      "bid": "b192",
+      "score": 0.0
+    },
+    {
+      "bid": "b193",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b195",
+      "score": 0.0
+    },
+    {
+      "bid": "b196",
+      "score": 0.0
+    },
+    {
+      "bid": "b197",
+      "score": 0.0
+    },
+    {
+      "bid": "b198",
+      "score": 0.0
+    },
+    {
+      "bid": "b199",
+      "score": 0.0
+    },
+    {
+      "bid": "b200",
+      "score": 0.0
+    },
+    {
+      "bid": "b202",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b204",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b210",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b212",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b214",
+      "score": 0.0
+    },
+    {
+      "bid": "b215",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b219",
+      "score": 0.0
+    },
+    {
+      "bid": "b220",
+      "score": 0.0
+    },
+    {
+      "bid": "b221",
+      "score": 0.0
+    },
+    {
+      "bid": "b222",
+      "score": 0.0
+    },
+    {
+      "bid": "b223",
+      "score": 0.0
+    },
+    {
+      "bid": "b224",
+      "score": 0.0
+    },
+    {
+      "bid": "b225",
+      "score": 0.0
+    },
+    {
+      "bid": "b226",
+      "score": 0.0
+    },
+    {
+      "bid": "b227",
+      "score": 0.0
+    },
+    {
+      "bid": "b228",
+      "score": 0.0
+    },
+    {
+      "bid": "b229",
+      "score": 0.0
+    },
+    {
+      "bid": "b230",
+      "score": 0.0
+    },
+    {
+      "bid": "b231",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b086",
+      "kind": "text",
+      "section": "5.2. OOD in Grounding",
+      "page": 8,
+      "text": "ICL under Covariate / Concept / Spurious Correlation\nShifts.\nIntroducing distribution shifts, such as covariate\nand label shifts, into the ICE leads to a notable degrada-\ntion in Gemini’s performance compared to zero-shot learn-\ning. In the Visual Grounding task, average accuracy drops\nfrom a maximum of 57.0% to 28.0%, representing a rela-\ntive decrease of 50.88%. While GPT-4o also experiences\na performance decline, it is less severe, with a maximum\ndecrease of 12.1%."
+    },
+    {
+      "bid": "b083",
+      "kind": "table",
+      "section": "5.2. OOD in Grounding",
+      "page": 8,
+      "text": "                                                   Occlusion                        Dim                        Handmake\nSetting           Model             ICE                                                                                               Overall\n                                              S         M         L         S         M         L         S         M         L\n                 GPT-4o              0      0.108     0.099     0.112     0.108     0.099     0.112     0.108     0.099     0.112      0.106\n1\n            Gemini-1.5-Flash         0      0.083     0.091     0.090     0.101     0.099     0.083     0.100     0.002     0.089      0.082\n                                     1      0.113     0.068     0.101     0.079     0.101     0.086     0.099     0.071     0.100      0.091\n                 GPT-4o\n                                     2      0.108     0.059     0.099     0.083     0.098     0.083     0.099     0.068     0.101      0.089\n2\n                                     1      0.107     0.058     0.099     0.068     0.106     0.097     0.068     0.054     0.093      0.083\n            Gemini-1.5-Flash\n                                     2      0.101     0.048     0.088     0.079     0.101     0.086     0.099     0.079     0.081      0.085\n                                     1      0.041     0.035     0.016     0.008     0.001     0.072     0.000     0.019     0.053      0.027\n                 GPT-4o\n                                     2      0.040     0.015     0.032     0.006     0.004     0.065     0.000     0.011     0.038      0.023\n3\n                                     1      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000\n            Gemini-1.5-Flash\n                                     2      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000\n                                     1      0.036     0.020     0.101     0.009     0.014     0.003     0.100     0.018     0.101      0.045\n                 GPT-4o\n                                     2      0.029     0.018     0.029     0.019     0.010     0.013     0.049     0.058     0.017      0.027\n4\n                                     1      0.008     0.074     0.036     0.019     0.006     0.018     0.071     0.028     0.011      0.030\n            Gemini-1.5-Flash\n                                     2      0.002     0.101     0.019     0.008     0.038     0.009     0.101     0.020     0.099      0.044\n                                     4      0.019     0.028     0.013     0.025     0.010     0.009     0.053     0.091     0.008      0.028\n                 GPT-4o\n                                     8      0.002     0.104     0.016     0.018     0.010     0.029     0.084     0.016     0.009      0.032\n5\n                                     4      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000\n            Gemini-1.5-Flash\n                                     8      0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000     0.000      0.000"
+    },
+    {
+      "bid": "b077",
+      "kind": "caption",
+      "section": "5.2. OOD in Grounding",
+      "page": 7,
+      "text": "Table 4. Results of Visual Grounding. The selection accuracy of MLLMs is reported. S, M, and L indicate small, medium, and large"
+    },
+    {
+      "bid": "b017",
+      "kind": "text",
+      "section": "1. Introduction",
+      "page": 2,
+      "text": "We propose five settings in OODG:\n1. Zero-shot capability assesses the MLLM’s zero-shot\ngrounding ability across diverse domains."
+    },
+    {
+      "bid": "b080",
+      "kind": "text",
+      "section": "5.2. OOD in Grounding",
+      "page": 7,
+      "text": "Zero-shot Generalization.\nWe show the main results of\nVisual Grounding and Recognition and Localization in Ta-\nble 4 and 5, respectively. While current MLLMs demon-\nstrate strong performance on image-level tasks, their per-\nformance on fine-grained grounding tasks remains subopti-"
+    },
+    {
+      "bid": "b058",
+      "kind": "text",
+      "section": "4.2. OOD in Grounding (OODG)",
+      "page": 5,
+      "text": "1. Zero-shot Generalization. This setting investigates\nthe ability of MLLMs to recognize visual concepts across\nvarious domains without any prior examples.\n2.\nI.I.D.\nICL. This setting examines the i.i.d. generalization capa-\nbility of MLLMs when provided with examples drawn from\nthe same distribution as the test data. 3. ICL with Co-\nvariate Shifts. This setting explores the impact of covari-\nate shifts between in-context examples and test samples on\nmodel performance. It aligns with existing OOD general-\nization research, where examples and test samples originate\nfrom different domains, to assess the model’s ability to gen-\neralize to unseen sample distributions. 4. ICL with Label\nShifts. This setting investigates the generalization capabil-\nity of MLLMs when label shifts exist between in-context\nexamples and test samples. It aims to determine whether the\ndistribution of labels in the examples significantly affects\nmodel performance when the distribution of visual concepts\nin the test data is unknown. 5. ICL with Spurious Corre-\nlation Shifts. This setting examines whether MLLMs are\nmisled by spurious correlations between image features and\ndescriptions in the in-context examples, causing them to\noverlook more fundamental relationships. Specifically, due\nto sampling bias, providing ICL samples may introduce sta-\ntistical associations between irrelevant features and descrip-\ntions. For instance, if the concept cat frequently appears\nin darker indoor settings while dog appears predominantly\noutdoors in the ICL samples, a spurious correlation may\narise between dim lighting and the concept cat or between\noutdoor environments and the concept dog. This could lead\nto erroneous predictions when the model encounters a cat in\nan outdoor setting."
+    },
+    {
+      "bid": "b073",
+      "kind": "text",
+      "section": "5.2. OOD in Grounding",
+      "page": 6,
+      "text": "• Visual Grounding.\nIn order to study the ability of\nmultimodal large models to perform grounding within\ngiven regions, we implemented a methodology involv-\ning the use of highlighted bounding boxes to delin-\neate objects or backgrounds within images. We then\nassessed the accuracy of the models’ returned visual\nconcepts. To ensure a thorough evaluation of visual\nrecognition across a wide range of region types, we in-\ncluded all categories and domains as potential visual\nconcepts, reporting accuracy rates for small (<32×32),\nmedium (from 32×32 to 96×96), and large (>96×96)\nbounding boxes. A multiple-choice approach was em-\nployed, wherein all possible answers were presented in\nthe prompt, and the accuracy of the model’s selected\nvisual concept was verified. Further details regarding\nprompt design and experimental specifics can be found\nin Appendix B."
+    },
+    {
+      "bid": "b076",
+      "kind": "table",
+      "section": "5.2. OOD in Grounding",
+      "page": 7,
+      "text": "                                                 Sky                    Occlusion                    Water                      Dim                    Handmake\nSetting         Model           ICE                                                                                                                                         Overall\n                                         S       M         L        S       M        L        S        M        L        S       M        L        S        M        L\n               GPT-4o            0     0.434    0.727    0.889   0.362    0.891    0.805    0.554    0.797    0.860    0.626    0.727   0.737    0.353    0.595    0.535     0.659\n1         Gemini-1.5-Flash       0     0.444    0.667    0.778   0.355    0.674    0.628    0.533    0.783    0.858    0.347    0.716   0.570    0.333    0.608    0.575     0.591\n            GLaMM [67]           0     0.333    0.667    1.000   0.387    0.714    0.444    0.554    0.857    1.000    0.429    0.857   0.857    0.333    0.429    0.513     0.625\n           Qwen2-VL [80]         0     0.286    0.667    0.889   0.333    0.667    0.355    0.533    0.667    0.750    0.385    0.625   0.714    0.286    0.444    0.555     0.544\n                                 1     0.445    0.778    0.778   0.571    1.000    1.000    0.143    0.429    1.000    0.333    0.771   0.750    0.000    0.680    1.000     0.646\n               GPT-4o\n                                 2     0.445    0.667    0.778   0.143    0.857    1.000    0.554    0.797    0.860    0.333    0.778   0.778    0.000    0.825    1.000     0.654\n2\n                                 1     0.444    0.714    1.000   0.143    1.000    0.857    0.286    0.857    1.000    0.222    1.000   0.889    0.000    0.637    1.000     0.670\n          Gemini-1.5-Flash\n                                 2     0.444    0.857    1.000   0.143    1.000    1.000    0.143    0.857    1.000    0.333    1.000   0.889    0.000    0.671    1.000     0.689\n                                 1     0.143    0.357    0.857   0.357    0.786    0.929    0.143    0.429    0.786    0.222    0.722   0.667    0.000    0.889    1.000     0.552\n               GPT-4o\n                                 2     0.429    0.556    0.492   0.385    1.000    0.929    0.143    0.429    0.929    0.278    0.778   0.778    0.000    0.714    1.000     0.589\n3\n                                 1     0.222    0.143    0.143   0.143    0.143    0.143    0.286    0.714    0.857    0.111    0.444   0.444    0.000    0.571    1.000     0.358\n          Gemini-1.5-Flash\n                                 2     0.000    0.000    0.222   0.143    0.143    0.143    0.286    0.714    0.857    0.222    0.444   0.444    0.000    0.571    1.000     0.346\n                                 1     0.133    0.286    1.000   0.429    0.857    0.857    0.286    0.429    0.857    0.000    0.556   0.667    0.342    0.432    1.000     0.533\n               GPT-4o\n                                 2     0.143    0.286    1.000   0.286    0.571    0.857    0.286    0.429    0.857    0.111    0.667   0.778    0.000    0.424    1.000     0.503\n4\n                                 1     0.000    0.111    0.143   0.111    0.133    0.127    0.286    0.857    0.857    0.111    0.222   0.222    0.000    0.714    1.000     0.317\n          Gemini-1.5-Flash\n                                 2     0.111    0.111    0.143   0.111    0.137    0.111    0.286    1.000    0.714    0.000    0.222   0.222    0.000    0.424    1.000     0.297\n                                 4     0.286    0.500    0.917   0.308    0.444    0.833    0.375    0.556    0.750    0.333    0.588   0.769    0.133    0.352    0.462     0.507\n               GPT-4o\n                                 8     0.714    0.875    0.833   0.311    0.556    0.833    0.313    0.778    0.750    0.143    0.800   0.923    0.266    0.412    0.625     0.609\n5\n                                 4     0.500    0.875    0.888   0.534    0.473    0.500    0.375    0.556    0.750    0.347    0.716   0.570    0.400    0.313    0.769     0.571\n          Gemini-1.5-Flash\n                                 8     0.467    0.889    0.875   0.690    0.544    0.812    0.313    0.778    0.750    0.347    0.716   0.570    0.467    0.353    0.462     0.602"
+    }
+  ]
+}

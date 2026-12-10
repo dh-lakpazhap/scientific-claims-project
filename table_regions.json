@@ -1,0 +1,699 @@
+{
+  "P01": [
+    {
+      "page": 6,
+      "label": "Table 1",
+      "bbox": [
+        306,
+        401,
+        544,
+        491
+      ],
+      "part": 1,
+      "section": "4.4. Enhancing PMF"
+    },
+    {
+      "page": 7,
+      "label": "Table 2",
+      "bbox": [
+        321,
+        96,
+        528,
+        202
+      ],
+      "part": 1,
+      "section": "4.5. Generalization to New Models and Datasets"
+    },
+    {
+      "page": 9,
+      "label": "Table 3",
+      "bbox": [
+        54,
+        96,
+        291,
+        207
+      ],
+      "part": 1,
+      "section": "5.2. Modeling Varying Settings of LVLM Evaluation"
+    },
+    {
+      "page": 9,
+      "label": "Table 4",
+      "bbox": [
+        57,
+        273,
+        288,
+        387
+      ],
+      "part": 1,
+      "section": "5.3. Combine Coreset Method with Our Approach"
+    },
+    {
+      "page": 16,
+      "label": "Table 5",
+      "bbox": [
+        106,
+        136,
+        490,
+        214
+      ],
+      "part": 1,
+      "section": "A. Estimation of Evaluation Cost"
+    },
+    {
+      "page": 16,
+      "label": "Table 6",
+      "bbox": [
+        94,
+        360,
+        503,
+        666
+      ],
+      "part": 1,
+      "section": "B. Comprehensive Evaluation of LVLMs"
+    },
+    {
+      "page": 17,
+      "label": "Table 7",
+      "bbox": [
+        194,
+        257,
+        403,
+        556
+      ],
+      "part": 1,
+      "section": "B. Comprehensive Evaluation of LVLMs"
+    },
+    {
+      "page": 18,
+      "label": "Table 8",
+      "bbox": [
+        110,
+        218,
+        487,
+        596
+      ],
+      "part": 1,
+      "section": "B. Comprehensive Evaluation of LVLMs"
+    },
+    {
+      "page": 19,
+      "label": "Table 9",
+      "bbox": [
+        161,
+        96,
+        435,
+        551
+      ],
+      "part": 1,
+      "section": "B. Comprehensive Evaluation of LVLMs"
+    },
+    {
+      "page": 19,
+      "label": "Table 10",
+      "bbox": [
+        181,
+        601,
+        416,
+        704
+      ],
+      "part": 1,
+      "section": "C.1. Comparing PMF and Deep Learning-Based Methods"
+    },
+    {
+      "page": 23,
+      "label": "Table 11",
+      "bbox": [
+        167,
+        411,
+        429,
+        661
+      ],
+      "part": 1,
+      "section": "C.2. Detailed Performance Evaluations of PMF and PTF"
+    },
+    {
+      "page": 24,
+      "label": "Table 12",
+      "bbox": [
+        89,
+        110,
+        507,
+        498
+      ],
+      "part": 1,
+      "section": "C.2. Detailed Performance Evaluations of PMF and PTF"
+    },
+    {
+      "page": 24,
+      "label": "Table 13",
+      "bbox": [
+        99,
+        571,
+        499,
+        694
+      ],
+      "part": 1,
+      "section": "C.2. Detailed Performance Evaluations of PMF and PTF"
+    },
+    {
+      "page": 26,
+      "label": "Table 14",
+      "bbox": [
+        177,
+        253,
+        419,
+        549
+      ],
+      "part": 1,
+      "section": "C.3. Combining Coreset Methods with Our Approach"
+    }
+  ],
+  "P02": [
+    {
+      "page": 5,
+      "label": "Table 1",
+      "bbox": [
+        120,
+        71,
+        496,
+        208
+      ],
+      "part": 1,
+      "section": "3.4. Comparison with Existing Benchmarks"
+    },
+    {
+      "page": 6,
+      "label": "Table 2",
+      "bbox": [
+        65,
+        71,
+        545,
+        419
+      ],
+      "part": 1,
+      "section": "5.1. OOD in Object Detection"
+    },
+    {
+      "page": 7,
+      "label": "Table 3",
+      "bbox": [
+        58,
+        71,
+        557,
+        190
+      ],
+      "part": 1,
+      "section": "5.1. OOD in Object Detection"
+    },
+    {
+      "page": 7,
+      "label": "Table 4",
+      "bbox": [
+        58,
+        220,
+        557,
+        451
+      ],
+      "part": 1,
+      "section": "5.2. OOD in Grounding"
+    },
+    {
+      "page": 8,
+      "label": "Table 5",
+      "bbox": [
+        107,
+        71,
+        508,
+        306
+      ],
+      "part": 1,
+      "section": "5.2. OOD in Grounding"
+    }
+  ],
+  "P03": [
+    {
+      "page": 5,
+      "label": "Table 1",
+      "bbox": [
+        117,
+        99,
+        495,
+        146
+      ],
+      "part": 1,
+      "section": "4.1 Training on Multiple Constraints"
+    },
+    {
+      "page": 7,
+      "label": "Table 2",
+      "bbox": [
+        105,
+        99,
+        533,
+        178
+      ],
+      "part": 1,
+      "section": "4.5 Teaching the basic units of precise IF"
+    },
+    {
+      "page": 7,
+      "label": "Table 3",
+      "bbox": [
+        124,
+        205,
+        489,
+        291
+      ],
+      "part": 1,
+      "section": "4.5 Teaching the basic units of precise IF"
+    },
+    {
+      "page": 8,
+      "label": "Table 4",
+      "bbox": [
+        110,
+        88,
+        502,
+        136
+      ],
+      "part": 1,
+      "section": "4.6 DPO"
+    },
+    {
+      "page": 8,
+      "label": "Table 5",
+      "bbox": [
+        109,
+        162,
+        503,
+        210
+      ],
+      "part": 1,
+      "section": "4.6 DPO"
+    },
+    {
+      "page": 8,
+      "label": "Table 6",
+      "bbox": [
+        108,
+        637,
+        504,
+        722
+      ],
+      "part": 1,
+      "section": "4.7 RLVR for IF from Base"
+    },
+    {
+      "page": 9,
+      "label": "Table 7",
+      "bbox": [
+        104,
+        99,
+        508,
+        173
+      ],
+      "part": 1,
+      "section": "4.8 RLVR for Multi-turn IF"
+    },
+    {
+      "page": 13,
+      "label": "Table 8",
+      "bbox": [
+        113,
+        348,
+        500,
+        697
+      ],
+      "part": 1,
+      "section": "A Out-of-Distribution Test Constraints"
+    },
+    {
+      "page": 14,
+      "label": "Table 8",
+      "bbox": [
+        113,
+        71,
+        500,
+        716
+      ],
+      "part": 2,
+      "section": "A Out-of-Distribution Test Constraints"
+    },
+    {
+      "page": 15,
+      "label": "Table 8",
+      "bbox": [
+        113,
+        71,
+        500,
+        685
+      ],
+      "part": 3,
+      "section": "A Out-of-Distribution Test Constraints"
+    },
+    {
+      "page": 16,
+      "label": "Table 8",
+      "bbox": [
+        113,
+        71,
+        500,
+        423
+      ],
+      "part": 4,
+      "section": "A Out-of-Distribution Test Constraints"
+    },
+    {
+      "page": 16,
+      "label": "Table 9",
+      "bbox": [
+        113,
+        515,
+        500,
+        707
+      ],
+      "part": 1,
+      "section": "B Out-of-Distribution Train Constraints"
+    },
+    {
+      "page": 17,
+      "label": "Table 9",
+      "bbox": [
+        113,
+        71,
+        500,
+        706
+      ],
+      "part": 2,
+      "section": "B Out-of-Distribution Train Constraints"
+    },
+    {
+      "page": 18,
+      "label": "Table 9",
+      "bbox": [
+        113,
+        71,
+        500,
+        222
+      ],
+      "part": 3,
+      "section": "B Out-of-Distribution Train Constraints"
+    }
+  ],
+  "P04": [
+    {
+      "page": 8,
+      "label": "Table 1",
+      "bbox": [
+        365,
+        351,
+        505,
+        410
+      ],
+      "part": 1,
+      "section": "5.3 Case study: Evaluating subgroup-specific performance"
+    },
+    {
+      "page": 24,
+      "label": "Table S1",
+      "bbox": [
+        165,
+        85,
+        445,
+        460
+      ],
+      "part": 1,
+      "section": "B.1 Real datasets and classifier sets"
+    },
+    {
+      "page": 24,
+      "label": "Table S2",
+      "bbox": [
+        206,
+        559,
+        407,
+        658
+      ],
+      "part": 1,
+      "section": "B.1 Real datasets and classifier sets"
+    },
+    {
+      "page": 29,
+      "label": "Table S3",
+      "bbox": [
+        106,
+        72,
+        507,
+        180
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 29,
+      "label": "Table S4",
+      "bbox": [
+        106,
+        272,
+        507,
+        399
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 29,
+      "label": "Table S5",
+      "bbox": [
+        106,
+        425,
+        507,
+        550
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 29,
+      "label": "Table S6",
+      "bbox": [
+        106,
+        577,
+        507,
+        701
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 30,
+      "label": "Table S7",
+      "bbox": [
+        106,
+        82,
+        507,
+        136
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 30,
+      "label": "Table S8",
+      "bbox": [
+        106,
+        183,
+        507,
+        249
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 30,
+      "label": "Table S9",
+      "bbox": [
+        106,
+        296,
+        507,
+        360
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 30,
+      "label": "Table S10",
+      "bbox": [
+        106,
+        408,
+        507,
+        471
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 30,
+      "label": "Table S11",
+      "bbox": [
+        135,
+        519,
+        476,
+        578
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 30,
+      "label": "Table S12",
+      "bbox": [
+        155,
+        625,
+        456,
+        692
+      ],
+      "part": 1,
+      "section": "D.2 Results reporting mean absolute error"
+    },
+    {
+      "page": 31,
+      "label": "Table S13",
+      "bbox": [
+        155,
+        71,
+        456,
+        142
+      ],
+      "part": 1,
+      "section": "D.4 Results reporting robustness to kernel choice"
+    },
+    {
+      "page": 31,
+      "label": "Table S14",
+      "bbox": [
+        125,
+        214,
+        487,
+        272
+      ],
+      "part": 1,
+      "section": "D.5 Results reporting performance of alternate parameterization"
+    },
+    {
+      "page": 31,
+      "label": "Table S15",
+      "bbox": [
+        155,
+        504,
+        456,
+        659
+      ],
+      "part": 1,
+      "section": "D.5 Results reporting performance of alternate parameterization"
+    },
+    {
+      "page": 32,
+      "label": "Table S16",
+      "bbox": [
+        105,
+        71,
+        612,
+        130
+      ],
+      "part": 1,
+      "limitations": [
+        "Rightmost columns extend beyond the visible PDF page and are clipped in the source. Missing cells are not reconstructed."
+      ],
+      "section": "D.5 Results reporting performance of alternate parameterization"
+    },
+    {
+      "page": 32,
+      "label": "Table S17",
+      "bbox": [
+        174,
+        181,
+        439,
+        262
+      ],
+      "part": 1,
+      "section": "D.6 Results reporting robustness to initializations"
+    },
+    {
+      "page": 33,
+      "label": "Table S18",
+      "bbox": [
+        173,
+        71,
+        440,
+        161
+      ],
+      "part": 1,
+      "section": "D.7 Results reporting performance as number of classifiers increases"
+    },
+    {
+      "page": 33,
+      "label": "Table S19",
+      "bbox": [
+        131,
+        200,
+        482,
+        359
+      ],
+      "part": 1,
+      "section": "D.8 Results reporting performance for different bandwith selection procedures"
+    }
+  ],
+  "P05": [
+    {
+      "page": 28,
+      "label": "Table 1",
+      "bbox": [
+        105,
+        100,
+        508,
+        332
+      ],
+      "part": 1,
+      "section": "B.3 Full results of OOD tasks"
+    },
+    {
+      "page": 29,
+      "label": "Table 2",
+      "bbox": [
+        210,
+        100,
+        403,
+        148
+      ],
+      "part": 1,
+      "section": "B.4 Performance comparison on sim-to-real generalization"
+    },
+    {
+      "page": 30,
+      "label": "Table 3",
+      "bbox": [
+        105,
+        100,
+        508,
+        332
+      ],
+      "part": 1,
+      "section": "B.5 Performance comparison with action chunk"
+    },
+    {
+      "page": 31,
+      "label": "Table 4",
+      "bbox": [
+        115,
+        328,
+        507,
+        494
+      ],
+      "part": 1,
+      "section": "B.6 Extended performance comparison on opening articulated objects"
+    }
+  ]
+}

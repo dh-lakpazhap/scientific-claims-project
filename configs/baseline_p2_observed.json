@@ -1,0 +1,31 @@
+{
+  "status": "completed_baseline_p2_only",
+  "settings": {
+    "base_url": "http://127.0.0.1:11434/v1",
+    "model": "qwen3-claims",
+    "temperature": 0.0,
+    "max_output_tokens": 1500,
+    "timeout_seconds": 1800.0,
+    "json_mode": false,
+    "structured_output": true,
+    "reasoning_effort": "none",
+    "transport": "chat/completions",
+    "automatic_retries": 0
+  },
+  "context": {
+    "strategy": "bm25",
+    "top_k": 8,
+    "max_chars": 12000,
+    "blocks_per_request": 8,
+    "min_actual_context_chars": 1528,
+    "max_actual_context_chars": 10510,
+    "selected_ids_match_messages": true,
+    "all_cited_ids_were_supplied": true
+  },
+  "held_out_papers": [
+    "P05"
+  ],
+  "actual_model_context_tokens_observed_in_ollama_ps": 32768,
+  "model_digest_and_ollama_version": "Not recorded in request logs; capture separately before team evaluation",
+  "note": "No full multi-stage agent runs are included."
+}

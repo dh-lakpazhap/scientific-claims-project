@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["instance_id", "method", "verdict", "supporting_eids", "rationale", "annotator_id", "reviewer_id", "changes_from_raw", "review_status", "human_minutes"],
+  "properties": {
+    "instance_id": {"type": "string", "minLength": 1},
+    "method": {"enum": ["manual", "llm_corrected", "agent_corrected", "final"]},
+    "verdict": {"enum": ["warranted", "overclaimed", "contradicted", "insufficient"]},
+    "supporting_eids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^b[0-9]+$"}},
+    "rationale": {"type": "string", "minLength": 1},
+    "annotator_id": {"type": "string", "minLength": 1},
+    "reviewer_id": {"type": "string", "minLength": 1},
+    "changes_from_raw": {"type": "array", "items": {"type": "string"}},
+    "review_status": {"enum": ["pending", "agreed", "resolved"]},
+    "human_minutes": {"type": "number", "minimum": 0}
+  }
+}

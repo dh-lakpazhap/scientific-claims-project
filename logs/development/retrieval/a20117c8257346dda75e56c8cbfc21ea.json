@@ -1,0 +1,1474 @@
+{
+  "stage": "retrieval",
+  "created_at_utc": "2026-12-10T14:32:40.206966+00:00",
+  "instance_id": "claim_019",
+  "paper_id": "P01",
+  "method": "bilingual_bm25_numeric_v1",
+  "query_terms": [
+    "90",
+    "ptf",
+    "rmse",
+    "0.290",
+    "pmf",
+    "sep",
+    "0.327"
+  ],
+  "article_blocks_scanned": 346,
+  "top_k": 8,
+  "max_context_chars": 12000,
+  "selected_bids": [
+    "b119",
+    "b141",
+    "b118",
+    "b111",
+    "b121",
+    "b117",
+    "b299",
+    "b336"
+  ],
+  "selected_context_chars": 5232,
+  "ranking": [
+    {
+      "bid": "b119",
+      "score": 39.85329
+    },
+    {
+      "bid": "b141",
+      "score": 19.100754
+    },
+    {
+      "bid": "b118",
+      "score": 11.533696
+    },
+    {
+      "bid": "b111",
+      "score": 11.144857
+    },
+    {
+      "bid": "b121",
+      "score": 10.757469
+    },
+    {
+      "bid": "b117",
+      "score": 9.910144
+    },
+    {
+      "bid": "b299",
+      "score": 8.058479
+    },
+    {
+      "bid": "b336",
+      "score": 7.95096
+    },
+    {
+      "bid": "b326",
+      "score": 7.313806
+    },
+    {
+      "bid": "b130",
+      "score": 7.291204
+    },
+    {
+      "bid": "b143",
+      "score": 6.500895
+    },
+    {
+      "bid": "b343",
+      "score": 6.359917
+    },
+    {
+      "bid": "b300",
+      "score": 6.215514
+    },
+    {
+      "bid": "b246",
+      "score": 6.009839
+    },
+    {
+      "bid": "b145",
+      "score": 5.680254
+    },
+    {
+      "bid": "b160",
+      "score": 5.444529
+    },
+    {
+      "bid": "b066",
+      "score": 5.343268
+    },
+    {
+      "bid": "b319",
+      "score": 5.271811
+    },
+    {
+      "bid": "b337",
+      "score": 5.012914
+    },
+    {
+      "bid": "b334",
+      "score": 4.901819
+    },
+    {
+      "bid": "b338",
+      "score": 4.877158
+    },
+    {
+      "bid": "b290",
+      "score": 4.132814
+    },
+    {
+      "bid": "b157",
+      "score": 4.056098
+    },
+    {
+      "bid": "b133",
+      "score": 3.907599
+    },
+    {
+      "bid": "b142",
+      "score": 3.750659
+    },
+    {
+      "bid": "b170",
+      "score": 3.592667
+    },
+    {
+      "bid": "b124",
+      "score": 3.349582
+    },
+    {
+      "bid": "b037",
+      "score": 3.133257
+    },
+    {
+      "bid": "b081",
+      "score": 3.133257
+    },
+    {
+      "bid": "b128",
+      "score": 3.133257
+    },
+    {
+      "bid": "b108",
+      "score": 3.061227
+    },
+    {
+      "bid": "b144",
+      "score": 2.980171
+    },
+    {
+      "bid": "b036",
+      "score": 2.962159
+    },
+    {
+      "bid": "b292",
+      "score": 2.935329
+    },
+    {
+      "bid": "b163",
+      "score": 2.931018
+    },
+    {
+      "bid": "b125",
+      "score": 2.904333
+    },
+    {
+      "bid": "b115",
+      "score": 2.877016
+    },
+    {
+      "bid": "b333",
+      "score": 2.877016
+    },
+    {
+      "bid": "b325",
+      "score": 2.845455
+    },
+    {
+      "bid": "b335",
+      "score": 2.802551
+    },
+    {
+      "bid": "b033",
+      "score": 2.784645
+    },
+    {
+      "bid": "b058",
+      "score": 2.664871
+    },
+    {
+      "bid": "b017",
+      "score": 2.396727
+    },
+    {
+      "bid": "b132",
+      "score": 2.249106
+    },
+    {
+      "bid": "b346",
+      "score": 2.242344
+    },
+    {
+      "bid": "b032",
+      "score": 2.17032
+    },
+    {
+      "bid": "b063",
+      "score": 2.035327
+    },
+    {
+      "bid": "b298",
+      "score": 1.995559
+    },
+    {
+      "bid": "b061",
+      "score": 1.984904
+    },
+    {
+      "bid": "b129",
+      "score": 1.909846
+    },
+    {
+      "bid": "b020",
+      "score": 1.90359
+    },
+    {
+      "bid": "b295",
+      "score": 1.890421
+    },
+    {
+      "bid": "b040",
+      "score": 1.828675
+    },
+    {
+      "bid": "b056",
+      "score": 1.781694
+    },
+    {
+      "bid": "b106",
+      "score": 1.73189
+    },
+    {
+      "bid": "b150",
+      "score": 1.715901
+    },
+    {
+      "bid": "b005",
+      "score": 1.634042
+    },
+    {
+      "bid": "b340",
+      "score": 1.586706
+    },
+    {
+      "bid": "b091",
+      "score": 1.532036
+    },
+    {
+      "bid": "b021",
+      "score": 1.519511
+    },
+    {
+      "bid": "b016",
+      "score": 1.50719
+    },
+    {
+      "bid": "b029",
+      "score": 1.495066
+    },
+    {
+      "bid": "b010",
+      "score": 1.459839
+    },
+    {
+      "bid": "b092",
+      "score": 1.39414
+    },
+    {
+      "bid": "b015",
+      "score": 1.261654
+    },
+    {
+      "bid": "b168",
+      "score": 1.228304
+    },
+    {
+      "bid": "b172",
+      "score": 1.196671
+    },
+    {
+      "bid": "b114",
+      "score": 1.145066
+    },
+    {
+      "bid": "b065",
+      "score": 1.104248
+    },
+    {
+      "bid": "b001",
+      "score": 0.0
+    },
+    {
+      "bid": "b002",
+      "score": 0.0
+    },
+    {
+      "bid": "b003",
+      "score": 0.0
+    },
+    {
+      "bid": "b004",
+      "score": 0.0
+    },
+    {
+      "bid": "b006",
+      "score": 0.0
+    },
+    {
+      "bid": "b007",
+      "score": 0.0
+    },
+    {
+      "bid": "b008",
+      "score": 0.0
+    },
+    {
+      "bid": "b009",
+      "score": 0.0
+    },
+    {
+      "bid": "b011",
+      "score": 0.0
+    },
+    {
+      "bid": "b012",
+      "score": 0.0
+    },
+    {
+      "bid": "b013",
+      "score": 0.0
+    },
+    {
+      "bid": "b014",
+      "score": 0.0
+    },
+    {
+      "bid": "b018",
+      "score": 0.0
+    },
+    {
+      "bid": "b019",
+      "score": 0.0
+    },
+    {
+      "bid": "b022",
+      "score": 0.0
+    },
+    {
+      "bid": "b023",
+      "score": 0.0
+    },
+    {
+      "bid": "b024",
+      "score": 0.0
+    },
+    {
+      "bid": "b025",
+      "score": 0.0
+    },
+    {
+      "bid": "b026",
+      "score": 0.0
+    },
+    {
+      "bid": "b027",
+      "score": 0.0
+    },
+    {
+      "bid": "b028",
+      "score": 0.0
+    },
+    {
+      "bid": "b030",
+      "score": 0.0
+    },
+    {
+      "bid": "b031",
+      "score": 0.0
+    },
+    {
+      "bid": "b034",
+      "score": 0.0
+    },
+    {
+      "bid": "b035",
+      "score": 0.0
+    },
+    {
+      "bid": "b038",
+      "score": 0.0
+    },
+    {
+      "bid": "b039",
+      "score": 0.0
+    },
+    {
+      "bid": "b041",
+      "score": 0.0
+    },
+    {
+      "bid": "b042",
+      "score": 0.0
+    },
+    {
+      "bid": "b043",
+      "score": 0.0
+    },
+    {
+      "bid": "b044",
+      "score": 0.0
+    },
+    {
+      "bid": "b045",
+      "score": 0.0
+    },
+    {
+      "bid": "b046",
+      "score": 0.0
+    },
+    {
+      "bid": "b047",
+      "score": 0.0
+    },
+    {
+      "bid": "b048",
+      "score": 0.0
+    },
+    {
+      "bid": "b049",
+      "score": 0.0
+    },
+    {
+      "bid": "b050",
+      "score": 0.0
+    },
+    {
+      "bid": "b051",
+      "score": 0.0
+    },
+    {
+      "bid": "b052",
+      "score": 0.0
+    },
+    {
+      "bid": "b053",
+      "score": 0.0
+    },
+    {
+      "bid": "b054",
+      "score": 0.0
+    },
+    {
+      "bid": "b055",
+      "score": 0.0
+    },
+    {
+      "bid": "b057",
+      "score": 0.0
+    },
+    {
+      "bid": "b059",
+      "score": 0.0
+    },
+    {
+      "bid": "b060",
+      "score": 0.0
+    },
+    {
+      "bid": "b062",
+      "score": 0.0
+    },
+    {
+      "bid": "b064",
+      "score": 0.0
+    },
+    {
+      "bid": "b067",
+      "score": 0.0
+    },
+    {
+      "bid": "b068",
+      "score": 0.0
+    },
+    {
+      "bid": "b069",
+      "score": 0.0
+    },
+    {
+      "bid": "b070",
+      "score": 0.0
+    },
+    {
+      "bid": "b071",
+      "score": 0.0
+    },
+    {
+      "bid": "b072",
+      "score": 0.0
+    },
+    {
+      "bid": "b073",
+      "score": 0.0
+    },
+    {
+      "bid": "b074",
+      "score": 0.0
+    },
+    {
+      "bid": "b075",
+      "score": 0.0
+    },
+    {
+      "bid": "b076",
+      "score": 0.0
+    },
+    {
+      "bid": "b077",
+      "score": 0.0
+    },
+    {
+      "bid": "b078",
+      "score": 0.0
+    },
+    {
+      "bid": "b079",
+      "score": 0.0
+    },
+    {
+      "bid": "b080",
+      "score": 0.0
+    },
+    {
+      "bid": "b082",
+      "score": 0.0
+    },
+    {
+      "bid": "b083",
+      "score": 0.0
+    },
+    {
+      "bid": "b084",
+      "score": 0.0
+    },
+    {
+      "bid": "b085",
+      "score": 0.0
+    },
+    {
+      "bid": "b086",
+      "score": 0.0
+    },
+    {
+      "bid": "b087",
+      "score": 0.0
+    },
+    {
+      "bid": "b088",
+      "score": 0.0
+    },
+    {
+      "bid": "b089",
+      "score": 0.0
+    },
+    {
+      "bid": "b090",
+      "score": 0.0
+    },
+    {
+      "bid": "b093",
+      "score": 0.0
+    },
+    {
+      "bid": "b094",
+      "score": 0.0
+    },
+    {
+      "bid": "b095",
+      "score": 0.0
+    },
+    {
+      "bid": "b096",
+      "score": 0.0
+    },
+    {
+      "bid": "b097",
+      "score": 0.0
+    },
+    {
+      "bid": "b098",
+      "score": 0.0
+    },
+    {
+      "bid": "b099",
+      "score": 0.0
+    },
+    {
+      "bid": "b100",
+      "score": 0.0
+    },
+    {
+      "bid": "b101",
+      "score": 0.0
+    },
+    {
+      "bid": "b102",
+      "score": 0.0
+    },
+    {
+      "bid": "b103",
+      "score": 0.0
+    },
+    {
+      "bid": "b104",
+      "score": 0.0
+    },
+    {
+      "bid": "b105",
+      "score": 0.0
+    },
+    {
+      "bid": "b107",
+      "score": 0.0
+    },
+    {
+      "bid": "b109",
+      "score": 0.0
+    },
+    {
+      "bid": "b110",
+      "score": 0.0
+    },
+    {
+      "bid": "b112",
+      "score": 0.0
+    },
+    {
+      "bid": "b113",
+      "score": 0.0
+    },
+    {
+      "bid": "b116",
+      "score": 0.0
+    },
+    {
+      "bid": "b120",
+      "score": 0.0
+    },
+    {
+      "bid": "b122",
+      "score": 0.0
+    },
+    {
+      "bid": "b123",
+      "score": 0.0
+    },
+    {
+      "bid": "b126",
+      "score": 0.0
+    },
+    {
+      "bid": "b127",
+      "score": 0.0
+    },
+    {
+      "bid": "b131",
+      "score": 0.0
+    },
+    {
+      "bid": "b134",
+      "score": 0.0
+    },
+    {
+      "bid": "b135",
+      "score": 0.0
+    },
+    {
+      "bid": "b136",
+      "score": 0.0
+    },
+    {
+      "bid": "b137",
+      "score": 0.0
+    },
+    {
+      "bid": "b138",
+      "score": 0.0
+    },
+    {
+      "bid": "b139",
+      "score": 0.0
+    },
+    {
+      "bid": "b140",
+      "score": 0.0
+    },
+    {
+      "bid": "b146",
+      "score": 0.0
+    },
+    {
+      "bid": "b147",
+      "score": 0.0
+    },
+    {
+      "bid": "b148",
+      "score": 0.0
+    },
+    {
+      "bid": "b149",
+      "score": 0.0
+    },
+    {
+      "bid": "b151",
+      "score": 0.0
+    },
+    {
+      "bid": "b152",
+      "score": 0.0
+    },
+    {
+      "bid": "b153",
+      "score": 0.0
+    },
+    {
+      "bid": "b154",
+      "score": 0.0
+    },
+    {
+      "bid": "b155",
+      "score": 0.0
+    },
+    {
+      "bid": "b156",
+      "score": 0.0
+    },
+    {
+      "bid": "b158",
+      "score": 0.0
+    },
+    {
+      "bid": "b159",
+      "score": 0.0
+    },
+    {
+      "bid": "b161",
+      "score": 0.0
+    },
+    {
+      "bid": "b162",
+      "score": 0.0
+    },
+    {
+      "bid": "b164",
+      "score": 0.0
+    },
+    {
+      "bid": "b165",
+      "score": 0.0
+    },
+    {
+      "bid": "b166",
+      "score": 0.0
+    },
+    {
+      "bid": "b167",
+      "score": 0.0
+    },
+    {
+      "bid": "b169",
+      "score": 0.0
+    },
+    {
+      "bid": "b171",
+      "score": 0.0
+    },
+    {
+      "bid": "b173",
+      "score": 0.0
+    },
+    {
+      "bid": "b174",
+      "score": 0.0
+    },
+    {
+      "bid": "b175",
+      "score": 0.0
+    },
+    {
+      "bid": "b176",
+      "score": 0.0
+    },
+    {
+      "bid": "b177",
+      "score": 0.0
+    },
+    {
+      "bid": "b178",
+      "score": 0.0
+    },
+    {
+      "bid": "b179",
+      "score": 0.0
+    },
+    {
+      "bid": "b180",
+      "score": 0.0
+    },
+    {
+      "bid": "b181",
+      "score": 0.0
+    },
+    {
+      "bid": "b182",
+      "score": 0.0
+    },
+    {
+      "bid": "b183",
+      "score": 0.0
+    },
+    {
+      "bid": "b184",
+      "score": 0.0
+    },
+    {
+      "bid": "b185",
+      "score": 0.0
+    },
+    {
+      "bid": "b186",
+      "score": 0.0
+    },
+    {
+      "bid": "b187",
+      "score": 0.0
+    },
+    {
+      "bid": "b188",
+      "score": 0.0
+    },
+    {
+      "bid": "b189",
+      "score": 0.0
+    },
+    {
+      "bid": "b190",
+      "score": 0.0
+    },
+    {
+      "bid": "b191",
+      "score": 0.0
+    },
+    {
+      "bid": "b192",
+      "score": 0.0
+    },
+    {
+      "bid": "b193",
+      "score": 0.0
+    },
+    {
+      "bid": "b194",
+      "score": 0.0
+    },
+    {
+      "bid": "b195",
+      "score": 0.0
+    },
+    {
+      "bid": "b196",
+      "score": 0.0
+    },
+    {
+      "bid": "b197",
+      "score": 0.0
+    },
+    {
+      "bid": "b198",
+      "score": 0.0
+    },
+    {
+      "bid": "b199",
+      "score": 0.0
+    },
+    {
+      "bid": "b200",
+      "score": 0.0
+    },
+    {
+      "bid": "b201",
+      "score": 0.0
+    },
+    {
+      "bid": "b202",
+      "score": 0.0
+    },
+    {
+      "bid": "b203",
+      "score": 0.0
+    },
+    {
+      "bid": "b204",
+      "score": 0.0
+    },
+    {
+      "bid": "b205",
+      "score": 0.0
+    },
+    {
+      "bid": "b206",
+      "score": 0.0
+    },
+    {
+      "bid": "b207",
+      "score": 0.0
+    },
+    {
+      "bid": "b208",
+      "score": 0.0
+    },
+    {
+      "bid": "b209",
+      "score": 0.0
+    },
+    {
+      "bid": "b210",
+      "score": 0.0
+    },
+    {
+      "bid": "b211",
+      "score": 0.0
+    },
+    {
+      "bid": "b212",
+      "score": 0.0
+    },
+    {
+      "bid": "b213",
+      "score": 0.0
+    },
+    {
+      "bid": "b214",
+      "score": 0.0
+    },
+    {
+      "bid": "b215",
+      "score": 0.0
+    },
+    {
+      "bid": "b216",
+      "score": 0.0
+    },
+    {
+      "bid": "b217",
+      "score": 0.0
+    },
+    {
+      "bid": "b218",
+      "score": 0.0
+    },
+    {
+      "bid": "b219",
+      "score": 0.0
+    },
+    {
+      "bid": "b220",
+      "score": 0.0
+    },
+    {
+      "bid": "b221",
+      "score": 0.0
+    },
+    {
+      "bid": "b222",
+      "score": 0.0
+    },
+    {
+      "bid": "b223",
+      "score": 0.0
+    },
+    {
+      "bid": "b224",
+      "score": 0.0
+    },
+    {
+      "bid": "b225",
+      "score": 0.0
+    },
+    {
+      "bid": "b226",
+      "score": 0.0
+    },
+    {
+      "bid": "b227",
+      "score": 0.0
+    },
+    {
+      "bid": "b228",
+      "score": 0.0
+    },
+    {
+      "bid": "b229",
+      "score": 0.0
+    },
+    {
+      "bid": "b230",
+      "score": 0.0
+    },
+    {
+      "bid": "b231",
+      "score": 0.0
+    },
+    {
+      "bid": "b232",
+      "score": 0.0
+    },
+    {
+      "bid": "b233",
+      "score": 0.0
+    },
+    {
+      "bid": "b234",
+      "score": 0.0
+    },
+    {
+      "bid": "b235",
+      "score": 0.0
+    },
+    {
+      "bid": "b236",
+      "score": 0.0
+    },
+    {
+      "bid": "b237",
+      "score": 0.0
+    },
+    {
+      "bid": "b238",
+      "score": 0.0
+    },
+    {
+      "bid": "b239",
+      "score": 0.0
+    },
+    {
+      "bid": "b240",
+      "score": 0.0
+    },
+    {
+      "bid": "b241",
+      "score": 0.0
+    },
+    {
+      "bid": "b242",
+      "score": 0.0
+    },
+    {
+      "bid": "b243",
+      "score": 0.0
+    },
+    {
+      "bid": "b244",
+      "score": 0.0
+    },
+    {
+      "bid": "b245",
+      "score": 0.0
+    },
+    {
+      "bid": "b247",
+      "score": 0.0
+    },
+    {
+      "bid": "b248",
+      "score": 0.0
+    },
+    {
+      "bid": "b249",
+      "score": 0.0
+    },
+    {
+      "bid": "b250",
+      "score": 0.0
+    },
+    {
+      "bid": "b251",
+      "score": 0.0
+    },
+    {
+      "bid": "b252",
+      "score": 0.0
+    },
+    {
+      "bid": "b253",
+      "score": 0.0
+    },
+    {
+      "bid": "b254",
+      "score": 0.0
+    },
+    {
+      "bid": "b255",
+      "score": 0.0
+    },
+    {
+      "bid": "b256",
+      "score": 0.0
+    },
+    {
+      "bid": "b257",
+      "score": 0.0
+    },
+    {
+      "bid": "b258",
+      "score": 0.0
+    },
+    {
+      "bid": "b259",
+      "score": 0.0
+    },
+    {
+      "bid": "b260",
+      "score": 0.0
+    },
+    {
+      "bid": "b261",
+      "score": 0.0
+    },
+    {
+      "bid": "b262",
+      "score": 0.0
+    },
+    {
+      "bid": "b263",
+      "score": 0.0
+    },
+    {
+      "bid": "b264",
+      "score": 0.0
+    },
+    {
+      "bid": "b265",
+      "score": 0.0
+    },
+    {
+      "bid": "b266",
+      "score": 0.0
+    },
+    {
+      "bid": "b267",
+      "score": 0.0
+    },
+    {
+      "bid": "b268",
+      "score": 0.0
+    },
+    {
+      "bid": "b269",
+      "score": 0.0
+    },
+    {
+      "bid": "b270",
+      "score": 0.0
+    },
+    {
+      "bid": "b271",
+      "score": 0.0
+    },
+    {
+      "bid": "b272",
+      "score": 0.0
+    },
+    {
+      "bid": "b273",
+      "score": 0.0
+    },
+    {
+      "bid": "b274",
+      "score": 0.0
+    },
+    {
+      "bid": "b275",
+      "score": 0.0
+    },
+    {
+      "bid": "b276",
+      "score": 0.0
+    },
+    {
+      "bid": "b277",
+      "score": 0.0
+    },
+    {
+      "bid": "b278",
+      "score": 0.0
+    },
+    {
+      "bid": "b279",
+      "score": 0.0
+    },
+    {
+      "bid": "b280",
+      "score": 0.0
+    },
+    {
+      "bid": "b281",
+      "score": 0.0
+    },
+    {
+      "bid": "b282",
+      "score": 0.0
+    },
+    {
+      "bid": "b283",
+      "score": 0.0
+    },
+    {
+      "bid": "b284",
+      "score": 0.0
+    },
+    {
+      "bid": "b285",
+      "score": 0.0
+    },
+    {
+      "bid": "b286",
+      "score": 0.0
+    },
+    {
+      "bid": "b287",
+      "score": 0.0
+    },
+    {
+      "bid": "b288",
+      "score": 0.0
+    },
+    {
+      "bid": "b289",
+      "score": 0.0
+    },
+    {
+      "bid": "b291",
+      "score": 0.0
+    },
+    {
+      "bid": "b293",
+      "score": 0.0
+    },
+    {
+      "bid": "b294",
+      "score": 0.0
+    },
+    {
+      "bid": "b296",
+      "score": 0.0
+    },
+    {
+      "bid": "b297",
+      "score": 0.0
+    },
+    {
+      "bid": "b301",
+      "score": 0.0
+    },
+    {
+      "bid": "b302",
+      "score": 0.0
+    },
+    {
+      "bid": "b303",
+      "score": 0.0
+    },
+    {
+      "bid": "b304",
+      "score": 0.0
+    },
+    {
+      "bid": "b305",
+      "score": 0.0
+    },
+    {
+      "bid": "b306",
+      "score": 0.0
+    },
+    {
+      "bid": "b307",
+      "score": 0.0
+    },
+    {
+      "bid": "b308",
+      "score": 0.0
+    },
+    {
+      "bid": "b309",
+      "score": 0.0
+    },
+    {
+      "bid": "b310",
+      "score": 0.0
+    },
+    {
+      "bid": "b311",
+      "score": 0.0
+    },
+    {
+      "bid": "b312",
+      "score": 0.0
+    },
+    {
+      "bid": "b313",
+      "score": 0.0
+    },
+    {
+      "bid": "b314",
+      "score": 0.0
+    },
+    {
+      "bid": "b315",
+      "score": 0.0
+    },
+    {
+      "bid": "b316",
+      "score": 0.0
+    },
+    {
+      "bid": "b317",
+      "score": 0.0
+    },
+    {
+      "bid": "b318",
+      "score": 0.0
+    },
+    {
+      "bid": "b320",
+      "score": 0.0
+    },
+    {
+      "bid": "b321",
+      "score": 0.0
+    },
+    {
+      "bid": "b322",
+      "score": 0.0
+    },
+    {
+      "bid": "b323",
+      "score": 0.0
+    },
+    {
+      "bid": "b324",
+      "score": 0.0
+    },
+    {
+      "bid": "b327",
+      "score": 0.0
+    },
+    {
+      "bid": "b328",
+      "score": 0.0
+    },
+    {
+      "bid": "b329",
+      "score": 0.0
+    },
+    {
+      "bid": "b330",
+      "score": 0.0
+    },
+    {
+      "bid": "b331",
+      "score": 0.0
+    },
+    {
+      "bid": "b332",
+      "score": 0.0
+    },
+    {
+      "bid": "b339",
+      "score": 0.0
+    },
+    {
+      "bid": "b341",
+      "score": 0.0
+    },
+    {
+      "bid": "b342",
+      "score": 0.0
+    },
+    {
+      "bid": "b344",
+      "score": 0.0
+    },
+    {
+      "bid": "b345",
+      "score": 0.0
+    }
+  ],
+  "selected_blocks": [
+    {
+      "bid": "b119",
+      "kind": "table",
+      "section": "4.4. Enhancing PMF",
+      "page": 6,
+      "text": "Method             Overall    Acc    Precision   Recall     F1     BART     BERT\nTest Ratio: 20%\nPMF (Sep)          0.175     0.073     0.135      0.166   0.134    0.463    0.068\nPMF (OneMat)       0.193     0.074       -          -        -     0.461       -\nPTF                0.205     0.078     0.129      0.176   0.108    0.563    0.077\nTest Ratio: 90%\nPMF (Sep)          0.327     0.159     0.238      0.262   0.227    0.864    0.096\nPMF (OneMat)       0.317     0.156       -          -        -     0.723       -\nPTF                0.290     0.159     0.186      0.230   0.180    0.754    0.094"
+    },
+    {
+      "bid": "b141",
+      "kind": "text",
+      "section": "4.4. Enhancing PMF",
+      "page": 8,
+      "text": "0.40\n0.40\n0.3\nMean Of Means Baseline\nPTF\nPTF\nCPTF (Oracle)\n0.35\n0.35\nOverall RMSE\nBPTF\nOverall RMSE\nCPTF\nOverall RMSE\n0.2\nBCPTF (Oracle)\n0.30\n0.30\nBCPTF\n0.1\n0.25\n0.25\n0.20\n0.20\n0.0\n20\n40\n60\n80\n90 95\n20\n40\n60\n80\n90 95\nCustom | Random\nPTF\nCustom | D1\nCustom | D2\nCustom | D3\nCustom | Oracle\nOracle | Oracle\nTest Ratio\nTest Ratio\n(A)\n(B)\n(C)"
+    },
+    {
+      "bid": "b118",
+      "kind": "caption",
+      "section": "4.4. Enhancing PMF",
+      "page": 6,
+      "text": "Table 1. Comparison of PMF and PTF. Superior results are high-\nlighted. PMF (Sep) models each score separately, while PMF\n(OneMat) combines accuracy and BART scores into a single ma-\ntrix, as each dataset contains either accuracy or BART scores.\nPTF is the enhanced model that supports multiple scoring metrics,\nwhich outperforms PMF at a high test ratio."
+    },
+    {
+      "bid": "b111",
+      "kind": "caption",
+      "section": "4.2. Estimating Unknown Performance",
+      "page": 6,
+      "text": "Figure 3. Performance of PMF. (A-C) PMF consistently outperforms both baselines when the test ratio is below 90% for estimating all\nunobserved scores (A), accuracy scores (B), and BART scores (C), with particularly strong performance at lower test ratios. (D-F) The\npredicted scores exhibit correlations with the ground truth at test ratios of 20% (D), 60% (E), and 90% (F). Gray dashed lines represent\nperfect prediction i.e., y = x. We subsampled 200 scores in (D-F) for visualization."
+    },
+    {
+      "bid": "b121",
+      "kind": "text",
+      "section": "4.2. Estimating Unknown Performance",
+      "page": 6,
+      "text": "However, as the amount of observed data decreases, PMF’s\nperformance declines as can be expected. In extreme cases\nwhere the test ratio exceeds 90%, with limited information\nabout model or dataset performance, PMF can perform\nworse than predicting the means."
+    },
+    {
+      "bid": "b117",
+      "kind": "text",
+      "section": "4.2. Estimating Unknown Performance",
+      "page": 6,
+      "text": "Results. As shown in Fig. 3(A-C), PMF significantly out-\nperforms the baselines when the test ratio is lower than\n90%. This suggests that when only a portion of the scores\nis available, PMF can infer the unobserved scores with high\naccuracy. Additionally, as demonstrated in Fig. 3(D-F), the"
+    },
+    {
+      "bid": "b299",
+      "kind": "text",
+      "section": "C.2. Detailed Performance Evaluations of PMF and PTF",
+      "page": 14,
+      "text": "C.2. Detailed Performance Evaluations of PMF and\nPTF"
+    },
+    {
+      "bid": "b336",
+      "kind": "table",
+      "section": "C.2. Detailed Performance Evaluations of PMF and PTF",
+      "page": 23,
+      "text": "                         Overall                  Acc                       BART\nMethod                                                    R2 ↑                        R2\n                   RMSE↓      MAE↓      RMSE      MAE              RMSE      MAE\nTest Ratio: 20%\nGlobal Mean          0.367     0.220     0.190    0.148   0.475     0.823    0.611   0.549\nMean Of Means        0.319     0.186     0.161    0.125   0.622     0.719    0.525   0.656\nPMF                  0.192     0.090     0.073    0.051    0.922    0.458    0.303    0.860\nTest Ratio: 40%\nGlobal Mean          0.368     0.220     0.190    0.149   0.477     0.829    0.614   0.551\nMean Of Means        0.320     0.186     0.161    0.125   0.623     0.725    0.527   0.657\nPMF                  0.199     0.095     0.078    0.056    0.911    0.474    0.314    0.853\nTest Ratio: 60%\nGlobal Mean          0.370     0.220     0.190    0.149   0.474     0.831    0.613   0.551\nMean Of Means        0.322     0.188     0.162    0.126   0.618     0.729    0.529   0.654\nPMF                  0.220     0.106     0.089    0.063    0.886    0.521    0.348    0.823\nTest Ratio: 80%\nGlobal Mean          0.373     0.221     0.193    0.150   0.462     0.837    0.612   0.546\nMean Of Means        0.329     0.191     0.166    0.128   0.601     0.742    0.533   0.643\nPMF                  0.258     0.131     0.114    0.081    0.812    0.600    0.407    0.766\nTest Ratio: 90%\nGlobal Mean          0.381     0.226     0.198    0.153   0.430     0.852    0.630   0.529\nMean Of Means        0.339     0.197     0.174    0.133   0.564     0.765    0.555   0.621\nPMF                  0.313     0.172     0.153    0.113    0.660    0.714    0.502    0.669\nTest Ratio: 95%\nGlobal Mean          0.458     0.278     0.227    0.182   0.254     1.041    0.807   0.297\nMean Of Means        0.385     0.230     0.191    0.150    0.474    0.875    0.672    0.504\nPMF                  0.462     0.276     0.228    0.180   0.248     1.052    0.805   0.282"
+    }
+  ]
+}

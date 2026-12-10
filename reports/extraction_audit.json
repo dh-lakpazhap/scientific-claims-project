@@ -1,0 +1,2064 @@
+[
+  {
+    "paper_id": "P01",
+    "pages": 26,
+    "blocks": 346,
+    "by_kind": {
+      "text": 306,
+      "caption": 26,
+      "table": 14
+    },
+    "table_labels": [
+      "Table 1",
+      "Table 10",
+      "Table 11",
+      "Table 12",
+      "Table 13",
+      "Table 14",
+      "Table 2",
+      "Table 3",
+      "Table 4",
+      "Table 5",
+      "Table 6",
+      "Table 7",
+      "Table 8",
+      "Table 9"
+    ],
+    "caption_labels": [
+      "Figure 1",
+      "Figure 10",
+      "Figure 11",
+      "Figure 12",
+      "Figure 2",
+      "Figure 3",
+      "Figure 4",
+      "Figure 5",
+      "Figure 6",
+      "Figure 7",
+      "Figure 8",
+      "Figure 9",
+      "Table 1",
+      "Table 10",
+      "Table 11",
+      "Table 12",
+      "Table 13",
+      "Table 14",
+      "Table 2",
+      "Table 3",
+      "Table 4",
+      "Table 5",
+      "Table 6",
+      "Table 7",
+      "Table 8",
+      "Table 9"
+    ],
+    "sections": [
+      "Front matter",
+      "1. Introduction",
+      "Abstract",
+      "2. Related Works",
+      "2.1. Benchmarking LVLMs",
+      "2.2. Improve Evaluation Efficiency",
+      "2.3. Probabilistic Matrix Factorization",
+      "3. Modeling LVLM Performance",
+      "3.1. Revisit PMF",
+      "3.2. Active Evaluation",
+      "3.3. Multiple Metrics",
+      "3.4. Bayesian PMF",
+      "3.5. Model and Dataset Profiles",
+      "4. Experiments",
+      "4.1. Evaluating Models on Benchmarks",
+      "4.2. Estimating Unknown Performance",
+      "4.4. Enhancing PMF",
+      "4.3. Active Evaluation for LVLMs",
+      "4.5. Generalization to New Models and Datasets",
+      "5. Discussion",
+      "5.1. Predictability of Model Performance",
+      "5.5. Which Models or Benchmarks are Most Informative to Performance Prediction?",
+      "5.2. Modeling Varying Settings of LVLM Evaluation.",
+      "5.2. Modeling Varying Settings of LVLM Evaluation",
+      "5.3. Combine Coreset Method with Our Approach",
+      "5.4. What Can We Tell Based on Vision Encoders?",
+      "6. Conclusion and Future Work",
+      "Acknowledgments",
+      "Impact Statement",
+      "References",
+      "A. Estimation of Evaluation Cost",
+      "B. Comprehensive Evaluation of LVLMs",
+      "C. Further Experimental Results",
+      "C.1. Comparing PMF and Deep Learning-Based Methods",
+      "C.2. Detailed Performance Evaluations of PMF and PTF",
+      "C.3. Combining Coreset Methods with Our Approach",
+      "C.4. What Can We Tell Based on Vision Encoders?",
+      "C.5. Generalization to New Models and Datasets"
+    ],
+    "line_coverage": 1.0,
+    "page_details": [
+      {
+        "page": 1,
+        "pdf_text_lines": 111,
+        "assigned_lines": 111,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "1",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "pdf_text_lines": 101,
+        "assigned_lines": 101,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "2",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "pdf_text_lines": 117,
+        "assigned_lines": 117,
+        "blocks": 28,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "3",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "pdf_text_lines": 141,
+        "assigned_lines": 141,
+        "blocks": 29,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "4",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "pdf_text_lines": 120,
+        "assigned_lines": 120,
+        "blocks": 27,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "5",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "pdf_text_lines": 112,
+        "assigned_lines": 112,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "6",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "pdf_text_lines": 134,
+        "assigned_lines": 134,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "7",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "pdf_text_lines": 138,
+        "assigned_lines": 138,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "8",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "pdf_text_lines": 237,
+        "assigned_lines": 237,
+        "blocks": 19,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "9",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 10,
+        "pdf_text_lines": 97,
+        "assigned_lines": 97,
+        "blocks": 29,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "10",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 11,
+        "pdf_text_lines": 101,
+        "assigned_lines": 101,
+        "blocks": 29,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "11",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 12,
+        "pdf_text_lines": 96,
+        "assigned_lines": 96,
+        "blocks": 28,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "12",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 13,
+        "pdf_text_lines": 89,
+        "assigned_lines": 89,
+        "blocks": 24,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "13",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 14,
+        "pdf_text_lines": 94,
+        "assigned_lines": 94,
+        "blocks": 23,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "14",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 15,
+        "pdf_text_lines": 25,
+        "assigned_lines": 25,
+        "blocks": 8,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "15",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 16,
+        "pdf_text_lines": 267,
+        "assigned_lines": 267,
+        "blocks": 5,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "16",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 17,
+        "pdf_text_lines": 125,
+        "assigned_lines": 125,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "17",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 18,
+        "pdf_text_lines": 229,
+        "assigned_lines": 229,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "18",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 19,
+        "pdf_text_lines": 306,
+        "assigned_lines": 306,
+        "blocks": 4,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "19",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 20,
+        "pdf_text_lines": 290,
+        "assigned_lines": 290,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "20",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 21,
+        "pdf_text_lines": 225,
+        "assigned_lines": 225,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "21",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 22,
+        "pdf_text_lines": 361,
+        "assigned_lines": 361,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "22",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 23,
+        "pdf_text_lines": 225,
+        "assigned_lines": 225,
+        "blocks": 4,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "23",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 24,
+        "pdf_text_lines": 687,
+        "assigned_lines": 687,
+        "blocks": 4,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "24",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 25,
+        "pdf_text_lines": 96,
+        "assigned_lines": 96,
+        "blocks": 4,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "25",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 26,
+        "pdf_text_lines": 224,
+        "assigned_lines": 224,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "Can We Predict Performance of Large Models across Vision-Language Tasks?",
+            "reason": "running_header"
+          },
+          {
+            "text": "26",
+            "reason": "page_number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "paper_id": "P02",
+    "pages": 13,
+    "blocks": 231,
+    "by_kind": {
+      "text": 220,
+      "caption": 6,
+      "table": 5
+    },
+    "table_labels": [
+      "Table 1",
+      "Table 2",
+      "Table 3",
+      "Table 4",
+      "Table 5"
+    ],
+    "caption_labels": [
+      "Figure 1",
+      "Table 1",
+      "Table 2",
+      "Table 3",
+      "Table 4",
+      "Table 5"
+    ],
+    "sections": [
+      "Front matter",
+      "Abstract",
+      "1. Introduction",
+      "2. Related Works",
+      "3. The COUNTS Dataset",
+      "3.1. Overview of COUNTS",
+      "3.2. domain Selection",
+      "3.3. Data Collection",
+      "3.4. Comparison with Existing Benchmarks",
+      "4. Benchmarks",
+      "4.1. OOD in Object Detection (O(OD)2)",
+      "4.2. OOD in Grounding (OODG)",
+      "5. Experiments",
+      "5.1. OOD in Object Detection",
+      "5.2. OOD in Grounding",
+      "6. Conclusion",
+      "Acknowledgement",
+      "References"
+    ],
+    "line_coverage": 1.0,
+    "page_details": [
+      {
+        "page": 1,
+        "pdf_text_lines": 87,
+        "assigned_lines": 87,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "9186",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "pdf_text_lines": 108,
+        "assigned_lines": 108,
+        "blocks": 15,
+        "excluded": [
+          {
+            "text": "9187",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "pdf_text_lines": 106,
+        "assigned_lines": 106,
+        "blocks": 12,
+        "excluded": [
+          {
+            "text": "9188",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "pdf_text_lines": 83,
+        "assigned_lines": 83,
+        "blocks": 15,
+        "excluded": [
+          {
+            "text": "9189",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "pdf_text_lines": 143,
+        "assigned_lines": 143,
+        "blocks": 9,
+        "excluded": [
+          {
+            "text": "9190",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "pdf_text_lines": 323,
+        "assigned_lines": 323,
+        "blocks": 9,
+        "excluded": [
+          {
+            "text": "9191",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "pdf_text_lines": 514,
+        "assigned_lines": 514,
+        "blocks": 9,
+        "excluded": [
+          {
+            "text": "9192",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "pdf_text_lines": 290,
+        "assigned_lines": 290,
+        "blocks": 11,
+        "excluded": [
+          {
+            "text": "9193",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "pdf_text_lines": 126,
+        "assigned_lines": 126,
+        "blocks": 38,
+        "excluded": [
+          {
+            "text": "9194",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 10,
+        "pdf_text_lines": 133,
+        "assigned_lines": 133,
+        "blocks": 28,
+        "excluded": [
+          {
+            "text": "9195",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 11,
+        "pdf_text_lines": 134,
+        "assigned_lines": 134,
+        "blocks": 31,
+        "excluded": [
+          {
+            "text": "9196",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 12,
+        "pdf_text_lines": 136,
+        "assigned_lines": 136,
+        "blocks": 31,
+        "excluded": [
+          {
+            "text": "9197",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 13,
+        "pdf_text_lines": 35,
+        "assigned_lines": 35,
+        "blocks": 10,
+        "excluded": [
+          {
+            "text": "9198",
+            "reason": "page_number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "paper_id": "P03",
+    "pages": 21,
+    "blocks": 226,
+    "by_kind": {
+      "text": 194,
+      "caption": 18,
+      "table": 14
+    },
+    "table_labels": [
+      "Table 1",
+      "Table 2",
+      "Table 3",
+      "Table 4",
+      "Table 5",
+      "Table 6",
+      "Table 7",
+      "Table 8",
+      "Table 9"
+    ],
+    "caption_labels": [
+      "Figure 1",
+      "Figure 2",
+      "Figure 3",
+      "Figure 4",
+      "Figure 5",
+      "Figure 6",
+      "Figure 7",
+      "Figure 8",
+      "Figure 9",
+      "Table 1",
+      "Table 2",
+      "Table 3",
+      "Table 4",
+      "Table 5",
+      "Table 6",
+      "Table 7",
+      "Table 8",
+      "Table 9"
+    ],
+    "sections": [
+      "Front matter",
+      "Abstract",
+      "1 Introduction",
+      "2 IFBENCH & IFTRAIN: Measuring and Training Precise IF",
+      "3 IF-RLVR",
+      "3.1 IF-RLVR Results",
+      "4.1 Training on Multiple Constraints",
+      "4 IF-RLVR Experiments",
+      "4.2 Seen vs. Unseen Constraints",
+      "4.3 Changing the range of constraint variables",
+      "4.4 Removing Categories",
+      "4.5 Teaching the basic units of precise IF",
+      "4.6 DPO",
+      "4.7 RLVR for IF from Base",
+      "4.8 RLVR for Multi-turn IF",
+      "5 Reward Hacking and the Instruction Hierarchy",
+      "6 Related Work",
+      "7 Conclusion and Limitations",
+      "Acknowledgements",
+      "References",
+      "A Out-of-Distribution Test Constraints",
+      "B Out-of-Distribution Train Constraints",
+      "C LLM-as-judge Prompt",
+      "D Analysis",
+      "D.1 Length Analysis",
+      "D.2 Constraint Diversity",
+      "E Mitigating Reward Hacking",
+      "F Chat Template",
+      "G Evaluation Details"
+    ],
+    "line_coverage": 1.0,
+    "page_details": [
+      {
+        "page": 1,
+        "pdf_text_lines": 47,
+        "assigned_lines": 47,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "arXiv:2507.02833v3  [cs.CL]  11 Nov 2025",
+            "reason": "arxiv_watermark"
+          }
+        ]
+      },
+      {
+        "page": 2,
+        "pdf_text_lines": 53,
+        "assigned_lines": 53,
+        "blocks": 10,
+        "excluded": [
+          {
+            "text": "2",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "pdf_text_lines": 84,
+        "assigned_lines": 84,
+        "blocks": 46,
+        "excluded": [
+          {
+            "text": "3",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "pdf_text_lines": 55,
+        "assigned_lines": 55,
+        "blocks": 14,
+        "excluded": [
+          {
+            "text": "4",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "pdf_text_lines": 71,
+        "assigned_lines": 71,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "5",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "pdf_text_lines": 43,
+        "assigned_lines": 43,
+        "blocks": 7,
+        "excluded": [
+          {
+            "text": "6",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "pdf_text_lines": 127,
+        "assigned_lines": 127,
+        "blocks": 10,
+        "excluded": [
+          {
+            "text": "7",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "pdf_text_lines": 106,
+        "assigned_lines": 106,
+        "blocks": 11,
+        "excluded": [
+          {
+            "text": "8",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "pdf_text_lines": 95,
+        "assigned_lines": 95,
+        "blocks": 18,
+        "excluded": [
+          {
+            "text": "9",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 10,
+        "pdf_text_lines": 53,
+        "assigned_lines": 53,
+        "blocks": 8,
+        "excluded": [
+          {
+            "text": "10",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 11,
+        "pdf_text_lines": 46,
+        "assigned_lines": 46,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "11",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 12,
+        "pdf_text_lines": 47,
+        "assigned_lines": 47,
+        "blocks": 18,
+        "excluded": [
+          {
+            "text": "12",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 13,
+        "pdf_text_lines": 72,
+        "assigned_lines": 72,
+        "blocks": 8,
+        "excluded": [
+          {
+            "text": "13",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 14,
+        "pdf_text_lines": 91,
+        "assigned_lines": 91,
+        "blocks": 1,
+        "excluded": [
+          {
+            "text": "14",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 15,
+        "pdf_text_lines": 78,
+        "assigned_lines": 78,
+        "blocks": 1,
+        "excluded": [
+          {
+            "text": "15",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 16,
+        "pdf_text_lines": 77,
+        "assigned_lines": 77,
+        "blocks": 4,
+        "excluded": [
+          {
+            "text": "16",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 17,
+        "pdf_text_lines": 85,
+        "assigned_lines": 85,
+        "blocks": 1,
+        "excluded": [
+          {
+            "text": "17",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 18,
+        "pdf_text_lines": 23,
+        "assigned_lines": 23,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "18",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 19,
+        "pdf_text_lines": 58,
+        "assigned_lines": 58,
+        "blocks": 18,
+        "excluded": [
+          {
+            "text": "19",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 20,
+        "pdf_text_lines": 17,
+        "assigned_lines": 17,
+        "blocks": 5,
+        "excluded": [
+          {
+            "text": "20",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 21,
+        "pdf_text_lines": 1,
+        "assigned_lines": 1,
+        "blocks": 1,
+        "excluded": [
+          {
+            "text": "21",
+            "reason": "page_number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "paper_id": "P04",
+    "pages": 37,
+    "blocks": 653,
+    "by_kind": {
+      "text": 607,
+      "caption": 26,
+      "table": 20
+    },
+    "table_labels": [
+      "Table 1",
+      "Table S1",
+      "Table S10",
+      "Table S11",
+      "Table S12",
+      "Table S13",
+      "Table S14",
+      "Table S15",
+      "Table S16",
+      "Table S17",
+      "Table S18",
+      "Table S19",
+      "Table S2",
+      "Table S3",
+      "Table S4",
+      "Table S5",
+      "Table S6",
+      "Table S7",
+      "Table S8",
+      "Table S9"
+    ],
+    "caption_labels": [
+      "Figure 1",
+      "Figure 2",
+      "Figure 3",
+      "Figure S1",
+      "Figure S2",
+      "Figure S3",
+      "Table 1",
+      "Table S1",
+      "Table S10",
+      "Table S11",
+      "Table S12",
+      "Table S13",
+      "Table S14",
+      "Table S15",
+      "Table S16",
+      "Table S17",
+      "Table S18",
+      "Table S19",
+      "Table S2",
+      "Table S3",
+      "Table S4",
+      "Table S5",
+      "Table S6",
+      "Table S7",
+      "Table S8",
+      "Table S9"
+    ],
+    "sections": [
+      "Front matter",
+      "Abstract",
+      "1 Introduction",
+      "2 Problem Setting",
+      "3 Method",
+      "3.1 Implementation",
+      "3.2 Theoretical analysis",
+      "4 Experiments",
+      "4.1 Datasets and Classifier Sets",
+      "4.2 Baselines",
+      "4.3 Evaluation",
+      "5 Results",
+      "5.1 SSME produces more accurate performance estimates than prior work",
+      "5.2 Case study: Evaluating classifiers derived from large language models",
+      "5.3 Case study: Evaluating subgroup-specific performance",
+      "6 Related Work",
+      "7 Discussion",
+      "References",
+      "NeurIPS Paper Checklist",
+      "1. Claims",
+      "2. Limitations",
+      "3. Theory assumptions and proofs",
+      "4. Experimental result reproducibility",
+      "5. Open access to data and code",
+      "6. Experimental setting/details",
+      "7. Experiment statistical significance",
+      "8. Experiments compute resources",
+      "9. Code of ethics",
+      "10. Broader impacts",
+      "11. Safeguards",
+      "12. Licenses for existing assets",
+      "13. New assets",
+      "14. Crowdsourcing and research with human subjects",
+      "15. Institutional review board (IRB) approvals or equivalent for research with human subjects",
+      "16. Declaration of LLM usage",
+      "Appendix",
+      "A Related work",
+      "B Experimental details",
+      "B.1 Real datasets and classifier sets",
+      "B.2 Baselines",
+      "B.3 Computing effective sample size",
+      "C Proof of Theorem 1",
+      "C.1 Impact of additional classifiers",
+      "D Supplementary results",
+      "D.1 Results on synthetic data",
+      "D.2 Results reporting mean absolute error",
+      "D.3 Results reporting absolute performance estimates",
+      "D.4 Results reporting robustness to kernel choice",
+      "D.5 Results reporting performance of alternate parameterization",
+      "D.6 Results reporting robustness to initializations",
+      "D.7 Results reporting performance as number of classifiers increases",
+      "D.8 Results reporting performance for different bandwith selection procedures",
+      "D.9 Comparison to baselines drawn from weak supervision",
+      "D.10 Comparison to ensembling",
+      "D.11 Comparison of computational cost",
+      "E Method Details",
+      "E.1 Additive Log-Ratio Transform",
+      "E.2 Metric Estimation",
+      "E.3 Alternate parameterizations"
+    ],
+    "line_coverage": 1.0,
+    "page_details": [
+      {
+        "page": 1,
+        "pdf_text_lines": 50,
+        "assigned_lines": 50,
+        "blocks": 10,
+        "excluded": []
+      },
+      {
+        "page": 2,
+        "pdf_text_lines": 44,
+        "assigned_lines": 44,
+        "blocks": 8,
+        "excluded": [
+          {
+            "text": "2",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "pdf_text_lines": 90,
+        "assigned_lines": 90,
+        "blocks": 31,
+        "excluded": [
+          {
+            "text": "3",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "pdf_text_lines": 85,
+        "assigned_lines": 85,
+        "blocks": 28,
+        "excluded": [
+          {
+            "text": "4",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "pdf_text_lines": 98,
+        "assigned_lines": 98,
+        "blocks": 29,
+        "excluded": [
+          {
+            "text": "5",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "pdf_text_lines": 55,
+        "assigned_lines": 55,
+        "blocks": 11,
+        "excluded": [
+          {
+            "text": "6",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "pdf_text_lines": 47,
+        "assigned_lines": 47,
+        "blocks": 9,
+        "excluded": [
+          {
+            "text": "7",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "pdf_text_lines": 74,
+        "assigned_lines": 74,
+        "blocks": 12,
+        "excluded": [
+          {
+            "text": "8",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "pdf_text_lines": 55,
+        "assigned_lines": 55,
+        "blocks": 9,
+        "excluded": [
+          {
+            "text": "9",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 10,
+        "pdf_text_lines": 47,
+        "assigned_lines": 47,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "10",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 11,
+        "pdf_text_lines": 48,
+        "assigned_lines": 48,
+        "blocks": 22,
+        "excluded": [
+          {
+            "text": "11",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 12,
+        "pdf_text_lines": 51,
+        "assigned_lines": 51,
+        "blocks": 20,
+        "excluded": [
+          {
+            "text": "12",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 13,
+        "pdf_text_lines": 47,
+        "assigned_lines": 47,
+        "blocks": 22,
+        "excluded": [
+          {
+            "text": "13",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 14,
+        "pdf_text_lines": 39,
+        "assigned_lines": 39,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "14",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 15,
+        "pdf_text_lines": 49,
+        "assigned_lines": 49,
+        "blocks": 19,
+        "excluded": [
+          {
+            "text": "15",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 16,
+        "pdf_text_lines": 53,
+        "assigned_lines": 53,
+        "blocks": 20,
+        "excluded": [
+          {
+            "text": "16",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 17,
+        "pdf_text_lines": 55,
+        "assigned_lines": 55,
+        "blocks": 10,
+        "excluded": [
+          {
+            "text": "17",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 18,
+        "pdf_text_lines": 51,
+        "assigned_lines": 51,
+        "blocks": 18,
+        "excluded": [
+          {
+            "text": "18",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 19,
+        "pdf_text_lines": 53,
+        "assigned_lines": 53,
+        "blocks": 19,
+        "excluded": [
+          {
+            "text": "19",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 20,
+        "pdf_text_lines": 51,
+        "assigned_lines": 51,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "20",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 21,
+        "pdf_text_lines": 47,
+        "assigned_lines": 47,
+        "blocks": 14,
+        "excluded": [
+          {
+            "text": "21",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 22,
+        "pdf_text_lines": 53,
+        "assigned_lines": 53,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "22",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 23,
+        "pdf_text_lines": 55,
+        "assigned_lines": 55,
+        "blocks": 8,
+        "excluded": [
+          {
+            "text": "23",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 24,
+        "pdf_text_lines": 260,
+        "assigned_lines": 260,
+        "blocks": 4,
+        "excluded": [
+          {
+            "text": "24",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 25,
+        "pdf_text_lines": 70,
+        "assigned_lines": 70,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "25",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 26,
+        "pdf_text_lines": 174,
+        "assigned_lines": 174,
+        "blocks": 78,
+        "excluded": [
+          {
+            "text": "26",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 27,
+        "pdf_text_lines": 110,
+        "assigned_lines": 110,
+        "blocks": 47,
+        "excluded": [
+          {
+            "text": "27",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 28,
+        "pdf_text_lines": 56,
+        "assigned_lines": 56,
+        "blocks": 15,
+        "excluded": [
+          {
+            "text": "28",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 29,
+        "pdf_text_lines": 706,
+        "assigned_lines": 706,
+        "blocks": 8,
+        "excluded": [
+          {
+            "text": "29",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 30,
+        "pdf_text_lines": 428,
+        "assigned_lines": 428,
+        "blocks": 12,
+        "excluded": [
+          {
+            "text": "30",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 31,
+        "pdf_text_lines": 233,
+        "assigned_lines": 233,
+        "blocks": 10,
+        "excluded": [
+          {
+            "text": "31",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 32,
+        "pdf_text_lines": 110,
+        "assigned_lines": 110,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "32",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 33,
+        "pdf_text_lines": 103,
+        "assigned_lines": 103,
+        "blocks": 10,
+        "excluded": [
+          {
+            "text": "33",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 34,
+        "pdf_text_lines": 30,
+        "assigned_lines": 30,
+        "blocks": 6,
+        "excluded": [
+          {
+            "text": "34",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 35,
+        "pdf_text_lines": 64,
+        "assigned_lines": 64,
+        "blocks": 23,
+        "excluded": [
+          {
+            "text": "35",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 36,
+        "pdf_text_lines": 86,
+        "assigned_lines": 86,
+        "blocks": 23,
+        "excluded": [
+          {
+            "text": "36",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 37,
+        "pdf_text_lines": 45,
+        "assigned_lines": 45,
+        "blocks": 12,
+        "excluded": [
+          {
+            "text": "37",
+            "reason": "page_number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "paper_id": "P05",
+    "pages": 31,
+    "blocks": 532,
+    "by_kind": {
+      "text": 510,
+      "caption": 18,
+      "table": 4
+    },
+    "table_labels": [
+      "Table 1",
+      "Table 2",
+      "Table 3",
+      "Table 4"
+    ],
+    "caption_labels": [
+      "Figure 1",
+      "Figure 10",
+      "Figure 11",
+      "Figure 12",
+      "Figure 13",
+      "Figure 14",
+      "Figure 2",
+      "Figure 3",
+      "Figure 4",
+      "Figure 5",
+      "Figure 6",
+      "Figure 7",
+      "Figure 8",
+      "Figure 9",
+      "Table 1",
+      "Table 2",
+      "Table 3",
+      "Table 4"
+    ],
+    "sections": [
+      "Front matter",
+      "Abstract",
+      "1 Introduction",
+      "2 Related works",
+      "2.1 Vision-Language-Action (VLA) models",
+      "2.2 RL fine-tuning for large-scale (Vision-)Language Models",
+      "2.3 Fine-tuning policies for robotic tasks",
+      "3 Preliminaries",
+      "3.1 Problem formulation",
+      "3.2 Vision-Language-Action models",
+      "4 Effective RL fine-tuning of VLA models",
+      "4.1 RL algorithms: PPO, GRPO, DPO",
+      "4.2 Design factors of PPO",
+      "5 Evaluating fine-tuning methods on VLA generalization",
+      "5.1 Environments and datasets",
+      "5.2 Effect of data scale on SFT performance",
+      "5.3 Performance comparison between RL and SFT",
+      "5.4 Dissecting RL’s contributions to generalization",
+      "6 Conclusion",
+      "Acknowledgements",
+      "References",
+      "NeurIPS Paper Checklist",
+      "1. Claims",
+      "2. Limitations",
+      "3. Theory assumptions and proofs",
+      "4. Experimental result reproducibility",
+      "5. Open access to data and code",
+      "6. Experimental setting/details",
+      "7. Experiment statistical significance",
+      "8. Experiments compute resources",
+      "9. Code of ethics",
+      "10. Broader impacts",
+      "11. Safeguards",
+      "12. Licenses for existing assets",
+      "13. New assets",
+      "14. Crowdsourcing and research with human subjects",
+      "15. Institutional review board (IRB) approvals or equivalent for research with human subjects",
+      "16. Declaration of LLM usage",
+      "A Implementation Details",
+      "A.1 Implementation of different fine-tuning algorithm",
+      "A.2 Details of motion planner and SFT dataset",
+      "A.3 Details of assets usage",
+      "A.4 Details of tasks for generalization evaluation",
+      "B Additional Experiment Results",
+      "B.1 PPO performance on generation temperature",
+      "B.2 PPO performance on LoRA rank",
+      "B.3 Full results of OOD tasks",
+      "B.4 Performance comparison on sim-to-real generalization",
+      "B.5 Performance comparison with action chunk",
+      "B.6 Extended performance comparison on opening articulated objects",
+      "C Broader impacts"
+    ],
+    "line_coverage": 1.0,
+    "page_details": [
+      {
+        "page": 1,
+        "pdf_text_lines": 86,
+        "assigned_lines": 86,
+        "blocks": 9,
+        "excluded": []
+      },
+      {
+        "page": 2,
+        "pdf_text_lines": 54,
+        "assigned_lines": 54,
+        "blocks": 9,
+        "excluded": [
+          {
+            "text": "2",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 3,
+        "pdf_text_lines": 55,
+        "assigned_lines": 55,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "3",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 4,
+        "pdf_text_lines": 116,
+        "assigned_lines": 116,
+        "blocks": 37,
+        "excluded": [
+          {
+            "text": "4",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 5,
+        "pdf_text_lines": 83,
+        "assigned_lines": 83,
+        "blocks": 11,
+        "excluded": [
+          {
+            "text": "5",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 6,
+        "pdf_text_lines": 109,
+        "assigned_lines": 109,
+        "blocks": 9,
+        "excluded": [
+          {
+            "text": "6",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 7,
+        "pdf_text_lines": 111,
+        "assigned_lines": 111,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "7",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 8,
+        "pdf_text_lines": 132,
+        "assigned_lines": 132,
+        "blocks": 86,
+        "excluded": [
+          {
+            "text": "8",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 9,
+        "pdf_text_lines": 65,
+        "assigned_lines": 65,
+        "blocks": 31,
+        "excluded": [
+          {
+            "text": "9",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 10,
+        "pdf_text_lines": 60,
+        "assigned_lines": 60,
+        "blocks": 14,
+        "excluded": [
+          {
+            "text": "10",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 11,
+        "pdf_text_lines": 52,
+        "assigned_lines": 52,
+        "blocks": 12,
+        "excluded": [
+          {
+            "text": "11",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 12,
+        "pdf_text_lines": 51,
+        "assigned_lines": 51,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "12",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 13,
+        "pdf_text_lines": 48,
+        "assigned_lines": 48,
+        "blocks": 16,
+        "excluded": [
+          {
+            "text": "13",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 14,
+        "pdf_text_lines": 47,
+        "assigned_lines": 47,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "14",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 15,
+        "pdf_text_lines": 50,
+        "assigned_lines": 50,
+        "blocks": 19,
+        "excluded": [
+          {
+            "text": "15",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 16,
+        "pdf_text_lines": 7,
+        "assigned_lines": 7,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "16",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 17,
+        "pdf_text_lines": 52,
+        "assigned_lines": 52,
+        "blocks": 20,
+        "excluded": [
+          {
+            "text": "17",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 18,
+        "pdf_text_lines": 55,
+        "assigned_lines": 55,
+        "blocks": 21,
+        "excluded": [
+          {
+            "text": "18",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 19,
+        "pdf_text_lines": 52,
+        "assigned_lines": 52,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "19",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 20,
+        "pdf_text_lines": 49,
+        "assigned_lines": 49,
+        "blocks": 19,
+        "excluded": [
+          {
+            "text": "20",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 21,
+        "pdf_text_lines": 52,
+        "assigned_lines": 52,
+        "blocks": 13,
+        "excluded": [
+          {
+            "text": "21",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 22,
+        "pdf_text_lines": 51,
+        "assigned_lines": 51,
+        "blocks": 20,
+        "excluded": [
+          {
+            "text": "22",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 23,
+        "pdf_text_lines": 12,
+        "assigned_lines": 12,
+        "blocks": 2,
+        "excluded": [
+          {
+            "text": "23",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 24,
+        "pdf_text_lines": 78,
+        "assigned_lines": 78,
+        "blocks": 30,
+        "excluded": [
+          {
+            "text": "24",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 25,
+        "pdf_text_lines": 51,
+        "assigned_lines": 51,
+        "blocks": 17,
+        "excluded": [
+          {
+            "text": "25",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 26,
+        "pdf_text_lines": 53,
+        "assigned_lines": 53,
+        "blocks": 12,
+        "excluded": [
+          {
+            "text": "26",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 27,
+        "pdf_text_lines": 58,
+        "assigned_lines": 58,
+        "blocks": 11,
+        "excluded": [
+          {
+            "text": "27",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 28,
+        "pdf_text_lines": 146,
+        "assigned_lines": 146,
+        "blocks": 10,
+        "excluded": [
+          {
+            "text": "28",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 29,
+        "pdf_text_lines": 146,
+        "assigned_lines": 146,
+        "blocks": 15,
+        "excluded": [
+          {
+            "text": "29",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 30,
+        "pdf_text_lines": 140,
+        "assigned_lines": 140,
+        "blocks": 7,
+        "excluded": [
+          {
+            "text": "30",
+            "reason": "page_number"
+          }
+        ]
+      },
+      {
+        "page": 31,
+        "pdf_text_lines": 59,
+        "assigned_lines": 59,
+        "blocks": 3,
+        "excluded": [
+          {
+            "text": "31",
+            "reason": "page_number"
+          }
+        ]
+      }
+    ]
+  }
+]

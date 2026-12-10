@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "papers": [
+    {
+      "paper_id": "P01",
+      "pages": 26,
+      "blocks": 346,
+      "table_blocks": 14,
+      "unique_tables": 14,
+      "captions": 26,
+      "status": "PASS"
+    },
+    {
+      "paper_id": "P02",
+      "pages": 13,
+      "blocks": 231,
+      "table_blocks": 5,
+      "unique_tables": 5,
+      "captions": 6,
+      "status": "PASS"
+    },
+    {
+      "paper_id": "P03",
+      "pages": 21,
+      "blocks": 226,
+      "table_blocks": 14,
+      "unique_tables": 9,
+      "captions": 18,
+      "status": "PASS"
+    },
+    {
+      "paper_id": "P04",
+      "pages": 37,
+      "blocks": 653,
+      "table_blocks": 20,
+      "unique_tables": 20,
+      "captions": 26,
+      "status": "PASS"
+    },
+    {
+      "paper_id": "P05",
+      "pages": 31,
+      "blocks": 532,
+      "table_blocks": 4,
+      "unique_tables": 4,
+      "captions": 18,
+      "status": "PASS"
+    }
+  ]
+}
